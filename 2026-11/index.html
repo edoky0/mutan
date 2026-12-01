@@ -1,0 +1,282 @@
+<!doctype html>
+<!DOCTYPE html><html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>무탄 11월 판매량</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&amp;family=IBM+Plex+Sans+KR:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap">
+<style>
+:root{
+  --paper:#FAF8F3; --ink:#1B1A15; --soft:#6E695C; --faint:#96907F;
+  --rule:#E5E0D3; --hair:#EFEBE0;
+  --jade:#2F6F5E; --brick:#A6412F; --gold:#8A6B22;
+  --c1:#2F6F5E; --c2:#8A6B22; --c3:#A6412F; --c4:#3F6B84; --c5:#6B4A63; --c6:#6E7A3A;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#141310; --ink:#EDE9DD; --soft:#A9A292; --faint:#7C7666;
+    --rule:#2E2C24; --hair:#26241E;
+    --jade:#79C4AC; --brick:#E08A76; --gold:#D3AC57;
+    --c1:#79C4AC; --c2:#D3AC57; --c3:#E08A76; --c4:#8FB9D4; --c5:#C09ABA; --c6:#B6C57C;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#141310; --ink:#EDE9DD; --soft:#A9A292; --faint:#7C7666;
+  --rule:#2E2C24; --hair:#26241E;
+  --jade:#79C4AC; --brick:#E08A76; --gold:#D3AC57;
+  --c1:#79C4AC; --c2:#D3AC57; --c3:#E08A76; --c4:#8FB9D4; --c5:#C09ABA; --c6:#B6C57C;
+}
+*{box-sizing:border-box}
+body{background:var(--paper); color:var(--ink);
+  font-family:"IBM Plex Sans KR","Malgun Gothic",system-ui,sans-serif;
+  font-size:15px; line-height:1.6; -webkit-text-size-adjust:100%; margin:0}
+header{border-bottom:2px solid var(--ink); padding-bottom:14px}
+.eyebrow{font-size:11px; letter-spacing:.16em; color:var(--jade); font-weight:600; margin:0 0 6px}
+h1{font-family:"Gowun Batang",serif; font-weight:700; font-size:clamp(28px,6vw,40px);
+  line-height:1.15; margin:0; letter-spacing:-.01em; text-wrap:balance}
+.sub{color:var(--soft); font-size:13px; margin:8px 0 0}
+.totals{display:flex; flex-wrap:wrap; gap:4px 26px; border-bottom:1px solid var(--rule); padding:14px 0; margin:0}
+.totals div{display:flex; align-items:baseline; gap:7px}
+.totals dt{font-size:12px; color:var(--soft); margin:0}
+.totals dd{margin:0; font-family:"IBM Plex Mono",monospace; font-weight:500; font-size:16px; font-variant-numeric:tabular-nums}
+.totals dd i{font-style:normal; font-size:11px; color:var(--faint); margin-left:2px}
+.totals .all dd{color:var(--jade)}
+section{margin-top:40px}
+.sechead{display:flex; align-items:baseline; justify-content:space-between; gap:12px}
+h2{font-family:"Gowun Batang",serif; font-weight:700; font-size:21px; margin:0; letter-spacing:-.01em}
+.note{font-size:12px; color:var(--faint); margin:6px 0 0}
+.count{font-size:12px; color:var(--soft); font-family:"IBM Plex Mono",monospace; white-space:nowrap}
+.tablewrap{overflow-x:auto}
+table{width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums}
+th{font-size:11px; font-weight:600; color:var(--soft); text-align:left; letter-spacing:.06em;
+  padding:0 8px 7px; border-bottom:1.5px solid var(--ink); white-space:nowrap}
+td{padding:7px 8px; border-bottom:1px solid var(--hair); vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+th.n,td.n,th.r,td.r,th.c,td.c,th.p,td.p{text-align:right}
+td.r{width:34px; padding-right:2px}
+.rk{font-family:"IBM Plex Mono",monospace; font-size:13px; color:var(--soft)}
+tbody tr:nth-child(-n+3) .rk{color:var(--ink); font-weight:500}
+td.nm{font-size:14px; line-height:1.35; word-break:keep-all}
+td.n{font-family:"IBM Plex Mono",monospace; font-size:13.5px; white-space:nowrap}
+td.p{font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--soft); width:52px}
+td.c{width:52px; padding-left:0}
+.chg{font-size:11px; font-family:"IBM Plex Mono",monospace; white-space:nowrap}
+.chg.up{color:var(--jade)} .chg.down{color:var(--brick)} .chg.same{color:var(--faint)}
+.chg.new{color:var(--gold); font-size:10px}
+.dot{flex:none; width:9px; height:9px; border-radius:2px; display:inline-block; margin-right:7px; vertical-align:1px}
+.dot.c1{background:var(--c1)} .dot.c2{background:var(--c2)} .dot.c3{background:var(--c3)}
+.dot.c4{background:var(--c4)} .dot.c5{background:var(--c5)} .dot.c6{background:var(--c6)}
+.dot.a{background:var(--jade)} .dot.b{background:var(--gold)}
+.donut .seg{fill:none}
+.donut .pct{font-family:"IBM Plex Mono",monospace; font-size:10.5px; font-weight:500; fill:var(--paper); text-anchor:middle}
+.donut .ctr{font-family:"IBM Plex Mono",monospace; font-size:19px; font-weight:500; fill:var(--ink); text-anchor:middle}
+.donut .ctrs{font-size:10px; fill:var(--faint); text-anchor:middle; letter-spacing:.08em}
+footer{margin-top:52px; padding-top:16px; border-top:1px solid var(--rule); font-size:12px; color:var(--faint); line-height:1.8}
+footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--soft); word-break:break-all}
+
+.print-only{display:none}
+@media print{.screen-only{display:none!important} .print-only.two{display:grid; grid-template-columns:1fr 1fr; gap:0 22px}}
+.wrap{max-width:940px; margin:0 auto; padding:34px 20px 72px}
+.tablewrap{margin-top:12px}
+td.n{width:66px}
+.donutwrap{display:flex; align-items:center; gap:28px; flex-wrap:wrap; margin-top:14px}
+.donut{width:190px; height:190px; flex:none}
+.donut .seg{stroke-width:24}
+.donutwrap .tablewrap{flex:1; min-width:230px; margin-top:0}
+.stores{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:0 26px; margin-top:14px}
+.store{padding:12px 0 14px; border-top:1px solid var(--rule)}
+.sh{display:flex; align-items:baseline; justify-content:space-between; gap:8px}
+.sh h4{margin:0; font-size:14px; font-weight:600}
+.tot{font-family:"IBM Plex Mono",monospace; font-size:15px; font-variant-numeric:tabular-nums}
+.tot i{font-style:normal; font-size:10px; color:var(--faint); margin-left:2px}
+.sbar{position:relative; height:7px; background:var(--hair); margin:9px 0 10px; border-radius:1px}
+.sbar span{display:block; height:100%; background:var(--gold); border-radius:1px}
+.sbar .lbl{position:absolute; right:0; top:-17px; font-size:11px; font-weight:500; color:var(--gold); font-family:"IBM Plex Mono",monospace}
+.sbar.stack{display:flex; overflow:hidden}
+.sbar.stack i{display:block; height:100%}
+.sbar.stack i.a{background:var(--jade)} .sbar.stack i.b{background:var(--gold)}
+.store ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:3px}
+.store li{display:flex; align-items:baseline; gap:7px; font-size:13px; color:var(--soft)}
+.store li > span:not(.dot){flex:1; min-width:0; word-break:keep-all}
+.store li b{font-family:"IBM Plex Mono",monospace; font-weight:500; color:var(--ink); font-variant-numeric:tabular-nums}
+.store li em{font-style:normal; font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--faint); width:32px; text-align:right; font-variant-numeric:tabular-nums}
+.store li.lead b, .store li.lead em, .store li.lead span{color:var(--gold)}
+@media (max-width:520px){
+  .wrap{padding:26px 15px 56px}
+  td.nm{font-size:13px} td.n{width:58px; font-size:13px}
+  .totals{gap:4px 18px} .sechead{flex-wrap:wrap; gap:2px 10px}
+}
+</style>
+<style id="hl-style">
+tr.hl td { background: color-mix(in srgb, var(--gold) 16%, transparent);
+  box-shadow: inset 0 2px 0 var(--brick), inset 0 -2px 0 var(--brick); font-weight: 600; }
+tr.hl td:first-child { box-shadow: inset 2px 0 0 var(--brick), inset 0 2px 0 var(--brick), inset 0 -2px 0 var(--brick); }
+tr.hl td:last-child { box-shadow: inset -2px 0 0 var(--brick), inset 0 2px 0 var(--brick), inset 0 -2px 0 var(--brick); }
+.store li.hl { outline: 2px solid var(--brick); outline-offset: 1px; border-radius: 2px;
+  background: color-mix(in srgb, var(--gold) 16%, transparent); color: var(--ink); font-weight: 600; }
+</style></head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">2026년 11월 · 무탄 5개 매장</p>
+    <h1>무탄 11월 판매량</h1>
+    <p class="sub">매장에서 팔린 것을 셌습니다. 순위 옆 화살표는 10월과 견준 것입니다.</p>
+  </header>
+  <dl class="totals">
+    <div><dt>음식</dt><dd>32,053<i>건</i></dd></div>
+    <div><dt>코스</dt><dd>2,294<i>인분</i></dd></div>
+    <div><dt>세트</dt><dd>1,582<i>건</i></dd></div>
+    <div><dt>주류</dt><dd>74,669,400<i>원</i></dd></div>
+  </dl>
+  <section>
+    <div class="sechead"><h2>메뉴</h2><span class="count">56개 · 32,053건</span></div>
+    <p class="note">코스와 세트 안에 들어간 것은 빼고, 단품으로 팔린 것만 셌습니다.</p>
+    <div class="tablewrap screen-only"><table>
+      <thead><tr><th class="r">순위</th><th>메뉴</th><th class="c">10월</th><th class="n">건수</th></tr></thead>
+      <tbody><tr><td class="r"><span class="rk">1</span></td><td class="nm">스테이크트러플짜장</td><td class="c"><span class="chg same">–</span></td><td class="n">3,284</td></tr>
+<tr><td class="r"><span class="rk">2</span></td><td class="nm">고추유린기</td><td class="c"><span class="chg same">–</span></td><td class="n">3,159</td></tr>
+<tr><td class="r"><span class="rk">3</span></td><td class="nm">[하프]스테이크트러플짜장</td><td class="c"><span class="chg same">–</span></td><td class="n">3,055</td></tr>
+<tr><td class="r"><span class="rk">4</span></td><td class="nm">한우볶음자장면+후라이</td><td class="c"><span class="chg same">–</span></td><td class="n">2,288</td></tr>
+<tr><td class="r"><span class="rk">5</span></td><td class="nm">[하프]대파차돌짬뽕</td><td class="c"><span class="chg same">–</span></td><td class="n">2,104</td></tr>
+<tr><td class="r"><span class="rk">6</span></td><td class="nm">멘보샤</td><td class="c"><span class="chg same">–</span></td><td class="n">1,345</td></tr>
+<tr class="hl"><td class="r"><span class="rk">7</span></td><td class="nm">약돌돼지간짜장</td><td class="c"><span class="chg new">새로</span></td><td class="n">1,320</td></tr>
+<tr><td class="r"><span class="rk">8</span></td><td class="nm">묵은지볶음밥</td><td class="c"><span class="chg same">–</span></td><td class="n">1,251</td></tr>
+<tr><td class="r"><span class="rk">9</span></td><td class="nm">쇠고기탕수육</td><td class="c"><span class="chg down">▼2</span></td><td class="n">1,251</td></tr>
+<tr><td class="r"><span class="rk">10</span></td><td class="nm">돼지탕수육</td><td class="c"><span class="chg same">–</span></td><td class="n">1,173</td></tr>
+<tr><td class="r"><span class="rk">11</span></td><td class="nm">대파차돌짬뽕</td><td class="c"><span class="chg down">▼2</span></td><td class="n">1,166</td></tr>
+<tr><td class="r"><span class="rk">12</span></td><td class="nm">[x6배]트러플자장면</td><td class="c"><span class="chg same">–</span></td><td class="n">851</td></tr>
+<tr><td class="r"><span class="rk">13</span></td><td class="nm">임실치즈투움바볶음짬뽕</td><td class="c"><span class="chg down">▼2</span></td><td class="n">815</td></tr>
+<tr><td class="r"><span class="rk">14</span></td><td class="nm">철판마파두부+볶음밥</td><td class="c"><span class="chg down">▼1</span></td><td class="n">603</td></tr>
+<tr class="hl"><td class="r"><span class="rk">15</span></td><td class="nm">대파크림새우(8P)</td><td class="c"><span class="chg up">▲9</span></td><td class="n">596</td></tr>
+<tr><td class="r"><span class="rk">16</span></td><td class="nm">한우마파두부덮밥</td><td class="c"><span class="chg new">새로</span></td><td class="n">494</td></tr>
+<tr><td class="r"><span class="rk">17</span></td><td class="nm">오징어짬뽕</td><td class="c"><span class="chg down">▼3</span></td><td class="n">445</td></tr>
+<tr><td class="r"><span class="rk">18</span></td><td class="nm">시금치잡채밥</td><td class="c"><span class="chg new">새로</span></td><td class="n">430</td></tr>
+<tr><td class="r"><span class="rk">19</span></td><td class="nm">누룽지탕(1인)</td><td class="c"><span class="chg down">▼4</span></td><td class="n">420</td></tr>
+<tr><td class="r"><span class="rk">20</span></td><td class="nm">캐비아멘보샤</td><td class="c"><span class="chg down">▼4</span></td><td class="n">417</td></tr>
+<tr><td class="r"><span class="rk">21</span></td><td class="nm">깐풍기</td><td class="c"><span class="chg down">▼3</span></td><td class="n">390</td></tr>
+<tr><td class="r"><span class="rk">22</span></td><td class="nm">옛날볶음밥</td><td class="c"><span class="chg new">새로</span></td><td class="n">375</td></tr>
+<tr><td class="r"><span class="rk">23</span></td><td class="nm">어니언꿔바로우</td><td class="c"><span class="chg down">▼4</span></td><td class="n">361</td></tr>
+<tr><td class="r"><span class="rk">24</span></td><td class="nm">옥수수볶음밥</td><td class="c"><span class="chg down">▼7</span></td><td class="n">334</td></tr>
+<tr><td class="r"><span class="rk">25</span></td><td class="nm">김짬뽕</td><td class="c"><span class="chg down">▼5</span></td><td class="n">325</td></tr>
+<tr><td class="r"><span class="rk">26</span></td><td class="nm">양장피</td><td class="c"><span class="chg down">▼4</span></td><td class="n">303</td></tr>
+<tr><td class="r"><span class="rk">27</span></td><td class="nm">전복누룽지탕(1인)</td><td class="c"><span class="chg down">▼6</span></td><td class="n">240</td></tr>
+<tr><td class="r"><span class="rk">28</span></td><td class="nm">가지깐풍</td><td class="c"><span class="chg down">▼5</span></td><td class="n">238</td></tr>
+<tr><td class="r"><span class="rk">29</span></td><td class="nm">소롱포(4P)</td><td class="c"><span class="chg down">▼2</span></td><td class="n">206</td></tr>
+<tr><td class="r"><span class="rk">30</span></td><td class="nm">전가복</td><td class="c"><span class="chg down">▼4</span></td><td class="n">195</td></tr>
+<tr><td class="r"><span class="rk">31</span></td><td class="nm">칠리새우</td><td class="c"><span class="chg down">▼3</span></td><td class="n">170</td></tr>
+<tr><td class="r"><span class="rk">32</span></td><td class="nm">묵은지소롱포(4P)</td><td class="c"><span class="chg down">▼2</span></td><td class="n">143</td></tr>
+<tr class="hl"><td class="r"><span class="rk">33</span></td><td class="nm">쭈꾸미돌판짜장</td><td class="c"><span class="chg same">–</span></td><td class="n">143</td></tr>
+<tr><td class="r"><span class="rk">34</span></td><td class="nm">쇠고기고추잡채</td><td class="c"><span class="chg down">▼5</span></td><td class="n">141</td></tr>
+<tr><td class="r"><span class="rk">35</span></td><td class="nm">누룽지탕</td><td class="c"><span class="chg down">▼1</span></td><td class="n">140</td></tr>
+<tr><td class="r"><span class="rk">36</span></td><td class="nm">오징어덴뿌라</td><td class="c"><span class="chg down">▼5</span></td><td class="n">139</td></tr>
+<tr><td class="r"><span class="rk">37</span></td><td class="nm">하가우(3P)</td><td class="c"><span class="chg up">▲8</span></td><td class="n">134</td></tr>
+<tr><td class="r"><span class="rk">38</span></td><td class="nm">난자완스</td><td class="c"><span class="chg up">▲1</span></td><td class="n">122</td></tr>
+<tr><td class="r"><span class="rk">39</span></td><td class="nm">딤섬3종(하/소/부)</td><td class="c"><span class="chg down">▼7</span></td><td class="n">121</td></tr>
+<tr><td class="r"><span class="rk">40</span></td><td class="nm">깐풍육</td><td class="c"><span class="chg down">▼3</span></td><td class="n">115</td></tr>
+<tr><td class="r"><span class="rk">41</span></td><td class="nm">표고버섯덴뿌라</td><td class="c"><span class="chg down">▼16</span></td><td class="n">113</td></tr>
+<tr><td class="r"><span class="rk">42</span></td><td class="nm">대파유린기</td><td class="c"><span class="chg down">▼6</span></td><td class="n">110</td></tr>
+<tr><td class="r"><span class="rk">43</span></td><td class="nm">영덕게살하가우(2P)</td><td class="c"><span class="chg down">▼3</span></td><td class="n">110</td></tr>
+<tr><td class="r"><span class="rk">44</span></td><td class="nm">전복장육냉채</td><td class="c"><span class="chg down">▼9</span></td><td class="n">103</td></tr>
+<tr><td class="r"><span class="rk">45</span></td><td class="nm">대게살유산슬</td><td class="c"><span class="chg down">▼1</span></td><td class="n">94</td></tr>
+<tr><td class="r"><span class="rk">46</span></td><td class="nm">오이탕탕유린기</td><td class="c"><span class="chg down">▼5</span></td><td class="n">86</td></tr>
+<tr><td class="r"><span class="rk">47</span></td><td class="nm">부추새우딤섬(3P)</td><td class="c"><span class="chg down">▼4</span></td><td class="n">86</td></tr>
+<tr><td class="r"><span class="rk">48</span></td><td class="nm">쇼마이(4P)</td><td class="c"><span class="chg down">▼10</span></td><td class="n">85</td></tr>
+<tr><td class="r"><span class="rk">49</span></td><td class="nm">어향동고</td><td class="c"><span class="chg down">▼3</span></td><td class="n">79</td></tr>
+<tr><td class="r"><span class="rk">50</span></td><td class="nm">팔보채</td><td class="c"><span class="chg down">▼1</span></td><td class="n">75</td></tr>
+<tr><td class="r"><span class="rk">51</span></td><td class="nm">비건버섯만두(12P)</td><td class="c"><span class="chg down">▼4</span></td><td class="n">73</td></tr>
+<tr><td class="r"><span class="rk">52</span></td><td class="nm">마늘유린기</td><td class="c"><span class="chg down">▼4</span></td><td class="n">72</td></tr>
+<tr><td class="r"><span class="rk">53</span></td><td class="nm">비건김치만두(12P)</td><td class="c"><span class="chg down">▼11</span></td><td class="n">69</td></tr>
+<tr><td class="r"><span class="rk">54</span></td><td class="nm">뚝배기마파두부</td><td class="c"><span class="chg down">▼4</span></td><td class="n">59</td></tr>
+<tr><td class="r"><span class="rk">55</span></td><td class="nm">오징어탕수육</td><td class="c"><span class="chg down">▼4</span></td><td class="n">32</td></tr>
+<tr><td class="r"><span class="rk">56</span></td><td class="nm">상어지느러미찜</td><td class="c"><span class="chg down">▼4</span></td><td class="n">5</td></tr></tbody>
+    </table></div>
+    <div class="print-only two">
+      <table><thead><tr><th class="r">순위</th><th>메뉴</th><th class="c">10월</th><th class="n">건수</th></tr></thead>
+      <tbody><tr><td class="r"><span class="rk">1</span></td><td class="nm">스테이크트러플짜장</td><td class="c"><span class="chg same">–</span></td><td class="n">3,284</td></tr>
+<tr><td class="r"><span class="rk">2</span></td><td class="nm">고추유린기</td><td class="c"><span class="chg same">–</span></td><td class="n">3,159</td></tr>
+<tr><td class="r"><span class="rk">3</span></td><td class="nm">[하프]스테이크트러플짜장</td><td class="c"><span class="chg same">–</span></td><td class="n">3,055</td></tr>
+<tr><td class="r"><span class="rk">4</span></td><td class="nm">한우볶음자장면+후라이</td><td class="c"><span class="chg same">–</span></td><td class="n">2,288</td></tr>
+<tr><td class="r"><span class="rk">5</span></td><td class="nm">[하프]대파차돌짬뽕</td><td class="c"><span class="chg same">–</span></td><td class="n">2,104</td></tr>
+<tr><td class="r"><span class="rk">6</span></td><td class="nm">멘보샤</td><td class="c"><span class="chg same">–</span></td><td class="n">1,345</td></tr>
+<tr class="hl"><td class="r"><span class="rk">7</span></td><td class="nm">약돌돼지간짜장</td><td class="c"><span class="chg new">새로</span></td><td class="n">1,320</td></tr>
+<tr><td class="r"><span class="rk">8</span></td><td class="nm">묵은지볶음밥</td><td class="c"><span class="chg same">–</span></td><td class="n">1,251</td></tr>
+<tr><td class="r"><span class="rk">9</span></td><td class="nm">쇠고기탕수육</td><td class="c"><span class="chg down">▼2</span></td><td class="n">1,251</td></tr>
+<tr><td class="r"><span class="rk">10</span></td><td class="nm">돼지탕수육</td><td class="c"><span class="chg same">–</span></td><td class="n">1,173</td></tr>
+<tr><td class="r"><span class="rk">11</span></td><td class="nm">대파차돌짬뽕</td><td class="c"><span class="chg down">▼2</span></td><td class="n">1,166</td></tr>
+<tr><td class="r"><span class="rk">12</span></td><td class="nm">[x6배]트러플자장면</td><td class="c"><span class="chg same">–</span></td><td class="n">851</td></tr>
+<tr><td class="r"><span class="rk">13</span></td><td class="nm">임실치즈투움바볶음짬뽕</td><td class="c"><span class="chg down">▼2</span></td><td class="n">815</td></tr>
+<tr><td class="r"><span class="rk">14</span></td><td class="nm">철판마파두부+볶음밥</td><td class="c"><span class="chg down">▼1</span></td><td class="n">603</td></tr>
+<tr class="hl"><td class="r"><span class="rk">15</span></td><td class="nm">대파크림새우(8P)</td><td class="c"><span class="chg up">▲9</span></td><td class="n">596</td></tr>
+<tr><td class="r"><span class="rk">16</span></td><td class="nm">한우마파두부덮밥</td><td class="c"><span class="chg new">새로</span></td><td class="n">494</td></tr>
+<tr><td class="r"><span class="rk">17</span></td><td class="nm">오징어짬뽕</td><td class="c"><span class="chg down">▼3</span></td><td class="n">445</td></tr>
+<tr><td class="r"><span class="rk">18</span></td><td class="nm">시금치잡채밥</td><td class="c"><span class="chg new">새로</span></td><td class="n">430</td></tr>
+<tr><td class="r"><span class="rk">19</span></td><td class="nm">누룽지탕(1인)</td><td class="c"><span class="chg down">▼4</span></td><td class="n">420</td></tr>
+<tr><td class="r"><span class="rk">20</span></td><td class="nm">캐비아멘보샤</td><td class="c"><span class="chg down">▼4</span></td><td class="n">417</td></tr>
+<tr><td class="r"><span class="rk">21</span></td><td class="nm">깐풍기</td><td class="c"><span class="chg down">▼3</span></td><td class="n">390</td></tr>
+<tr><td class="r"><span class="rk">22</span></td><td class="nm">옛날볶음밥</td><td class="c"><span class="chg new">새로</span></td><td class="n">375</td></tr>
+<tr><td class="r"><span class="rk">23</span></td><td class="nm">어니언꿔바로우</td><td class="c"><span class="chg down">▼4</span></td><td class="n">361</td></tr>
+<tr><td class="r"><span class="rk">24</span></td><td class="nm">옥수수볶음밥</td><td class="c"><span class="chg down">▼7</span></td><td class="n">334</td></tr>
+<tr><td class="r"><span class="rk">25</span></td><td class="nm">김짬뽕</td><td class="c"><span class="chg down">▼5</span></td><td class="n">325</td></tr>
+<tr><td class="r"><span class="rk">26</span></td><td class="nm">양장피</td><td class="c"><span class="chg down">▼4</span></td><td class="n">303</td></tr>
+<tr><td class="r"><span class="rk">27</span></td><td class="nm">전복누룽지탕(1인)</td><td class="c"><span class="chg down">▼6</span></td><td class="n">240</td></tr>
+<tr><td class="r"><span class="rk">28</span></td><td class="nm">가지깐풍</td><td class="c"><span class="chg down">▼5</span></td><td class="n">238</td></tr></tbody></table>
+      <table><thead><tr><th class="r">순위</th><th>메뉴</th><th class="c">10월</th><th class="n">건수</th></tr></thead>
+      <tbody><tr><td class="r"><span class="rk">29</span></td><td class="nm">소롱포(4P)</td><td class="c"><span class="chg down">▼2</span></td><td class="n">206</td></tr>
+<tr><td class="r"><span class="rk">30</span></td><td class="nm">전가복</td><td class="c"><span class="chg down">▼4</span></td><td class="n">195</td></tr>
+<tr><td class="r"><span class="rk">31</span></td><td class="nm">칠리새우</td><td class="c"><span class="chg down">▼3</span></td><td class="n">170</td></tr>
+<tr><td class="r"><span class="rk">32</span></td><td class="nm">묵은지소롱포(4P)</td><td class="c"><span class="chg down">▼2</span></td><td class="n">143</td></tr>
+<tr class="hl"><td class="r"><span class="rk">33</span></td><td class="nm">쭈꾸미돌판짜장</td><td class="c"><span class="chg same">–</span></td><td class="n">143</td></tr>
+<tr><td class="r"><span class="rk">34</span></td><td class="nm">쇠고기고추잡채</td><td class="c"><span class="chg down">▼5</span></td><td class="n">141</td></tr>
+<tr><td class="r"><span class="rk">35</span></td><td class="nm">누룽지탕</td><td class="c"><span class="chg down">▼1</span></td><td class="n">140</td></tr>
+<tr><td class="r"><span class="rk">36</span></td><td class="nm">오징어덴뿌라</td><td class="c"><span class="chg down">▼5</span></td><td class="n">139</td></tr>
+<tr><td class="r"><span class="rk">37</span></td><td class="nm">하가우(3P)</td><td class="c"><span class="chg up">▲8</span></td><td class="n">134</td></tr>
+<tr><td class="r"><span class="rk">38</span></td><td class="nm">난자완스</td><td class="c"><span class="chg up">▲1</span></td><td class="n">122</td></tr>
+<tr><td class="r"><span class="rk">39</span></td><td class="nm">딤섬3종(하/소/부)</td><td class="c"><span class="chg down">▼7</span></td><td class="n">121</td></tr>
+<tr><td class="r"><span class="rk">40</span></td><td class="nm">깐풍육</td><td class="c"><span class="chg down">▼3</span></td><td class="n">115</td></tr>
+<tr><td class="r"><span class="rk">41</span></td><td class="nm">표고버섯덴뿌라</td><td class="c"><span class="chg down">▼16</span></td><td class="n">113</td></tr>
+<tr><td class="r"><span class="rk">42</span></td><td class="nm">대파유린기</td><td class="c"><span class="chg down">▼6</span></td><td class="n">110</td></tr>
+<tr><td class="r"><span class="rk">43</span></td><td class="nm">영덕게살하가우(2P)</td><td class="c"><span class="chg down">▼3</span></td><td class="n">110</td></tr>
+<tr><td class="r"><span class="rk">44</span></td><td class="nm">전복장육냉채</td><td class="c"><span class="chg down">▼9</span></td><td class="n">103</td></tr>
+<tr><td class="r"><span class="rk">45</span></td><td class="nm">대게살유산슬</td><td class="c"><span class="chg down">▼1</span></td><td class="n">94</td></tr>
+<tr><td class="r"><span class="rk">46</span></td><td class="nm">오이탕탕유린기</td><td class="c"><span class="chg down">▼5</span></td><td class="n">86</td></tr>
+<tr><td class="r"><span class="rk">47</span></td><td class="nm">부추새우딤섬(3P)</td><td class="c"><span class="chg down">▼4</span></td><td class="n">86</td></tr>
+<tr><td class="r"><span class="rk">48</span></td><td class="nm">쇼마이(4P)</td><td class="c"><span class="chg down">▼10</span></td><td class="n">85</td></tr>
+<tr><td class="r"><span class="rk">49</span></td><td class="nm">어향동고</td><td class="c"><span class="chg down">▼3</span></td><td class="n">79</td></tr>
+<tr><td class="r"><span class="rk">50</span></td><td class="nm">팔보채</td><td class="c"><span class="chg down">▼1</span></td><td class="n">75</td></tr>
+<tr><td class="r"><span class="rk">51</span></td><td class="nm">비건버섯만두(12P)</td><td class="c"><span class="chg down">▼4</span></td><td class="n">73</td></tr>
+<tr><td class="r"><span class="rk">52</span></td><td class="nm">마늘유린기</td><td class="c"><span class="chg down">▼4</span></td><td class="n">72</td></tr>
+<tr><td class="r"><span class="rk">53</span></td><td class="nm">비건김치만두(12P)</td><td class="c"><span class="chg down">▼11</span></td><td class="n">69</td></tr>
+<tr><td class="r"><span class="rk">54</span></td><td class="nm">뚝배기마파두부</td><td class="c"><span class="chg down">▼4</span></td><td class="n">59</td></tr>
+<tr><td class="r"><span class="rk">55</span></td><td class="nm">오징어탕수육</td><td class="c"><span class="chg down">▼4</span></td><td class="n">32</td></tr>
+<tr><td class="r"><span class="rk">56</span></td><td class="nm">상어지느러미찜</td><td class="c"><span class="chg down">▼4</span></td><td class="n">5</td></tr></tbody></table>
+    </div>
+  </section>
+  <section>
+    <div class="sechead"><h2>코스</h2><span class="count">5개 매장 · 2,294인분</span></div>
+    <p class="note">2인 코스 하나를 2인분으로 셌습니다. 막대는 그 매장 코스가 몇 할씩인지입니다 — 노랑이 베스트셀러, 초록이 그 밖의 코스.</p>
+    <div class="stores"><div class="store"><div class="sh"><h4>압구정</h4><span class="tot">166<i>인분</i></span></div><div class="sbar stack"><i class="b" style="width:87.95%"></i><i class="a" style="width:10.24%"></i><i class="a" style="width:1.81%"></i></div><ul><li><span class="dot b"></span><span>베스트셀러코스</span><b>146</b><em>88%</em></li><li><span class="dot a"></span><span>비즈니스코스</span><b>17</b><em>10%</em></li><li><span class="dot a"></span><span>미식코스</span><b>3</b><em>2%</em></li></ul></div><div class="store"><div class="sh"><h4>코엑스</h4><span class="tot">308<i>인분</i></span></div><div class="sbar stack"><i class="b" style="width:93.18%"></i><i class="a" style="width:6.17%"></i><i class="a" style="width:0.65%"></i></div><ul><li><span class="dot b"></span><span>베스트셀러코스</span><b>287</b><em>93%</em></li><li><span class="dot a"></span><span>비즈니스코스</span><b>19</b><em>6%</em></li><li><span class="dot a"></span><span>미식코스</span><b>2</b><em>1%</em></li></ul></div><div class="store"><div class="sh"><h4>광화문</h4><span class="tot">302<i>인분</i></span></div><div class="sbar stack"><i class="b" style="width:74.17%"></i><i class="a" style="width:25.17%"></i><i class="a" style="width:0.66%"></i></div><ul><li><span class="dot b"></span><span>베스트셀러코스</span><b>224</b><em>74%</em></li><li><span class="dot a"></span><span>비즈니스코스</span><b>76</b><em>25%</em></li><li><span class="dot a"></span><span>미식코스</span><b>2</b><em>1%</em></li></ul></div><div class="store"><div class="sh"><h4>여의도</h4><span class="tot">459<i>인분</i></span></div><div class="sbar stack"><i class="b" style="width:55.99%"></i><i class="a" style="width:27.67%"></i><i class="a" style="width:16.34%"></i></div><ul><li><span class="dot b"></span><span>베스트셀러코스</span><b>257</b><em>56%</em></li><li class="hl"><span class="dot a"></span><span>주말특선 스페셜코스</span><b>127</b><em>28%</em></li><li><span class="dot a"></span><span>비즈니스코스</span><b>75</b><em>16%</em></li></ul></div><div class="store"><div class="sh"><h4>파주</h4><span class="tot">1,059<i>인분</i></span></div><div class="sbar stack"><i class="a" style="width:100.00%"></i></div><ul><li class="hl"><span class="dot a"></span><span>1주년 기념 코스</span><b>1,059</b><em>100%</em></li></ul></div></div>
+  </section>
+  <section>
+    <div class="sechead"><h2>세트</h2><span class="count">5개 매장 · 1,582건</span></div>
+    <p class="note">막대는 그 매장 세트 중 요리(하프)3종세트가 몇 할인지입니다.</p>
+    <div class="stores"><div class="store"><div class="sh"><h4>압구정</h4><span class="tot">297<i>건</i></span></div><div class="sbar"><span style="width:55.56%"></span><b class="lbl">56%</b></div><ul><li class="lead"><span>요리(하프)3종세트</span><b>165</b><em>56%</em></li><li><span>커플시그니처A세트</span><b>68</b><em>23%</em></li><li><span>무탄시그니처세트</span><b>38</b><em>13%</em></li><li><span>비밀이야시그니처세트</span><b>25</b><em>8%</em></li><li><span>프리미엄 와인 세트(스파클링)</span><b>1</b><em>0%</em></li></ul></div><div class="store"><div class="sh"><h4>코엑스</h4><span class="tot">508<i>건</i></span></div><div class="sbar"><span style="width:41.14%"></span><b class="lbl">41%</b></div><ul><li class="lead"><span>요리(하프)3종세트</span><b>209</b><em>41%</em></li><li><span>커플시그니처A세트</span><b>158</b><em>31%</em></li><li><span>무탄시그니처세트</span><b>82</b><em>16%</em></li><li><span>비밀이야시그니처세트</span><b>59</b><em>12%</em></li></ul></div><div class="store"><div class="sh"><h4>광화문</h4><span class="tot">276<i>건</i></span></div><div class="sbar"><span style="width:60.14%"></span><b class="lbl">60%</b></div><ul><li class="lead"><span>요리(하프)3종세트</span><b>166</b><em>60%</em></li><li><span>무탄시그니처세트</span><b>48</b><em>17%</em></li><li><span>커플시그니처A세트</span><b>38</b><em>14%</em></li><li><span>비밀이야시그니처세트</span><b>24</b><em>9%</em></li></ul></div><div class="store"><div class="sh"><h4>여의도</h4><span class="tot">364<i>건</i></span></div><div class="sbar"><span style="width:60.71%"></span><b class="lbl">61%</b></div><ul><li class="lead"><span>요리(하프)3종세트</span><b>221</b><em>61%</em></li><li><span>커플시그니처A세트</span><b>53</b><em>15%</em></li><li><span>무탄시그니처세트</span><b>51</b><em>14%</em></li><li><span>비밀이야시그니처세트</span><b>38</b><em>10%</em></li><li><span>프리미엄 와인 세트(레드)</span><b>1</b><em>0%</em></li></ul></div><div class="store"><div class="sh"><h4>파주</h4><span class="tot">137<i>건</i></span></div><div class="sbar"><span style="width:81.02%"></span><b class="lbl">81%</b></div><ul><li class="lead"><span>요리(하프)3종세트</span><b>111</b><em>81%</em></li><li><span>비밀이야시그니처세트</span><b>26</b><em>19%</em></li></ul></div></div>
+  </section>
+  <section>
+    <div class="sechead"><h2>주류</h2><span class="count">74,669,400원</span></div>
+    <p class="note">건수가 아니라 매출입니다.</p>
+    <div class="donutwrap"><svg class="donut" viewBox="0 0 160 160" role="img" aria-label="비율"><g transform="rotate(-90 80 80)"><circle class="seg" r="60" cx="80" cy="80" stroke="var(--c1)" stroke-dasharray="129.846 247.146" stroke-dashoffset="-0.000"></circle><circle class="seg" r="60" cx="80" cy="80" stroke="var(--c2)" stroke-dasharray="113.390 263.601" stroke-dashoffset="-131.446"></circle><circle class="seg" r="60" cx="80" cy="80" stroke="var(--c3)" stroke-dasharray="79.671 297.321" stroke-dashoffset="-246.436"></circle><circle class="seg" r="60" cx="80" cy="80" stroke="var(--c4)" stroke-dasharray="36.609 340.382" stroke-dashoffset="-327.706"></circle><circle class="seg" r="60" cx="80" cy="80" stroke="var(--c5)" stroke-dasharray="5.367 371.624" stroke-dashoffset="-365.916"></circle><circle class="seg" r="60" cx="80" cy="80" stroke="var(--c6)" stroke-dasharray="2.508 374.483" stroke-dashoffset="-372.883"></circle></g><text class="pct" x="133.35" y="56.04">35%</text><text class="pct" x="79.55" y="143.50">31%</text><text class="pct" x="20.16" y="79.18">22%</text><text class="pct" x="51.08" y="30.93">10%</text><text class="ctr" x="80" y="77">7,467</text><text class="ctrs" x="80" y="92">만원</text></svg>
+      <div class="tablewrap"><table>
+        <thead><tr><th>품목</th><th class="n">매출</th><th class="p">비율</th></tr></thead>
+        <tbody><tr><td class="nm"><span class="dot c1"></span>중국 주류</td><td class="n">26,035,000</td><td class="p">34.9%</td></tr><tr><td class="nm"><span class="dot c2"></span>생맥주</td><td class="n">22,775,700</td><td class="p">30.5%</td></tr><tr><td class="nm"><span class="dot c3"></span>맥주,소주</td><td class="n">16,097,000</td><td class="p">21.6%</td></tr><tr><td class="nm"><span class="dot c4"></span>와인</td><td class="n">7,568,000</td><td class="p">10.1%</td></tr><tr><td class="nm"><span class="dot c5"></span>기타 (화요,위스키)</td><td class="n">1,380,000</td><td class="p">1.8%</td></tr><tr><td class="nm"><span class="dot c6"></span>하이볼</td><td class="n">813,700</td><td class="p">1.1%</td></tr></tbody>
+      </table></div>
+    </div>
+  </section>
+  <footer>
+    원본 · <code>OneDrive \ 마케팅 \ 월별 판매량 \ 26년 \ 무탄_11월_메뉴출력.xlsx</code>의 「메뉴(출력)」·「기타(출력)」 탭<br>
+    만든 날 2026-12-01 · share_pages.py가 엑셀에서 그대로 옮겼습니다
+  </footer>
+</div>
+
+
+</body></html>

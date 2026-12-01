@@ -1,0 +1,161 @@
+<!doctype html>
+<!DOCTYPE html><html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>지강 11월 판매량</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&amp;family=IBM+Plex+Sans+KR:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap">
+<style>
+:root{
+  --paper:#FAF8F3; --ink:#1B1A15; --soft:#6E695C; --faint:#96907F;
+  --rule:#E5E0D3; --hair:#EFEBE0;
+  --jade:#2F6F5E; --brick:#A6412F; --gold:#8A6B22;
+  --c1:#2F6F5E; --c2:#8A6B22; --c3:#A6412F; --c4:#3F6B84; --c5:#6B4A63; --c6:#6E7A3A;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#141310; --ink:#EDE9DD; --soft:#A9A292; --faint:#7C7666;
+    --rule:#2E2C24; --hair:#26241E;
+    --jade:#79C4AC; --brick:#E08A76; --gold:#D3AC57;
+    --c1:#79C4AC; --c2:#D3AC57; --c3:#E08A76; --c4:#8FB9D4; --c5:#C09ABA; --c6:#B6C57C;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#141310; --ink:#EDE9DD; --soft:#A9A292; --faint:#7C7666;
+  --rule:#2E2C24; --hair:#26241E;
+  --jade:#79C4AC; --brick:#E08A76; --gold:#D3AC57;
+  --c1:#79C4AC; --c2:#D3AC57; --c3:#E08A76; --c4:#8FB9D4; --c5:#C09ABA; --c6:#B6C57C;
+}
+*{box-sizing:border-box}
+body{background:var(--paper); color:var(--ink);
+  font-family:"IBM Plex Sans KR","Malgun Gothic",system-ui,sans-serif;
+  font-size:15px; line-height:1.6; -webkit-text-size-adjust:100%; margin:0}
+header{border-bottom:2px solid var(--ink); padding-bottom:14px}
+.eyebrow{font-size:11px; letter-spacing:.16em; color:var(--jade); font-weight:600; margin:0 0 6px}
+h1{font-family:"Gowun Batang",serif; font-weight:700; font-size:clamp(28px,6vw,40px);
+  line-height:1.15; margin:0; letter-spacing:-.01em; text-wrap:balance}
+.sub{color:var(--soft); font-size:13px; margin:8px 0 0}
+.totals{display:flex; flex-wrap:wrap; gap:4px 26px; border-bottom:1px solid var(--rule); padding:14px 0; margin:0}
+.totals div{display:flex; align-items:baseline; gap:7px}
+.totals dt{font-size:12px; color:var(--soft); margin:0}
+.totals dd{margin:0; font-family:"IBM Plex Mono",monospace; font-weight:500; font-size:16px; font-variant-numeric:tabular-nums}
+.totals dd i{font-style:normal; font-size:11px; color:var(--faint); margin-left:2px}
+.totals .all dd{color:var(--jade)}
+section{margin-top:40px}
+.sechead{display:flex; align-items:baseline; justify-content:space-between; gap:12px}
+h2{font-family:"Gowun Batang",serif; font-weight:700; font-size:21px; margin:0; letter-spacing:-.01em}
+.note{font-size:12px; color:var(--faint); margin:6px 0 0}
+.count{font-size:12px; color:var(--soft); font-family:"IBM Plex Mono",monospace; white-space:nowrap}
+.tablewrap{overflow-x:auto}
+table{width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums}
+th{font-size:11px; font-weight:600; color:var(--soft); text-align:left; letter-spacing:.06em;
+  padding:0 8px 7px; border-bottom:1.5px solid var(--ink); white-space:nowrap}
+td{padding:7px 8px; border-bottom:1px solid var(--hair); vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+th.n,td.n,th.r,td.r,th.c,td.c,th.p,td.p{text-align:right}
+td.r{width:34px; padding-right:2px}
+.rk{font-family:"IBM Plex Mono",monospace; font-size:13px; color:var(--soft)}
+tbody tr:nth-child(-n+3) .rk{color:var(--ink); font-weight:500}
+td.nm{font-size:14px; line-height:1.35; word-break:keep-all}
+td.n{font-family:"IBM Plex Mono",monospace; font-size:13.5px; white-space:nowrap}
+td.p{font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--soft); width:52px}
+td.c{width:52px; padding-left:0}
+.chg{font-size:11px; font-family:"IBM Plex Mono",monospace; white-space:nowrap}
+.chg.up{color:var(--jade)} .chg.down{color:var(--brick)} .chg.same{color:var(--faint)}
+.chg.new{color:var(--gold); font-size:10px}
+.dot{flex:none; width:9px; height:9px; border-radius:2px; display:inline-block; margin-right:7px; vertical-align:1px}
+.dot.c1{background:var(--c1)} .dot.c2{background:var(--c2)} .dot.c3{background:var(--c3)}
+.dot.c4{background:var(--c4)} .dot.c5{background:var(--c5)} .dot.c6{background:var(--c6)}
+.dot.a{background:var(--jade)} .dot.b{background:var(--gold)}
+.donut .seg{fill:none}
+.donut .pct{font-family:"IBM Plex Mono",monospace; font-size:10.5px; font-weight:500; fill:var(--paper); text-anchor:middle}
+.donut .ctr{font-family:"IBM Plex Mono",monospace; font-size:19px; font-weight:500; fill:var(--ink); text-anchor:middle}
+.donut .ctrs{font-size:10px; fill:var(--faint); text-anchor:middle; letter-spacing:.08em}
+footer{margin-top:52px; padding-top:16px; border-top:1px solid var(--rule); font-size:12px; color:var(--faint); line-height:1.8}
+footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--soft); word-break:break-all}
+
+.wrap{max-width:1000px; margin:0 auto; padding:34px 20px 72px}
+th{padding:0 6px 6px} td{padding:6px}
+td.r{width:24px; padding-right:1px}
+.rk{font-size:12px; color:var(--faint)}
+tbody tr:nth-child(-n+3) .rk{color:var(--soft); font-weight:400}
+td.nm{font-size:13.5px} td.n{font-size:13px}
+.grid3{display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:8px 30px; margin-top:16px}
+.storeblock{padding-top:14px; border-top:1px solid var(--rule)}
+.bh{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:9px}
+.bh h3{margin:0; font-size:16px; font-weight:600; font-family:"Gowun Batang",serif}
+.btot{font-family:"IBM Plex Mono",monospace; font-size:15px; font-variant-numeric:tabular-nums}
+.btot i{font-style:normal; font-size:10px; color:var(--faint); margin-left:3px}
+.catblock{display:flex; flex-direction:column; align-items:stretch}
+.donut{width:100%; max-width:190px; height:auto; align-self:center; margin:2px 0 12px}
+.donut .seg{stroke-width:23}
+.donut .pct{font-size:11px} .donut .ctr{font-size:20px}
+.clist{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:4px}
+.clist li{display:flex; align-items:baseline; gap:7px; font-size:13px}
+.clist .cn{flex:1; min-width:0; color:var(--soft)}
+.clist b{font-family:"IBM Plex Mono",monospace; font-weight:500; font-variant-numeric:tabular-nums}
+.clist em{font-style:normal; font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--faint); width:58px; text-align:right; font-variant-numeric:tabular-nums}
+.dot{margin-right:0}
+.matrix{margin-top:12px}
+.matrix td.off{color:var(--faint); opacity:.5}
+.matrix td.sum{color:var(--soft)}
+.matrix tfoot td{border-top:1.5px solid var(--ink); border-bottom:none; font-weight:600; padding-top:8px}
+.matrix tfoot td.n{font-family:"IBM Plex Mono",monospace}
+.sauce{margin-top:18px; padding-top:12px; border-top:1px solid var(--rule)}
+.sauce h4{margin:0; font-size:14px; font-weight:600}
+.sauce-when{font-size:12px; color:var(--soft); font-family:"IBM Plex Mono",monospace}
+.sbar3{display:flex; height:14px; margin:4px 0 14px; overflow:hidden; border-radius:1px}
+.sbar3 i{display:block; height:100%}
+.sbar3 i.c1{background:var(--c1)} .sbar3 i.c2{background:var(--c2)} .sbar3 i.c3{background:var(--c3)}
+.slist{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px}
+.slist li{display:flex; align-items:baseline; gap:9px; font-size:15px}
+.slist .cn{flex:1}
+.slist em{font-style:normal; font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--soft)}
+.slist b{font-family:"IBM Plex Mono",monospace; font-weight:500; font-size:16px; width:62px; text-align:right}
+.pc{font-size:11.5px; color:var(--faint); margin-left:3px}
+td.dim{color:var(--faint)}
+h3.sub3{font-family:"Gowun Batang",serif; font-size:16px; margin:26px 0 0}
+@media (max-width:520px){
+  .wrap{padding:26px 15px 56px}
+  td.nm{font-size:13px} .totals{gap:4px 18px} .sechead{flex-wrap:wrap; gap:2px 10px}
+}
+</style>
+<style id="hl-style">
+tr.hl td { background: color-mix(in srgb, var(--gold) 16%, transparent);
+  box-shadow: inset 0 2px 0 var(--brick), inset 0 -2px 0 var(--brick); font-weight: 600; }
+tr.hl td:first-child { box-shadow: inset 2px 0 0 var(--brick), inset 0 2px 0 var(--brick), inset 0 -2px 0 var(--brick); }
+tr.hl td:last-child { box-shadow: inset -2px 0 0 var(--brick), inset 0 2px 0 var(--brick), inset 0 -2px 0 var(--brick); }
+.store li.hl { outline: 2px solid var(--brick); outline-offset: 1px; border-radius: 2px;
+  background: color-mix(in srgb, var(--gold) 16%, transparent); color: var(--ink); font-weight: 600; }
+</style></head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">2026년 11월 · 지강한식당 3개 매장</p>
+    <h1>지강 11월 판매량</h1>
+    <p class="sub">세트로 팔린 것을 인분으로 풀어서, 실제 인분수로 셌습니다.</p>
+  </header>
+  <dl class="totals"><div><dt>압구정</dt><dd>7,848<i>인분수</i></dd></div><div><dt>잠실</dt><dd>4,562<i>인분수</i></dd></div><div><dt>하남</dt><dd>5,063<i>인분수</i></dd></div><div class="all"><dt>합계</dt><dd>17,473<i>인분수</i></dd></div></dl>
+  <section>
+    <div class="sechead"><h2>매장별</h2><span class="count">17,473건</span></div>
+    <div class="grid3"><div class="storeblock"><div class="bh"><h3>압구정</h3><span class="btot">7,848<i>건</i></span></div><div class="tablewrap"><table><thead><tr><th class="r">&nbsp;</th><th>메뉴</th><th class="n">건</th></tr></thead><tbody><tr><td class="r"><span class="rk">1</span></td><td class="nm">차돌낙곱새</td><td class="n">2,266</td></tr><tr><td class="r"><span class="rk">2</span></td><td class="nm">낙곱새</td><td class="n">1,755</td></tr><tr><td class="r"><span class="rk">3</span></td><td class="nm">철판치즈차돌낙지볶음</td><td class="n">856</td></tr><tr><td class="r"><span class="rk">4</span></td><td class="nm">낙지비빔밥</td><td class="n">727</td></tr><tr><td class="r"><span class="rk">5</span></td><td class="nm">철판치즈낙지볶음</td><td class="n">496</td></tr><tr><td class="r"><span class="rk">6</span></td><td class="nm">낙차새</td><td class="n">456</td></tr><tr><td class="r"><span class="rk">7</span></td><td class="nm">한우육회</td><td class="n">331</td></tr><tr><td class="r"><span class="rk">8</span></td><td class="nm">육회비빔밥</td><td class="n">326</td></tr><tr><td class="r"><span class="rk">9</span></td><td class="nm">철판낙지볶음</td><td class="n">313</td></tr><tr><td class="r"><span class="rk">10</span></td><td class="nm">오곱새</td><td class="n">164</td></tr><tr><td class="r"><span class="rk">11</span></td><td class="nm">철판차돌낙지볶음</td><td class="n">158</td></tr></tbody></table></div></div><div class="storeblock"><div class="bh"><h3>잠실</h3><span class="btot">4,562<i>건</i></span></div><div class="tablewrap"><table><thead><tr><th class="r">&nbsp;</th><th>메뉴</th><th class="n">건</th></tr></thead><tbody><tr><td class="r"><span class="rk">1</span></td><td class="nm">치즈닭갈비</td><td class="n">1,346</td></tr><tr><td class="r"><span class="rk">2</span></td><td class="nm">투움바치즈닭갈비</td><td class="n">656</td></tr><tr><td class="r"><span class="rk">3</span></td><td class="nm">낙곱새</td><td class="n">418</td></tr><tr><td class="r"><span class="rk">4</span></td><td class="nm">차돌낙곱새</td><td class="n">415</td></tr><tr><td class="r"><span class="rk">5</span></td><td class="nm">낙지비빔밥</td><td class="n">399</td></tr><tr><td class="r"><span class="rk">6</span></td><td class="nm">나폴리탄치즈닭갈비</td><td class="n">321</td></tr><tr><td class="r"><span class="rk">7</span></td><td class="nm">치즈낙지닭갈비</td><td class="n">292</td></tr><tr><td class="r"><span class="rk">8</span></td><td class="nm">나폴리탄치즈낙지닭갈비</td><td class="n">180</td></tr><tr><td class="r"><span class="rk">9</span></td><td class="nm">철판낙지볶음</td><td class="n">147</td></tr><tr><td class="r"><span class="rk">10</span></td><td class="nm">투움바치즈낙지닭갈비</td><td class="n">142</td></tr><tr><td class="r"><span class="rk">11</span></td><td class="nm">낙차새</td><td class="n">139</td></tr><tr><td class="r"><span class="rk">12</span></td><td class="nm">철판치즈차돌낙지볶음</td><td class="n">52</td></tr><tr><td class="r"><span class="rk">13</span></td><td class="nm">철판차돌낙지볶음</td><td class="n">34</td></tr><tr><td class="r"><span class="rk">14</span></td><td class="nm">철판치즈낙지볶음</td><td class="n">21</td></tr></tbody></table></div></div><div class="storeblock"><div class="bh"><h3>하남</h3><span class="btot">5,063<i>건</i></span></div><div class="tablewrap"><table><thead><tr><th class="r">&nbsp;</th><th>메뉴</th><th class="n">건</th></tr></thead><tbody><tr><td class="r"><span class="rk">1</span></td><td class="nm">치즈닭갈비</td><td class="n">2,371</td></tr><tr><td class="r"><span class="rk">2</span></td><td class="nm">나폴리탄치즈닭갈비</td><td class="n">692</td></tr><tr><td class="r"><span class="rk">3</span></td><td class="nm">투움바치즈닭갈비</td><td class="n">662</td></tr><tr><td class="r"><span class="rk">4</span></td><td class="nm">치즈낙지닭갈비</td><td class="n">564</td></tr><tr><td class="r"><span class="rk">5</span></td><td class="nm">나폴리탄치즈낙지닭갈비</td><td class="n">288</td></tr><tr><td class="r"><span class="rk">6</span></td><td class="nm">투움바치즈낙지닭갈비</td><td class="n">188</td></tr><tr><td class="r"><span class="rk">7</span></td><td class="nm">철판치즈낙지볶음</td><td class="n">99</td></tr><tr><td class="r"><span class="rk">8</span></td><td class="nm">철판낙지볶음</td><td class="n">90</td></tr><tr><td class="r"><span class="rk">9</span></td><td class="nm">철판치즈차돌낙지볶음</td><td class="n">65</td></tr><tr><td class="r"><span class="rk">10</span></td><td class="nm">철판차돌낙지볶음</td><td class="n">44</td></tr></tbody></table></div></div></div>
+  </section>
+  <section><div class="sechead"><h2>감자파튀 · 어린이메뉴</h2><span class="count">709 · 520건</span></div><div class="grid3"><div class="storeblock"><div class="bh"><h3>감자파튀</h3><span class="btot">709<i>건</i></span></div><div class="tablewrap matrix"><table><thead><tr><th>매장</th><th class="n">단품</th><th class="n">세트구성</th><th class="n">합</th></tr></thead><tbody><tr><td class="nm">압구정</td><td class="n">173</td><td class="n">231</td><td class="n">404</td></tr><tr><td class="nm">잠실</td><td class="n">96</td><td class="n">206</td><td class="n">302</td></tr><tr><td class="nm">하남</td><td class="n dim">0</td><td class="n">3</td><td class="n">3</td></tr></tbody><tfoot><tr><td class="nm">합계</td><td class="n">269</td><td class="n">440</td><td class="n">709</td></tr></tfoot></table></div></div><div class="storeblock"><div class="bh"><h3>어린이메뉴</h3><span class="btot">520<i>건</i></span></div><div class="tablewrap matrix"><table><thead><tr><th>매장</th><th class="n">정가</th><th class="n">평일할인</th><th class="n">합</th></tr></thead><tbody><tr><td class="nm">압구정</td><td class="n dim">0</td><td class="n dim">0</td><td class="n dim">0</td></tr><tr><td class="nm">잠실</td><td class="n">40</td><td class="n dim">0</td><td class="n">40</td></tr><tr><td class="nm">하남</td><td class="n">336</td><td class="n">144</td><td class="n">480</td></tr></tbody><tfoot><tr><td class="nm">합계</td><td class="n">376</td><td class="n">144</td><td class="n">520</td></tr></tfoot></table></div></div></div></section>
+  <section>
+    <div class="sechead"><h2>카테고리별 비율</h2><span class="count">17,473건</span></div>
+    <p class="note">비율은 그 매장 안에서의 몫입니다. 도넛에는 8%가 넘는 것만 적었습니다.</p>
+    <div class="grid3"><div class="storeblock catblock"><div class="bh"><h3>압구정</h3><span class="btot">7,848<i>건</i></span></div><svg class="donut" viewBox="0 0 160 160" role="img" aria-label="비율"><g transform="rotate(-90 80 80)"><circle class="seg" r="58" cx="80" cy="80" stroke="var(--c3)" stroke-dasharray="206.291 158.134" stroke-dashoffset="-0.000"></circle><circle class="seg" r="58" cx="80" cy="80" stroke="var(--c4)" stroke-dasharray="83.051 281.373" stroke-dashoffset="-207.891"></circle><circle class="seg" r="58" cx="80" cy="80" stroke="var(--c5)" stroke-dasharray="47.296 317.128" stroke-dashoffset="-292.543"></circle><circle class="seg" r="58" cx="80" cy="80" stroke="var(--c6)" stroke-dasharray="21.385 343.039" stroke-dashoffset="-341.439"></circle></g><text class="pct" x="136.58" y="96.23">57%</text><text class="pct" x="26.54" y="106.00">23%</text><text class="pct" x="37.68" y="43.84">13%</text><text class="ctr" x="80" y="77">7,848</text><text class="ctrs" x="80" y="92">건</text></svg><ul class="clist"><li><span class="dot c3"></span><span class="cn">낙곱새</span><b>57.0%</b><em>4,477건</em></li><li><span class="dot c4"></span><span class="cn">볶음류</span><b>23.2%</b><em>1,823건</em></li><li><span class="dot c5"></span><span class="cn">비빔밥</span><b>13.4%</b><em>1,053건</em></li><li><span class="dot c6"></span><span class="cn">기타</span><b>6.3%</b><em>495건</em></li></ul></div><div class="storeblock catblock"><div class="bh"><h3>잠실</h3><span class="btot">4,562<i>건</i></span></div><svg class="donut" viewBox="0 0 160 160" role="img" aria-label="비율"><g transform="rotate(-90 80 80)"><circle class="seg" r="58" cx="80" cy="80" stroke="var(--c1)" stroke-dasharray="233.016 131.409" stroke-dashoffset="-0.000"></circle><circle class="seg" r="58" cx="80" cy="80" stroke="var(--c3)" stroke-dasharray="76.046 288.379" stroke-dashoffset="-234.616"></circle><circle class="seg" r="58" cx="80" cy="80" stroke="var(--c5)" stroke-dasharray="30.273 334.151" stroke-dashoffset="-312.261"></circle><circle class="seg" r="58" cx="80" cy="80" stroke="var(--c4)" stroke-dasharray="18.690 345.735" stroke-dashoffset="-344.135"></circle></g><text class="pct" x="132.18" y="108.82">64%</text><text class="pct" x="22.00" y="83.38">21%</text><text class="pct" x="46.08" y="36.45">9%</text><text class="ctr" x="80" y="77">4,562</text><text class="ctrs" x="80" y="92">건</text></svg><ul class="clist"><li><span class="dot c1"></span><span class="cn">닭갈비</span><b>64.4%</b><em>2,937건</em></li><li><span class="dot c3"></span><span class="cn">낙곱새</span><b>21.3%</b><em>972건</em></li><li><span class="dot c5"></span><span class="cn">비빔밥</span><b>8.7%</b><em>399건</em></li><li><span class="dot c4"></span><span class="cn">볶음류</span><b>5.6%</b><em>254건</em></li></ul></div><div class="storeblock catblock"><div class="bh"><h3>하남</h3><span class="btot">5,063<i>건</i></span></div><svg class="donut" viewBox="0 0 160 160" role="img" aria-label="비율"><g transform="rotate(-90 80 80)"><circle class="seg" r="58" cx="80" cy="80" stroke="var(--c1)" stroke-dasharray="341.375 23.049" stroke-dashoffset="-0.000"></circle><circle class="seg" r="58" cx="80" cy="80" stroke="var(--c4)" stroke-dasharray="19.849 344.575" stroke-dashoffset="-342.975"></circle></g><text class="pct" x="90.66" y="140.51">94%</text><text class="ctr" x="80" y="77">5,063</text><text class="ctrs" x="80" y="92">건</text></svg><ul class="clist"><li><span class="dot c1"></span><span class="cn">닭갈비</span><b>94.1%</b><em>4,765건</em></li><li><span class="dot c4"></span><span class="cn">볶음류</span><b>5.9%</b><em>298건</em></li></ul></div></div>
+  </section>
+  <section><div class="sechead"><h2>닭갈비 소스별 비율</h2><span class="count">새 소스가 나온 날부터</span></div><p class="note">한 달 전체로 보면 중간에 나온 메뉴의 몫이 작게 보여서, 새 소스가 처음 팔린 날부터 일별 수집분으로 셌습니다. 낙지가 들어간 메뉴도 같은 소스에 합쳤습니다.</p><div class="grid3"><div class="storeblock catblock"><div class="bh"><h3>잠실</h3><span class="sauce-when">11/1부터 · 30일</span></div><svg class="donut" viewBox="0 0 160 160" role="img" aria-label="비율"><g transform="rotate(-90 80 80)"><circle class="seg" r="58" cx="80" cy="80" stroke="var(--c1)" stroke-dasharray="201.644 162.781" stroke-dashoffset="-0.000"></circle><circle class="seg" r="58" cx="80" cy="80" stroke="var(--c2)" stroke-dasharray="97.416 267.008" stroke-dashoffset="-203.244"></circle><circle class="seg" r="58" cx="80" cy="80" stroke="var(--c3)" stroke-dasharray="60.564 303.860" stroke-dashoffset="-302.260"></circle></g><text class="pct" x="137.05" y="93.96">56%</text><text class="pct" x="25.61" y="103.64">27%</text><text class="pct" x="50.38" y="33.63">17%</text><text class="ctr" x="80" y="77">2,937</text><text class="ctrs" x="80" y="92">인분</text></svg><ul class="clist"><li><span class="dot c1"></span><span class="cn">오리지널</span><b>55.8%</b><em>1,638건</em></li><li><span class="dot c2"></span><span class="cn">투움바</span><b>27.2%</b><em>798건</em></li><li><span class="dot c3"></span><span class="cn">나폴리탄</span><b>17.1%</b><em>501건</em></li></ul></div><div class="storeblock catblock"><div class="bh"><h3>하남</h3><span class="sauce-when">11/1부터 · 29일</span></div><svg class="donut" viewBox="0 0 160 160" role="img" aria-label="비율"><g transform="rotate(-90 80 80)"><circle class="seg" r="58" cx="80" cy="80" stroke="var(--c1)" stroke-dasharray="222.867 141.557" stroke-dashoffset="-0.000"></circle><circle class="seg" r="58" cx="80" cy="80" stroke="var(--c2)" stroke-dasharray="63.408 301.017" stroke-dashoffset="-224.467"></circle><circle class="seg" r="58" cx="80" cy="80" stroke="var(--c3)" stroke-dasharray="73.350 291.075" stroke-dashoffset="-289.475"></circle></g><text class="pct" x="134.19" y="104.16">62%</text><text class="pct" x="24.29" y="99.63">18%</text><text class="pct" x="45.08" y="37.19">21%</text><text class="ctr" x="80" y="77">4,765</text><text class="ctrs" x="80" y="92">인분</text></svg><ul class="clist"><li><span class="dot c1"></span><span class="cn">오리지널</span><b>61.6%</b><em>2,935건</em></li><li><span class="dot c2"></span><span class="cn">투움바</span><b>17.8%</b><em>850건</em></li><li><span class="dot c3"></span><span class="cn">나폴리탄</span><b>20.6%</b><em>980건</em></li></ul></div></div></section>
+  
+  <footer>
+    원본 · <code>OneDrive \ 마케팅 \ 월별 판매량 \ 26년 \ 지강_11월_종합.xlsx</code>의 「종합」 탭<br>
+    감자파튀와 어린이메뉴는 「종합」에 없어서 <code>OneDrive \ 마케팅 \ 월별 판매량 \ 26년 \ 지강 11월.xlsx</code>의 매장별 원본에서 직접 셌습니다<br>
+    세트로 팔린 것은 인분으로 환산했습니다.<br>
+    만든 날 2026-12-01 · share_pages.py가 엑셀에서 그대로 옮겼습니다
+  </footer>
+</div>
+
+
+</body></html>
