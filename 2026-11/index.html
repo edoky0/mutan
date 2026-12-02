@@ -80,6 +80,8 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(-
 .wrap{max-width:940px; margin:0 auto; padding:34px 20px 72px}
 .tablewrap{margin-top:12px}
 td.n{width:66px}
+.discount s{color:var(--faint); font-size:.82em; margin-left:5px; font-weight:400}
+.discount td.d,.discount th.d{white-space:nowrap; width:1%; color:var(--soft)}
 .discount tfoot td{font-weight:600; border-top:1.5px solid var(--ink); border-bottom:0}
 .donutwrap{display:flex; align-items:center; gap:28px; flex-wrap:wrap; margin-top:14px}
 .donut{width:190px; height:190px; flex:none}
@@ -276,11 +278,11 @@ tr.hl td:last-child { box-shadow: inset -2px 0 0 var(--brick), inset 0 2px 0 var
   </section>
   <section class="discount">
     <div class="sechead"><h2>파주 무탄데이 50% 할인</h2><span class="count">5개 메뉴 · 111건 · 2,973,000원</span></div>
-    <p class="note">파주점에서 반값으로 판 요리입니다. 위 메뉴 순위의 건수에도 들어 있습니다.</p>
+    <p class="note">파주점 단독, 매주 월요일에 메뉴 하나를 반값으로 팝니다(한 팀 1개). 건수는 한 달 합이고, 위 메뉴 순위의 건수에도 들어 있습니다.</p>
     <div class="tablewrap"><table>
-      <thead><tr><th>메뉴</th><th class="p">할인가</th><th class="n">건수</th><th class="n">매출</th></tr></thead>
-      <tbody><tr><td class="nm">약돌돼지 탕수육</td><td class="p">24,500</td><td class="n">40</td><td class="n">980,000</td></tr><tr><td class="nm">고추유린기</td><td class="p">24,500</td><td class="n">28</td><td class="n">686,000</td></tr><tr><td class="nm">갑오징어 양장피</td><td class="p">29,000</td><td class="n">20</td><td class="n">580,000</td></tr><tr><td class="nm">전가복 누룽지탕</td><td class="p">34,000</td><td class="n">12</td><td class="n">408,000</td></tr><tr><td class="nm">대파크림치즈새우(8P)</td><td class="p">29,000</td><td class="n">11</td><td class="n">319,000</td></tr></tbody>
-      <tfoot><tr><td class="nm">합계</td><td></td><td class="n">111</td><td class="n">2,973,000</td></tr></tfoot>
+      <thead><tr><th class="d">날짜</th><th>메뉴</th><th class="p">할인가 <s>정가</s></th><th class="n">건수</th><th class="n">매출</th></tr></thead>
+      <tbody><tr><td class="d">11/2(월)</td><td class="nm">대파크림치즈새우(8P)</td><td class="p">29,000<s>58,000</s></td><td class="n">11</td><td class="n">319,000</td></tr><tr><td class="d">11/9(월)</td><td class="nm">고추유린기</td><td class="p">24,500<s>49,000</s></td><td class="n">28</td><td class="n">686,000</td></tr><tr><td class="d">11/16(월)</td><td class="nm">갑오징어 양장피</td><td class="p">29,000<s>58,000</s></td><td class="n">20</td><td class="n">580,000</td></tr><tr><td class="d">11/23(월)</td><td class="nm">약돌돼지 볶음탕수육</td><td class="p">24,500<s>49,000</s></td><td class="n">40</td><td class="n">980,000</td></tr><tr><td class="d">11/30(월)</td><td class="nm">전가복 누룽지탕</td><td class="p">34,000<s>68,000</s></td><td class="n">12</td><td class="n">408,000</td></tr></tbody>
+      <tfoot><tr><td></td><td class="nm">합계</td><td></td><td class="n">111</td><td class="n">2,973,000</td></tr></tfoot>
     </table></div>
   </section>
   <footer>
