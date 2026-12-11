@@ -538,7 +538,7 @@ function render(){
   const app=$('#app');app.className='wrap'+(r==='team'&&U.team?' wide':'');
   if(S.mode==='wait'){app.innerHTML='<p class="loading">불러오는 중…</p>';return}
   {const ready=r==='guest'||(r==='store'&&U.store)||(r==='team'&&U.team);let seen=null;try{seen=localStorage.getItem('amb-help-'+r)}catch(e){}if(ready&&!seen&&!U.sheet){U.sheet={type:'help',r};try{localStorage.setItem('amb-help-'+r,'1')}catch(e){}}}
-  const ban=S.mode==='local'?'<div class="banner">체험 모드입니다. 공유 저장소에 연결이 안 돼 예시 회원으로 보여 드리고, 여기서 바꾼 것은 저장되지 않습니다.</div>':'';
+  const ban=S.mode==='local'?'<div class="banner">체험판입니다. 여기서 누른 것은 저장되지 않습니다.</div>':'';
   app.innerHTML=ban+(r==='store'?storeV():r==='team'?teamV():guestV());
   const sb=$('#sheet');sb.classList.toggle('on',!!U.sheet);$('#sbox').innerHTML=sheetV();
   if(U.sheet&&U.sheet.type==='qr'&&window.QRCode){try{new QRCode($('#qrbox'),{text:APP_URL+'#guest',width:220,height:220,colorDark:'#2a0d0c',colorLight:'#ffffff'})}catch(e){}}
