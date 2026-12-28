@@ -139,6 +139,7 @@ button.stat:hover{border-color:var(--gold)}
 .usecard .v{font-family:"Noto Serif KR",serif;font-weight:700;font-size:21px;color:var(--gold);line-height:1.25}
 .ulist{list-style:none;padding:0;margin:10px 0 0}.ulist li{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.ulist li>span:nth-child(2){flex:1;min-width:0}.ulist b{display:block;font-size:14.5px}.ulist small{color:var(--mute)}
 .ulist .thumb .tk{filter:grayscale(1);opacity:.7}
+.tpv{display:flex;gap:16px;align-items:center}.tpv .tw{width:150px;flex:none}.tpv b{font-size:18px}
 .catg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px;margin-top:12px}.cat{display:flex;flex-direction:column;gap:6px}.cat img{width:100%;border-radius:10px}.cat b{font-size:14px}
 .helpb{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--gold);font-weight:700;font-size:18px;flex:none}
 .howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
@@ -315,8 +316,12 @@ const val=id=>esc(U.f[id]??'');
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2400)}
 
 function mkCoupons(start){const c=[];for(let i=1;i<=4;i++)c.push({id:'h'+i+'-'+start,type:'half',label:'단품 50%',sub:'분기별 쿠폰 '+i+'/4',state:'ready'});for(let i=1;i<=2;i++)c.push({id:'b'+i+'-'+start,type:'bday',label:'생일 식사권',sub:'가입 때 미리 드림 '+i+'/2',state:'ready'});const nm=S.cfg.newMenu;if(nm&&!(nm.until&&nm.until<today()))c.push(taste(nm));return c}
-function taste(nm){return{id:'t-'+nm.key,type:'taste',key:nm.key,label:nm.name,sub:'신메뉴 시식권',until:nm.until||'',img:nm.img||'',lunch:!!nm.lunch,state:'ready'}}
+function taste(nm){return{id:'t-'+nm.key,type:'taste',key:nm.key,label:nm.name,sub:'신메뉴 시식권',until:nm.until||'',img:nm.img||'',pic:!!nm.pic,lunch:!!nm.lunch,state:'ready'}}
 const TASTES=[{key:'taean',name:'태안 김 해물짬뽕',img:'taean-gim-jjamppong'},{key:'pyogo',name:'풍미 표고버섯 덴뿌라',img:'pyogo-tempura'},{key:'daepa',name:'대파크림치즈새우(8P)',img:'daepa-cream-shrimp'},{key:'mungyeong',name:'문경약돌돼지 간짜장',img:'mungyeong-ganjjajang',lunch:1},{key:'mapa',name:'한우 마파두부 덮밥',img:'hanwoo-mapa',lunch:1},{key:'yetnal',name:'옛날볶음밥',img:'yetnal-bokkeumbap',lunch:1}];
+/* 앱에서 올린 시식권 그림. 시식권 칸(343:625)에 맞춰 넣고 남는 자리는 시식권 바탕색으로 채운다 — 그림이 잘리지 않게 */
+const PIC={};
+async function tasteImg(file){const u=URL.createObjectURL(file);try{const i=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});const c=document.createElement('canvas'),x=c.getContext('2d');c.width=686;c.height=1250;x.fillStyle='#2f2f30';x.fillRect(0,0,686,1250);const k=Math.min(686/i.naturalWidth,1250/i.naturalHeight),w=i.naturalWidth*k,h=i.naturalHeight*k;x.drawImage(i,(686-w)/2,(1250-h)/2,w,h);return c.toDataURL('image/jpeg',.86)}finally{URL.revokeObjectURL(u)}}
+const tpv=()=>`<p class="small mute">손님에게 이렇게 보입니다</p><div class="tpv"><div class="tw">${ticket({type:'taste',pic:1,key:'new',label:''})}</div><div><b>${esc((U.f['t-mn']||'').trim()||'메뉴 이름')}</b><p class="small mute">신메뉴 시식권<br>${U.f['t-mu']?dot(U.f['t-mu'])+'까지':'회원 기간이 끝날 때까지'}<br>${U.f['t-ml']?LUNCH:'신메뉴 1인분 무료 시식'}</p></div></div>`;
 const LUNCH='점심특선 · 평일 월~금 오후 2시까지 · 공휴일 제외';
 const addM=(s,n)=>{const d=new Date(s+'T00:00:00');d.setMonth(d.getMonth()+n);return ymd(d)};
 const md2=s=>{const d=new Date(s+'T00:00:00');return (d.getMonth()+1)+'월 '+d.getDate()+'일'};
@@ -495,6 +500,7 @@ function tkCard(c,m){
   return lk?`<div class="tw lock">${inner}</div>`:`<button class="tw" data-act="g-cp" data-id="${esc(c.id)}">${inner}</button>`;
 }
 function ticket(c){
+  if(c.type==='taste'&&c.pic)return `<div class="tk img">${PIC[c.key]?`<img src="${esc(PIC[c.key])}" alt="${esc(c.label)} 시식권">`:'<img src="assets/emblem.png" alt="" style="object-fit:contain;padding:30%">'}</div>`;
   if(c.type==='taste'&&c.img)return `<div class="tk img"><img src="assets/cp/${esc(c.img)}.png" alt="${esc(c.label)} 시식권" loading="lazy"></div>`;
   const d=c.type==='half'?{t1:'엠버서더 전용 할인권',t2:'AMBASSADOR ONLY COUPON',tag:'단품 | 50%',t3:'단품 메뉴 50% 할인',ph:'truffle-jjajang.webp'}
     :c.type==='bday'?{t1:'엠버서더 생일 식사권',t2:'AMBASSADOR BIRTHDAY GIFT',tag:'생일 | 식사권',t3:won(S.cfg.bdayAmt)+' 식사',ph:'nurungji-tang.webp'}
@@ -606,8 +612,9 @@ function teamV(){
   else if(U.ttab==='mem'){const q=(U.f['t-q']||'').trim();const list=S.members.filter(m=>m.status!=='pending'&&m.status!=='collect'&&(!q||m.name.includes(q)||m.p4===q)).sort((a,b)=>(a.expire||'')<(b.expire||'')?-1:1);
     b=`<label class="f" style="max-width:320px;margin-bottom:12px">이름이나 뒤 4자리로 찾기<input id="t-q" value="${val('t-q')}"></label><div class="scroll"><table class="stack"><thead><tr><th>이름</th><th>뒤 4자리</th><th>기간</th><th class="num">남은 날</th><th class="num">스탬프</th><th class="num">남은 쿠폰</th><th>상태</th><th></th></tr></thead><tbody>${list.map(m=>`<tr><td>${esc(m.name)}</td><td>${esc(m.p4)}</td><td>${m.join?dot(m.join)+' ~ '+dot(m.expire):'-'}</td><td class="num">${m.expire?left(m.expire):'-'}</td><td class="num">${m.reviews||0}/${NEED}</td><td class="num">${readyN(m)}</td><td>${chip(m)}${m.test?' <span class="chip dim">시험</span>':''}</td><td><button class="btn ghost sm" data-act="t-rev" data-id="${esc(m.id)}" data-v="1">스탬프 +1</button> <button class="btn ghost sm" data-act="t-rev" data-id="${esc(m.id)}" data-v="-1" aria-label="스탬프 빼기">−1</button>${m.test?` <button class="btn ghost sm" data-act="t-del" data-id="${esc(m.id)}">지우기</button>`:''}</td></tr>`).join('')}</tbody></table></div>${list.length?'':'<p class="empty">찾는 회원이 없습니다</p>'}`;}
   else if(U.ttab==='menu'){const nm=S.cfg.newMenu;const act=S.members.filter(m=>m.status==='active'&&left(m.expire)>=0);
-    b=`<div class="grid2"><form class="panel stack-g" id="t-menuf"><h3>신메뉴 시식권 보내기</h3><p class="small mute">등록하면 지금 이용 중인 엠버서더 ${act.length}명 모두에게 시식권이 한 장씩 들어갑니다. 나중에 승인되는 회원도 기한 안이면 받습니다.</p><label class="f">메뉴 이름<input id="t-mn" required value="${val('t-mn')}" placeholder="예: 청담 누룽지탕"></label><label class="f">쓸 수 있는 마지막 날<input id="t-mu" type="date" value="${val('t-mu')}"></label><button class="btn">등록하고 보내기</button></form>
-    <div class="panel" style="grid-column:1/-1"><h3>시식권 디자인</h3><p class="small mute">마케팅·디자인팀 방에서 만든 시식권입니다. 「보내기」를 누르면 이용 중인 엠버서더 ${act.length}명에게 이 시식권이 들어갑니다. 위 「쓸 수 있는 마지막 날」을 같이 씁니다.</p><div class="catg">${TASTES.map(t=>{const got=S.members.filter(m=>(m.coupons||[]).some(c=>c.key===t.key)).length,us=S.members.filter(m=>(m.coupons||[]).some(c=>c.key===t.key&&c.state==='used')).length;return `<div class="cat"><img src="assets/cp/${t.img}.png" alt="${esc(t.name)}"><b>${esc(t.name)}</b><span class="small mute">받은 ${got}명 · 쓴 ${us}명</span><button class="btn ghost sm" data-act="t-sendt" data-v="${t.key}">보내기</button></div>`}).join('')}</div></div>
+    const all=[...(S.cfg.tastes||[]).slice().reverse().map(t=>({...t,pic:1})),...TASTES],ask=k=>U.undo==='send|'+k;
+    b=`<div class="grid2"><form class="panel stack-g" id="t-menuf"><h3>새 시식권 만들어 보내기</h3><label class="shot alt">${U.tp?'그림 바꾸기':'1. 시식권 그림 고르기'}<small>디자인팀이 만든 그림 파일</small><input type="file" id="t-mp" accept="image/*"></label><label class="f">2. 메뉴 이름<input id="t-mn" required maxlength="40" value="${val('t-mn')}" placeholder="예: 청담 누룽지탕"></label><label class="f">3. 쓸 수 있는 마지막 날<input id="t-mu" type="date" min="${today()}" value="${val('t-mu')}"></label><label class="f" style="display:flex;gap:10px;align-items:center;color:var(--ink)"><input type="checkbox" id="t-ml" style="width:22px;height:22px;flex:none" ${U.f['t-ml']?'checked':''}><span>평일 점심에만 쓰는 메뉴</span></label><div id="t-pv">${U.tp?tpv():''}</div><button class="btn full">${ask('new')?`한 번 더 누르면 ${act.length}명에게 갑니다`:'4. 회원 '+act.length+'명에게 보내기'}</button><p class="small mute">나중에 승인되는 회원도 기한 안이면 받습니다. 보낸 뒤에는 거둘 수 없습니다.</p></form>
+    <div class="panel" style="grid-column:1/-1"><h3>시식권 디자인</h3><p class="small mute">전에 만든 시식권입니다. 위에서 「쓸 수 있는 마지막 날」을 고르고 「보내기」를 누릅니다. 이미 받은 회원에게는 또 가지 않습니다.</p><div class="catg">${all.map(t=>{const got=S.members.filter(m=>(m.coupons||[]).some(c=>c.key===t.key)).length,us=S.members.filter(m=>(m.coupons||[]).some(c=>c.key===t.key&&c.state==='used')).length;return `<div class="cat">${t.pic?ticket({...t,type:'taste',label:t.name}):`<img src="assets/cp/${t.img}.png" alt="${esc(t.name)}">`}<b>${esc(t.name)}</b><span class="small mute">받은 ${got}명 · 쓴 ${us}명</span><button class="btn ghost sm" data-act="t-sendt" data-v="${esc(t.key)}">${ask(t.key)?'한 번 더 누르기':'보내기'}</button></div>`}).join('')}</div></div>
     <div class="panel"><h3>지금 나가 있는 시식권</h3>${nm?`<p style="margin-top:10px"><b>${esc(nm.name)}</b></p><p class="small mute">${nm.until?dot(nm.until)+'까지':'기한 없음'} · 등록 ${dot(nm.at)}</p><p class="small mute" style="margin-top:6px">쓴 사람 ${usedList().filter(c=>c.id==='t-'+nm.key).length}명 / 받은 사람 ${S.members.filter(m=>(m.coupons||[]).some(c=>c.id==='t-'+nm.key)).length}명</p><button class="btn ghost sm" style="margin-top:10px" data-act="t-menuoff">새 회원에게 그만 주기</button>`:'<p class="empty" style="margin-top:10px">없습니다</p>'}</div></div>`;}
   else if(U.ttab==='num'){const t=today(),mo=t.slice(0,7),u=usedList().filter(c=>c.usedAt.slice(0,7)===mo);const mx=Math.max(1,...STORES.map(s=>u.filter(c=>c.store===s).length));
     const act=S.members.filter(m=>m.status==='active'&&left(m.expire)>=0).length;
@@ -749,15 +756,17 @@ const A={
   't-back':(v,id)=>{const [mid,rid]=String(id).split('|');if(!askBack(id))return;const m=byId(mid),r=(m.receipts||[]).find(x=>x.id===rid);if(!r||r.state!=='ok')return;const n={...m,reviews:Math.max(0,(m.reviews||0)-1),receipts:m.receipts.map(x=>x.id===rid?{...x,state:'no',why:'결제 취소·환불',doneAt:stamp()}:x)};if((m.status==='pending'||m.status==='hold')&&n.reviews<NEED)n.status='collect';put('members',n);toast('스탬프를 거뒀습니다')},
   't-end':(v,id)=>{put('members',{...byId(id),status:'ended'});toast('종료했습니다')},
   't-rf':v=>{U.rf=v;render()},
-  't-sendt':async v=>{const t=TASTES.find(x=>x.key===v);if(!t)return;const nm={key:t.key,name:t.name,img:t.img,lunch:!!t.lunch,until:U.f['t-mu']||'',at:today()};await put('config',{...S.cfg,newMenu:nm});let k=0;for(const m of S.members.filter(x=>x.status==='active'&&left(x.expire)>=0)){if((m.coupons||[]).some(c=>c.key===t.key))continue;await put('members',{...m,coupons:[...(m.coupons||[]),taste(nm)]});k++}toast(t.name+' 시식권을 '+k+'명에게 보냈습니다');render()},
+  't-sendt':async v=>{const t=TASTES.find(x=>x.key===v);if(!t||!askUndo('send|'+v))return;const nm={key:t.key,name:t.name,img:t.img,lunch:!!t.lunch,until:U.f['t-mu']||'',at:today()};await put('config',{...S.cfg,newMenu:nm});let k=0;for(const m of S.members.filter(x=>x.status==='active'&&left(x.expire)>=0)){if((m.coupons||[]).some(c=>c.key===t.key))continue;await put('members',{...m,coupons:[...(m.coupons||[]),taste(nm)]});k++}toast(t.name+' 시식권을 '+k+'명에게 보냈습니다');render()},
   't-menuoff':()=>{put('config',{...S.cfg,newMenu:null});toast('새 회원에게는 시식권이 안 나갑니다')}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const f=A[b.dataset.act];if(f){e.preventDefault();f(b.dataset.v,b.dataset.id,b)}});
 document.addEventListener('input',e=>{const t=e.target;if(!t.id)return;U.f[t.id]=t.type==='checkbox'?t.checked:t.value;if(t.id==='s-q'||t.id==='s-q4'){const r=$('#s-res');if(r)r.innerHTML=findRes()}if(t.id==='t-q'||t.id==='t-rq')render()});
 document.addEventListener('change',async e=>{const t=e.target;
+  if(t.id==='t-mp'){const f=t.files&&t.files[0];if(!f)return;try{U.tp=PIC.new=await tasteImg(f)}catch(x){toast('그림을 읽지 못했습니다. JPG나 PNG로 골라 주세요')}render();return}
   if(t.id==='u-ph'||t.id==='u-ph2'){const f=t.files&&t.files[0];if(!f)return;if(!/^image\//.test(f.type)){U.uerr='사진 파일을 골라 주세요';render();return}
     try{const blob=await shrink(f);if(U.ph)URL.revokeObjectURL(U.ph.url);U.ph={blob,url:URL.createObjectURL(blob)};U.uerr=''}catch(x){U.uerr='사진을 읽지 못했습니다. 다시 찍어 주세요'}render();return}
-  if(t.id)U.f[t.id]=t.type==='checkbox'?t.checked:t.value});
+  if(t.id)U.f[t.id]=t.type==='checkbox'?t.checked:t.value;
+  if(/^t-m[nul]$/.test(t.id)&&U.tp){const p=$('#t-pv');if(p)p.innerHTML=tpv()}});
 document.addEventListener('submit',async e=>{
   e.preventDefault();const id=e.target.id;
   if(id==='g-login'){const n=(U.f['g-name']||'').trim(),p=(U.f['g-p4']||'').trim();if(!n||!/^\d{4}$/.test(p)){toast('이름과 휴대폰 뒤 4자리(숫자)를 넣어 주세요');return}const m=S.members.find(x=>x.name===n&&x.p4===p&&x.status!=='ended');if(!m){U.miss={name:n,p4:p};render();setTimeout(()=>{const e=document.getElementById('miss');if(e)e.scrollIntoView({behavior:'smooth',block:'center'})},30);return}U.miss=null;U.guest=m.id;ss('g',m.id);render()}
@@ -775,7 +784,7 @@ document.addEventListener('submit',async e=>{
     if(!photo)MEM_PH[rid]=U.ph.url;
     const cur=byId(U.guest)||m;put('members',{...cur,receipts:[...(cur.receipts||[]),{id:rid,photo,at:stamp(),state:'wait'}]});
     U.ph=null;U.upBusy=false;U.uerr='';U.sheet=null;render();toast('올렸습니다. 확인 후 다음 날 스탬프가 올라갑니다')}
-  if(id==='t-menuf'){const n=(U.f['t-mn']||'').trim();if(!n)return;const nm={key:Date.now().toString(36),name:n,until:U.f['t-mu']||'',at:today()};await put('config',{...S.cfg,newMenu:nm});
+  if(id==='t-menuf'){const n=(U.f['t-mn']||'').trim();if(!n)return;if(!U.tp){toast('시식권 그림을 골라 주세요');return}if(!askUndo('send|new'))return;const nm={key:Date.now().toString(36),name:n,pic:1,lunch:!!U.f['t-ml'],until:U.f['t-mu']||'',at:today()};PIC[nm.key]=U.tp;U.tp=null;await put('config',{...S.cfg,newMenu:nm,tastes:[...(S.cfg.tastes||[]),{key:nm.key,name:n,lunch:nm.lunch}]});
     let k=0;for(const m of S.members.filter(x=>x.status==='active'&&left(x.expire)>=0)){await put('members',{...m,coupons:[...(m.coupons||[]),taste(nm)]});k++}U.f['t-mn']='';toast(k+'명에게 시식권을 보냈습니다');render()}
   if(id==='t-setf'){const pins={};for(const s of STORES){const v=(document.getElementById('pin-'+s).value||'').trim();if(!/^\d{4}$/.test(v)){toast(s+' 번호를 숫자 4자리로 넣어 주세요');return}pins[s]=v}const tp=$('#pin-team').value.trim();if(!/^\d{4}$/.test(tp)){toast('팀 번호를 숫자 4자리로 넣어 주세요');return}const pv=Math.max(1,Math.min(9,parseInt($('#set-pv').value,10)||1)),bd=Math.max(0,parseInt($('#set-bd').value,10)||0);put('config',{...S.cfg,storePins:pins,teamPin:tp,perVisit:pv,bdayAmt:bd,trial:$('#set-tr').checked,quarterly:$('#set-q').checked});toast('저장했습니다')}
 });
@@ -798,6 +807,7 @@ async function send(a,d){
     if(j.cfg)S.cfg={...DEF,storePins:{},teamPin:'',...j.cfg};
     if(j.members){S.members=j.members;S.reports=j.reports}
     if(r==='t'&&j.members)setTimeout(photos,0);
+    if(r!=='s')setTimeout(()=>pics(r),0);
     if(r==='g'&&j.me)U.guest=j.me;if(r==='s'&&j.store)U.store=j.store;if(r==='t'&&j.members)U.team=true;
   }
   return j;
@@ -836,6 +846,18 @@ async function photos(){
     const j=await(await fetch(API,{method:'POST',body:JSON.stringify({a:'t.photo',id:r.mid,rid:r.id,token:tk('t')})})).json();
     if(j.ok){MEM_PH[r.id]=URL.createObjectURL(new Blob([Uint8Array.from(atob(j.photo),c=>c.charCodeAt(0))],{type:'image/jpeg'}));n++}}}catch(e){}
   phBusy=false;if(n&&route()==='team')render();
+}
+/* 앱에서 올린 시식권 그림. 한 번 받은 것은 폰에 두고 다시 안 받는다 */
+const picBusy={};
+async function pics(r){
+  const keys=r==='t'?(S.cfg.tastes||[]).map(x=>x.key):S.members.flatMap(m=>(m.coupons||[]).filter(c=>c.pic).map(c=>c.key));let n=0;
+  for(const k of new Set(keys)){
+    if(PIC[k]||picBusy[k]||!tk(r))continue;picBusy[k]=1;
+    try{PIC[k]=localStorage.getItem('amb-pic-'+k)||''}catch(e){}
+    if(!PIC[k])try{const j=await(await fetch(API,{method:'POST',body:JSON.stringify({a:r+'.pic',key:k,token:tk(r)})})).json();if(j.ok){PIC[k]='data:image/jpeg;base64,'+j.pic;try{localStorage.setItem('amb-pic-'+k,PIC[k])}catch(e){}}}catch(e){}
+    picBusy[k]=0;if(PIC[k])n++;
+  }
+  if(n&&ROLE[route()]===r&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))render();
 }
 const asData=b=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(b)});
 
@@ -904,7 +926,7 @@ Object.assign(A,{
   't-ok':team('ok','승인했습니다. 쿠폰이 들어갔습니다'),'t-hold':team('hold','보류했습니다'),'t-rev':team('rev'),
   't-kakao':team('kakao','카톡채널 추가를 확인했습니다'),'t-back':(v,id)=>{if(!askBack(id))return;const [mid,rid]=String(id).split('|');run('t.revoke',{id:mid,rid},()=>toast('스탬프를 거뒀습니다'))},
   't-end':team('end','종료했습니다'),
-  't-sendt':v=>run('t.menu',{key:v,until:U.f['t-mu']||''},j=>toast('시식권을 '+j.sent+'명에게 보냈습니다')),
+  't-sendt':v=>{if(askUndo('send|'+v))run('t.menu',{key:v,until:U.f['t-mu']||''},j=>toast('시식권을 '+j.sent+'명에게 보냈습니다'))},
   't-menuoff':()=>run('t.menu',{off:true},()=>toast('새 회원에게는 시식권이 안 나갑니다')),
   't-del':(v,id)=>run('t.clear',{id},()=>toast('시험 회원을 지웠습니다')),
   't-clear':()=>{if(!U.clearAsk){U.clearAsk=true;toast('한 번 더 누르면 지웁니다');setTimeout(()=>{U.clearAsk=false},4000);return}U.clearAsk=false;run('t.clear',{},j=>toast('시험 회원 '+j.cleared+'명을 지웠습니다'))}
@@ -916,7 +938,8 @@ document.addEventListener('submit',e=>{
   if(id==='g-applyf')run('g.apply',{name:g('a-name'),p4:g('a-p4'),bm:g('a-bm')||1,naver:g('a-nv'),from:g('a-from'),agree:!!U.f['a-ok'],privacy:!!U.f['a-pv']},()=>{U.gview='home';toast('시작했습니다. 오늘 영수증을 올려 주세요')},x=>setTimeout(()=>{const el=$('#a-err');if(el)el.textContent=x.message},0));
   if(id==='g-upf'){if(!U.ph||U.upBusy||busy)return;U.upBusy=true;render();
     asData(U.ph.blob).then(photo=>run('g.receipt',{photo},()=>{URL.revokeObjectURL(U.ph.url);U.ph=null;U.uerr='';U.sheet=null;toast('올렸습니다. 확인 후 다음 날 스탬프가 올라갑니다')},x=>{U.uerr=x.message})).catch(()=>{U.uerr='사진을 읽지 못했습니다. 다시 찍어 주세요'}).finally(()=>{U.upBusy=false;render()})}
-  if(id==='t-menuf')run('t.menu',{name:g('t-mn'),until:g('t-mu')},j=>{U.f['t-mn']='';toast(j.sent+'명에게 시식권을 보냈습니다')});
+  if(id==='t-menuf'){if(!U.tp){toast('시식권 그림을 골라 주세요');return}if(!g('t-mn')){toast('메뉴 이름을 넣어 주세요');return}if(!askUndo('send|new'))return;const pic=U.tp;
+    run('t.menu',{name:g('t-mn'),until:g('t-mu'),lunch:!!U.f['t-ml'],photo:pic},j=>{PIC[j.cfg.newMenu.key]=pic;U.tp=null;U.f['t-mn']='';U.f['t-ml']=false;toast(j.sent+'명에게 시식권을 보냈습니다')})}
   if(id==='t-setf'){const storePins={};for(const s of STORES)storePins[s]=document.getElementById('pin-'+s).value.trim();
     run('t.config',{storePins,teamPin:$('#pin-team').value.trim(),perVisit:$('#set-pv').value,bdayAmt:$('#set-bd').value,quarterly:$('#set-q').checked,kakaoUrl:$('#set-kk').value.trim()},()=>toast('저장했습니다'))}
 },true);
