@@ -92,7 +92,7 @@ textarea{min-height:76px;resize:vertical}
 .cp .stub small{display:block;font-family:"Noto Sans KR",sans-serif;font-size:12px;font-weight:500;color:var(--mute)}
 .cp b{display:block}
 .cp .sub{display:block;font-size:13px;color:var(--mute)}
-.bnav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(460px,100%);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:rgba(29,8,7,.96);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:30;backdrop-filter:blur(8px)}
+.bnav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(460px,100%);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:rgba(29,8,7,.96);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:30;backdrop-filter:blur(8px)}
 .bnav button{border:0;background:none;min-height:48px;color:var(--mute);font-size:15px;border-radius:10px}
 .bnav button[aria-pressed=true]{color:var(--gold);font-weight:700;background:rgba(220,192,120,.12)}
 button.stat{text-align:left;color:var(--ink);font:inherit}
@@ -114,13 +114,7 @@ button.stat:hover{border-color:var(--gold)}
 .cprow .thumb{width:52px}.cprow .t{flex:1;min-width:0}.cprow .t b{display:block;font-size:20px;line-height:1.3}.cprow .t small{display:block;font-size:15px;color:var(--mute);margin-top:2px}
 .cprow .n{font-size:22px;font-weight:700;color:var(--gold);white-space:nowrap}.cprow .go{font-size:24px;color:var(--mute)}
 .cphead{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.cphead>*{flex:none}.cphead h2{white-space:nowrap}.cphead .link{margin:0;white-space:nowrap}
-.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;margin:10px -16px 0;padding:4px 16px 14px;scrollbar-width:none}
-.rail::-webkit-scrollbar{display:none}
 .tw{flex:0 0 min(60vw,220px);scroll-snap-align:start;border:0;background:none;padding:0;text-align:left;color:var(--ink);position:relative;font:inherit;cursor:pointer}
-.rail.sm .tw{flex-basis:min(40vw,150px)}
-.tw .ov{position:absolute;left:0;right:0;top:0;aspect-ratio:319/582;border-radius:14px;background:rgba(20,6,5,.62);display:grid;place-items:center}
-.stampx{border:2px solid var(--gold);color:var(--gold);border-radius:10px;padding:8px 12px;font-weight:700;text-align:center;transform:rotate(-8deg);font-size:15px;line-height:1.3}
-.tw.lock .tk{filter:grayscale(.6)}
 .tw-m{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}.tw-m b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tw-s{font-size:12.5px;color:var(--mute);margin-top:2px;line-height:1.45}
 .dd{flex:none;font-size:12.5px;font-weight:700;color:var(--gold);border:1px solid rgba(220,192,120,.45);border-radius:999px;padding:2px 8px}.dd.hot{color:#ffb4a2;border-color:rgba(255,140,120,.6)}
@@ -200,9 +194,9 @@ details ul{margin:0 0 14px;padding-left:18px;color:var(--mute);font-size:15px}
 .keys .fn{font-family:"Noto Sans KR",sans-serif;font-size:15px;color:var(--mute)}
 .err{color:var(--bad);text-align:center;font-size:15px;font-weight:700;min-height:24px}.err.wait{color:var(--gold)}
 .hint{text-align:center;font-size:13px;color:var(--dim);margin-top:10px}
-.tgrp{display:grid;gap:8px;margin:16px 0 20px;padding:12px 14px;border:1px solid var(--line);border-radius:14px}.tgrp div{display:grid;grid-template-columns:3.6em minmax(0,1fr);align-items:center;gap:8px}.tgrp b{font-size:15px;color:var(--gold)}.tgrp span{display:flex;gap:6px;flex-wrap:wrap}
+.tgrp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 20px}
 .tgrp button{border:1px solid var(--line);background:none;border-radius:10px;min-height:42px;padding:0 12px;font-size:15px;color:var(--mute);white-space:nowrap}.tgrp button[aria-pressed=true]{background:var(--gold);color:#2a0d0c;border-color:var(--gold);font-weight:700}
-@media(min-width:900px){.tgrp{grid-template-columns:auto auto auto;justify-content:start;gap:10px 28px}}
+@media(min-width:900px){.tgrp{grid-template-columns:repeat(6,auto);justify-content:start}.tgrp button{padding:0 22px}}
 .tabs{display:flex;gap:6px;overflow-x:auto;margin:16px 0;padding-bottom:4px}
 .tabs button{flex:none;border:1px solid var(--line);background:none;border-radius:10px;min-height:42px;padding:0 14px;font-size:15px;color:var(--mute);white-space:nowrap}
 .tabs button[aria-pressed=true]{background:var(--gold);color:#2a0d0c;border-color:var(--gold);font-weight:700}
@@ -294,7 +288,7 @@ const APP_URL=location.href.split('#')[0];
 const SAMPLE_IDS=['m1','m2','m3','m4','m5','m6','m7','m8','r1','r2','r3'];
 const NEED=10;/* 신규·연장 모두 스탬프 10개. 기준은 2026-12-28 손님 안내문 */
 const STORES=['압구정본점','코엑스','광화문','여의도','파주','청담'];
-const DEF={id:'app',storePins:{'압구정본점':'1111','코엑스':'2222','광화문':'3333','여의도':'4444','파주':'5555','청담':'6666'},teamPin:'1004',newMenu:null,trial:false,quarterly:false,perVisit:1,bdayAmt:30000,kakaoUrl:''};
+const DEF={id:'app',storePins:{'압구정본점':'1111','코엑스':'2222','광화문':'3333','여의도':'4444','파주':'5555','청담':'6666'},teamPin:'1004',newMenu:null,trial:false,perVisit:1,bdayAmt:30000,kakaoUrl:''};
 const willExt=m=>(m.reviews||0)>=NEED;
 const S={members:[],reports:[],cfg:DEF,mode:'wait'};
 const U={guest:ss('g'),gview:'home',sLogin:null,store:ss('s'),team:ss('t')==='1',ttab:'todo',pin:'',err:'',sheet:null,f:{},rf:'전체',cStore:ss('cs')||'압구정본점'};
@@ -326,14 +320,10 @@ const PIC={};
 async function tasteImg(file){const u=URL.createObjectURL(file);try{const i=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});const c=document.createElement('canvas'),x=c.getContext('2d');c.width=686;c.height=1250;x.fillStyle='#2f2f30';x.fillRect(0,0,686,1250);const k=Math.min(686/i.naturalWidth,1250/i.naturalHeight),w=i.naturalWidth*k,h=i.naturalHeight*k;x.drawImage(i,(686-w)/2,(1250-h)/2,w,h);return c.toDataURL('image/jpeg',.86)}finally{URL.revokeObjectURL(u)}}
 const tpv=()=>`<p class="small mute">손님에게 이렇게 보입니다</p><div class="tpv"><div class="tw">${ticket({type:'taste',pic:1,key:'new',label:''})}</div><div><b>${esc((U.f['t-mn']||'').trim()||'메뉴 이름')}</b><p class="small mute">신메뉴 시식권<br>${U.f['t-mu']?dot(U.f['t-mu'])+'까지':'회원 기간이 끝날 때까지'}<br>${U.f['t-ml']?LUNCH:'신메뉴 1인분 무료 시식'}</p></div></div>`;
 const LUNCH='점심특선 · 평일 월~금 오후 2시까지 · 공휴일 제외';
-const addM=(s,n)=>{const d=new Date(s+'T00:00:00');d.setMonth(d.getMonth()+n);return ymd(d)};
-const md2=s=>{const d=new Date(s+'T00:00:00');return (d.getMonth()+1)+'월 '+d.getDate()+'일'};
-const openAt=(c,m)=>{const k=/^h(\d)-/.exec(c.id);return S.cfg.quarterly&&c.type==='half'&&k&&m.join?addM(m.join,3*(k[1]-1)):''};
-const isLocked=(c,m)=>{const o=openAt(c,m);return !!o&&o>today()};
 const cUntil=(c,m)=>c.until&&c.until<m.expire?c.until:m.expire;
 const cLeft=(c,m)=>left(cUntil(c,m));
 const live=m=>!!m&&m.status==='active'&&!!m.expire&&left(m.expire)>=0;
-const canUse=(c,m)=>live(m)&&c.state==='ready'&&!isLocked(c,m)&&cLeft(c,m)>=0;
+const canUse=(c,m)=>live(m)&&c.state==='ready'&&cLeft(c,m)>=0;
 const usable=m=>(m.coupons||[]).filter(c=>canUse(c,m)).sort((a,b)=>cLeft(a,m)-cLeft(b,m)||(a.type==='taste'?-1:1));
 function st(m){if(m.status==='collect')return['모으는 중','dim'];if(m.status==='pending')return['확인 중','warn'];if(m.status==='hold')return['보류','bad'];if(m.status==='ended')return['종료','dim'];const l=left(m.expire);if(l<0)return['만료','bad'];if(l<=30&&willExt(m))return['연장 예정','ok'];if(l<=30)return['만료 '+l+'일 전','warn'];return['이용 중','ok']}
 const chip=m=>{const [t,c]=st(m);return `<span class="chip ${c}">${esc(t)}</span>`};
@@ -413,8 +403,8 @@ function guestV(){
     <div class="panel" style="margin-top:16px"><h3>${esc(m.name)} 님, 신청을 받았습니다</h3><p class="mute" style="margin-top:8px">${m.status==='hold'?'확인할 것이 있어 따로 연락드리겠습니다':'스탬프 10개 완료 · 확인 후 회원 카드가 열립니다'}</p><p class="small dim" style="margin-top:10px">신청일 ${dot(m.applied)} · 스탬프 ${esc(m.revAtApply)}개</p></div>
     <button class="link" data-act="g-out">다른 이름으로 열기</button>`;
   const t=U.gtab||'card';
-  const body=t==='cp'?walletTab(m):t==='hist'?histTab(m):cardTab(m);
-  return body+`<nav class="bnav" aria-label="손님 메뉴">${[['card','홈'],['cp','쿠폰'],['hist','내역']].map(([k,n])=>`<button data-act="g-tab" data-v="${k}" aria-pressed="${t===k}">${n}</button>`).join('')}</nav>`;
+  const body=t==='hist'?histTab(m):cardTab(m);
+  return body+`<nav class="bnav" aria-label="손님 메뉴">${[['card','홈'],['hist','내역']].map(([k,n])=>`<button data-act="g-tab" data-v="${k}" aria-pressed="${t===k}">${n}</button>`).join('')}</nav>`;
 }
 const li=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
 /* 손님 안내문 (2026-12-28 도경님) */
@@ -453,7 +443,7 @@ function cardTab(m){
       <div class="ext"><div class="lbl"><span>연장 스탬프</span><b>${r}/${NEED}개</b></div><div class="bar"><i style="width:${r/NEED*100}%"></i></div></div>
     </section>${extNote}
     ${live(m)?`<h2>스탬프</h2>${upBig(m)}`:''}
-    <section class="cpbox"><div class="cphead"><h2>보유 쿠폰 <b>${usable(m).length}장</b></h2></div>${cpRows(m)}</section>
+    <section class="cpbox"><div class="cphead"><h2>보유 쿠폰 <b>${usable(m).length}장</b></h2></div>${nextNote(m)}${cpRows(m)}</section>
     <!--inst--></div>`;
 }
 /* 영수증 올리기 큰 버튼. 모으는 중 화면에서도 같이 쓴다 */
@@ -465,7 +455,7 @@ function cpRows(m){
   return [...g.values()].map(l=>{const c=l[0];return `<button class="cprow" data-act="g-cp" data-id="${esc(c.id)}">${tkThumb(c)}<span class="t"><b>${esc(c.type==='half'?'단품 50% 할인':cLabel(c))}</b><small>${c.type==='taste'?'신메뉴 시식권 · ':''}${dot(cUntil(c,m))}까지</small></span><span class="n">${l.length}장</span><span class="go" aria-hidden="true">›</span></button>`}).join('');
 }
 function histTab(m){
-  const all=m.coupons||[],used=all.filter(c=>c.state==='used').sort((a,b)=>a.usedAt<b.usedAt?1:-1),gone=all.filter(c=>c.state==='ready'&&!isLocked(c,m)&&cLeft(c,m)<0);
+  const all=m.coupons||[],used=all.filter(c=>c.state==='used').sort((a,b)=>a.usedAt<b.usedAt?1:-1),gone=all.filter(c=>c.state==='ready'&&cLeft(c,m)<0);
   const row=(c,s,d)=>`<li>${tkThumb(c)}<span><b>${esc(cLabel(c))}</b><small>${s}</small></span><span class="small mute">${d}</span></li>`;
   return `<h1>사용내역</h1><h2>쓴 쿠폰 ${used.length}장<small class="mute" style="font-size:16px;font-weight:400"> · 남은 쿠폰 ${usable(m).length}장</small></h2>
     ${used.length||gone.length?`<ul class="ulist">${used.map(c=>row(c,esc(c.store),esc(md(c.usedAt)))).join('')}${gone.map(c=>row(c,'기간 끝남',dot(cUntil(c,m)))).join('')}</ul>`:'<p class="empty">아직 쓴 쿠폰이 없습니다</p>'}
@@ -474,28 +464,10 @@ function histTab(m){
     <p class="small mute" style="margin-top:10px">쿠폰은 리뷰 10%·BC카드 할인과 같이 가능</p>
     <button class="link" data-act="g-out">다른 이름으로 열기</button>`;
 }
-function walletTab(m){
-  const all=m.coupons||[],ok=usable(m),lock=all.filter(c=>c.state==='ready'&&isLocked(c,m));
-  return `<h1>보유 쿠폰</h1><p class="mute" style="margin-top:6px">쓸 수 있는 쿠폰 <b style="color:var(--gold)">${ok.length}장</b> · 한 팀에 ${S.cfg.perVisit}장</p>
-    ${ok.length?`<div class="rail">${ok.map(c=>tkCard(c,m)).join('')}</div>`:'<p class="empty" style="margin-top:14px">지금 쓸 수 있는 쿠폰이 없습니다</p>'}
-    ${nextNote(m)}
-    ${lock.length?`<h2>곧 열리는 쿠폰 ${lock.length}장</h2><div class="rail sm">${lock.map(c=>tkCard(c,m)).join('')}</div>`:''}
-    <div class="panel" style="margin-top:18px"><b>쿠폰 쓰는 법</b><ul class="mute small" style="margin:8px 0 0;padding-left:18px"><li>주문할 때 직원에게 보여 주세요</li><li>매장 번호는 직원이 누릅니다</li><li>한 팀에 ${S.cfg.perVisit}장 · 리뷰 10%·BC카드 할인과 같이 가능</li></ul></div>`;
-}
+/* 회원 기간보다 먼저 끝나는 쿠폰(시식권)만 알린다 */
 function nextNote(m){
-  const ok=usable(m),lock=(m.coupons||[]).filter(c=>c.state==='ready'&&isLocked(c,m)).sort((a,b)=>openAt(a,m)<openAt(b,m)?-1:1);
-  const soon=ok.filter(c=>cLeft(c,m)<=30);
-  const bits=[];
-  if(soon.length)bits.push(`<b>${esc(cLabel(soon[0]))}</b> 쿠폰이 ${cLeft(soon[0],m)===0?'오늘':cLeft(soon[0],m)+'일 뒤'} 끝납니다`);
-  if(lock.length)bits.push(`다음 쿠폰은 <b>${dot(openAt(lock[0],m))}</b>에 열립니다`);
-  return bits.length?`<div class="note go" style="margin-top:4px">${bits.join('<br>')}</div>`:'';
-}
-function tkCard(c,m){
-  const lk=isLocked(c,m),l=cLeft(c,m);
-  const ov=lk?`<div class="ov"><span class="stampx">${esc(md2(openAt(c,m)))}<br>열림</span></div>`:'';
-  const meta=lk?`<span class="dd">${dot(openAt(c,m))} 열림</span>`:`<span class="dd ${l<=14?'hot':''}">${l===0?'오늘까지':'D-'+l}</span>`;
-  const inner=`${ticket(c)}${ov}<div class="tw-m"><b>${esc(cLabel(c))}</b>${meta}</div><div class="tw-s">${esc(cCond(c))}${lk?'':' · '+dot(cUntil(c,m))+'까지'}</div>`;
-  return lk?`<div class="tw lock">${inner}</div>`:`<button class="tw" data-act="g-cp" data-id="${esc(c.id)}">${inner}</button>`;
+  const c=usable(m).find(c=>cUntil(c,m)<m.expire&&cLeft(c,m)<=30);
+  return c?`<div class="note go" style="margin:4px 0"><b>${esc(cLabel(c))}</b> 쿠폰이 ${cLeft(c,m)===0?'오늘':cLeft(c,m)+'일 뒤'} 끝납니다</div>`:'';
 }
 function ticket(c){
   if(c.type==='taste'&&c.pic)return `<div class="tk img">${PIC[c.key]?`<img src="${esc(PIC[c.key])}" alt="${esc(c.label)} 시식권">`:'<img src="assets/emblem.png" alt="" style="object-fit:contain;padding:30%">'}</div>`;
@@ -508,7 +480,6 @@ function ticket(c){
     <img class="tk-f" src="assets/${d.ph}" alt=""><div class="tk-l">MUTAN</div></div>`;
 }
 const tkThumb=c=>`<span class="thumb">${ticket(c)}</span>`;
-function coupon(c,m){return tkCard(c,m)}
 function loginV(){
   return `<div class="hero"><img src="assets/wok.jpg" alt="무탄 주방의 웍 불"><img class="lg" src="assets/logo.png" alt="MUTAN Chinese Dining"></div>
   <h1 style="margin-top:20px">무탄 엠버서더</h1>
@@ -528,7 +499,6 @@ function applyV(){
   <h1 style="margin-top:6px">스탬프 모으기 시작</h1>
   <form class="panel stack-g" id="g-applyf" style="margin-top:16px">
     <div class="row2"><label class="f">이름<input id="a-name" required value="${val('a-name')}"></label><label class="f">휴대폰 뒤 4자리<input id="a-p4" required inputmode="numeric" maxlength="4" value="${val('a-p4')}"></label></div>
-    <div class="row2"><label class="f">생일 달<select id="a-bm">${Array.from({length:12},(_,i)=>`<option ${String(i+1)===(U.f['a-bm']||'1')?'selected':''}>${i+1}</option>`).join('')}</select></label><span></span></div>
     <label class="f" style="display:flex;gap:10px;align-items:flex-start;color:var(--ink)"><input type="checkbox" id="a-ok" style="width:22px;height:22px;flex:none" ${U.f['a-ok']?'checked':''}><span>혜택은 본인만 쓰고 양도·공유하지 않습니다</span></label>
     ${applyMore()}
     <p class="err" id="a-err"></p>
@@ -559,33 +529,24 @@ function teamV(){
   const WHY=['실결제금액이 8만원 미만입니다', '사진이 흐려 번호를 읽을 수 없습니다', '매장 기록에 없는 영수증입니다', '이미 올라온 영수증입니다', '결제한 날 올린 영수증이 아닙니다', '같은 날 스탬프를 이미 받으셨습니다', '같은 테이블에서 이미 적립했습니다', '같은 테이블에서 다른 회원이 쿠폰을 쓰셨습니다'];
   const others=r=>usedList().filter(c=>c.mid!==r.mid&&String(c.usedAt).slice(0,10)===String(r.at).slice(0,10)&&(!(r.chk&&r.chk.store)||c.store===r.chk.store));
   const okBtn=m=>`<button class="btn sm" data-act="t-ok" data-id="${esc(m.id)}">승인</button>`;
-  const rw=rcWaitAll(),rRow=r=>{const k=r.id,ck=r.chk||{},ph=phUrl(r);return `<div class="trow rrow">${ph?`<a class="rph" href="${esc(ph)}" data-act="zoom" data-v="${esc(ph)}" title="눌러서 크게 보기"><img src="${esc(ph)}" alt="${esc(r.name)} 님 영수증 사진"></a>`:'<span class="rph">사진 없음</span>'}<span><b>${esc(r.name)}</b><small>올린 때 ${esc(md(r.at))}</small><span class="ck ${ck.v||'see'}">${ck.v==='ok'?'ERP와 맞음':ck.v==='no'?'안 맞음 · '+esc(ck.why):ck.v==='read'?'ERP 확인 전':ck.v?'직접 확인 · '+esc(ck.why):'사진 읽는 중'}</span>${others(r).length?`<small style="color:var(--bad)">그날 쿠폰 쓴 다른 회원: ${others(r).map(c=>esc(c.name)+' '+esc(c.store)+' '+esc(String(c.usedAt).slice(11,16))).join(', ')} · 같은 테이블이면 안 됨</small>`:''}
+  const rw=rcWaitAll(),rRow=r=>{const k=r.id,ck=r.chk||{},ph=phUrl(r);return `<div class="trow rrow">${ph?`<a class="rph" href="${esc(ph)}" data-act="zoom" data-v="${esc(ph)}" title="눌러서 크게 보기"><img src="${esc(ph)}" alt="${esc(r.name)} 님 영수증 사진"></a>`:'<span class="rph">사진 없음</span>'}<span><b>${esc(r.name)}</b><small>올린 때 ${esc(md(r.at))}</small><span class="ck ${ck.v||'see'}">${ck.v==='ok'?'ERP와 맞음':ck.v==='no'?'안 맞음 · '+esc(ck.why):ck.v==='read'?'ERP 확인 전':ck.v?'직접 확인 · '+esc(ck.why):'아침에 자동 확인'}</span>${others(r).length?`<small style="color:var(--bad)">그날 쿠폰 쓴 다른 회원: ${others(r).map(c=>esc(c.name)+' '+esc(c.store)+' '+esc(String(c.usedAt).slice(11,16))).join(', ')} · 같은 테이블이면 안 됨</small>`:''}
     <span class="rin"><dl class="kv">${[['매장',ck.store],['결제',ck.paid?md(ck.paid):''],['금액',ck.amount?won(ck.amount):''],['번호',ck.no],['카드',ck.card]].filter(x=>x[1]).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
     <span class="acts"><button class="btn sm" data-act="t-rok" data-id="${esc(r.mid+'|'+k)}" ${ck.store&&ck.no&&ck.amount?'':'disabled'}>승인</button><button class="btn ghost sm" data-act="t-rno" data-id="${esc(r.mid+'|'+k)}">안 됨</button></span><select id="tr-why-${esc(k)}" aria-label="안 되는 이유">${WHY.map(x=>`<option ${(U.f['tr-why-'+k]??ck.why)===x?'selected':''}>${esc(x)}</option>`).join('')}</select></span></span></div>`};
   const rwOk=rw.filter(r=>r.chk&&r.chk.v==='ok'&&!others(r).length),rwRest=rw.filter(r=>!rwOk.includes(r)),rcHtml=()=>(rwOk.length?`<div class="okall"><b>ERP와 맞는 영수증 ${rwOk.length}장</b><button class="btn" data-act="t-okall" data-v="${esc(rwOk.map(r=>r.mid+'|'+r.id).join(','))}">모두 승인</button></div>`:'')+[...rwOk,...rwRest].map(rRow).join('');
   const todoN=pend.length+rw.length;
-  const tabs=[['todo','할 일 '+todoN],['rcpt','영수증 '+rw.length],['col','모으는 중 '+S.members.filter(m=>m.status==='collect').length],['apply','신청 '+pend.length],['exp','만료·연장 '+exp.length],['mem','회원'],['menu','신메뉴'],['num','숫자'],['set','설정']];
+  const tabs=[['todo','할 일 '+todoN],['rcpt','영수증 '+rw.length],['mem','회원'],['menu','신메뉴'],['num','숫자'],['set','설정']];
   let b='';
   const card=(on,ttl,why,rows)=>`<div class="tcard ${on?'on':'off'}"><h3>${ttl}<span class="cnt">${on}</span></h3><p class="why">${why}</p>${rows}</div>`;
   if(U.ttab==='todo')b=`<p class="mute" style="margin-bottom:14px">${todoN?`오늘 할 일 <b style="color:var(--gold)">${todoN}건</b>`:'할 일이 없습니다'}</p><div class="todo">
-    ${card(rw.length,'영수증 확인','다음 날 아침 ERP와 자동으로 맞춰 봅니다',rcHtml())}
-    ${card(pend.length,'신청 승인','승인 → 쿠폰 6장',pend.map(m=>`<div class="trow"><span><b>${esc(m.name)}</b><small>스탬프 ${esc(m.revAtApply)}개 · 뒤 ${esc(m.p4)}</small></span>${okBtn(m)}<button class="btn ghost sm" data-act="t-hold" data-id="${esc(m.id)}">보류</button></div>`).join(''))}
+    ${card(rw.length,'영수증 확인','다음 날 아침 사진을 읽고 ERP와 맞춰 봅니다',rcHtml())}
+    ${card(pend.length,'신청 승인','승인 → 쿠폰 6장 · 루프카드 이름 옆에 「엠버서더」 붙이기',[...pend,...S.members.filter(m=>m.status==='hold')].map(m=>`<div class="trow"><span><b>${esc(m.name)}${m.status==='hold'?' '+chip(m):''}</b><small>스탬프 ${esc(m.revAtApply)}개 · 뒤 ${esc(m.p4)}</small></span>${okBtn(m)}${m.status==='hold'?'':`<button class="btn ghost sm" data-act="t-hold" data-id="${esc(m.id)}">보류</button>`}</div>`).join(''))}
     ${card(short.length,'스탬프가 모자란 만료 예정','30일 안에 만료 · 스탬프 10개 미만',short.map(m=>`<div class="trow"><span><b>${esc(m.name)}</b><small>${left(m.expire)}일 남음 · 스탬프 ${m.reviews||0}/${NEED}</small></span><button class="btn ghost sm" data-act="t-rev" data-id="${esc(m.id)}" data-v="1">스탬프 +1</button></div>`).join(''))}
   </div>`;
   else if(U.ttab==='rcpt'){const all=S.members.flatMap(m=>(m.receipts||[]).filter(r=>r.state!=='wait').map(r=>({...r,name:m.name,mid:m.id}))).filter(r=>{const q=(U.f['t-rq']||'').trim();return !q||r.name.includes(q)||String(r.no||'').includes(q)}).sort((a,b)=>(a.doneAt||'')<(b.doneAt||'')?1:-1).slice(0,30);
     b=`<p class="mute small" style="margin-bottom:12px">할인 뒤 8만원 이상 · 나눠 결제는 테이블 합계</p>${rw.length?`<div class="panel">${rcHtml()}</div>`:'<p class="empty">확인할 영수증이 없습니다</p>'}
     <h2>처리한 영수증</h2><p class="mute small">취소·환불은 「회수」 → 스탬프 1개 빠짐</p><label class="f" style="max-width:320px;margin:10px 0 12px">이름이나 영수증 번호로 찾기<input id="t-rq" value="${val('t-rq')}"></label>${all.length?`<div class="scroll"><table class="stack"><thead><tr><th>이름</th><th>매장</th><th>결제일</th><th>영수증 번호</th><th class="num">금액</th><th>결과</th></tr></thead><tbody>${all.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.store)}</td><td>${esc(dot(r.paid))}</td><td>${esc(r.no)}</td><td class="num">${r.amount?esc(won(r.amount)):'-'}</td><td>${r.state==='ok'?`<span class="chip ok">승인</span> <button class="btn ghost sm" data-act="t-back" data-id="${esc(r.mid+'|'+r.id)}">회수</button>`:'<span class="chip bad">안 됨</span> '+esc(r.why||'')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">아직 없습니다</p>'}`;}
-  else if(U.ttab==='col')b=collectTeam();
-  else if(U.ttab==='apply')b=pend.length?`<div class="grid2">${pend.map(m=>`<div class="item"><div class="hd"><b>${esc(m.name)}</b>${chip(m)}<span class="r dim small">${dot(m.applied)}</span></div>
-    <dl class="kv"><dt>스탬프</dt><dd>${esc(m.revAtApply)}개 ${Number(m.revAtApply)>=NEED?'':'<span class="chip bad">10개 미만</span>'}</dd><dt>뒤 4자리</dt><dd>${esc(m.p4)}</dd><dt>생일 달</dt><dd>${esc(m.bm)}월</dd></dl>
-    <p class="small mute">승인 → 오늘부터 1년 · 단품 50% 4장 · 생일 식사권 2장<br>루프카드 이름 옆에 「엠버서더」 붙이기</p>
-    <div class="acts">${okBtn(m)}<button class="btn ghost sm" data-act="t-hold" data-id="${esc(m.id)}">보류</button></div></div>`).join('')}</div>`:'<p class="empty">새 신청이 없습니다</p>';
-  else if(U.ttab==='exp')b=exp.length?`<p class="mute small" style="margin-bottom:12px">스탬프 10개 → 만료 다음 날 자동 연장 · 쿠폰 6장</p><div class="grid2">${exp.map(m=>{const r=m.reviews||0,l=left(m.expire);return `<div class="item"><div class="hd"><b>${esc(m.name)}</b>${chip(m)}</div>
-    <dl class="kv"><dt>만료</dt><dd>${dot(m.expire)} (${l<0?-l+'일 지남':l+'일 남음'})</dd><dt>스탬프</dt><dd>${r}/${NEED}개</dd></dl>
-    <div class="bar"><i style="width:${Math.min(r,NEED)/NEED*100}%"></i></div>
-    <div class="acts"><button class="btn ghost sm" data-act="t-rev" data-id="${esc(m.id)}" data-v="1">스탬프 +1</button><button class="btn ghost sm" data-act="t-end" data-id="${esc(m.id)}">종료</button></div></div>`}).join('')}</div>`:'<p class="empty">30일 안에 끝나는 회원이 없습니다</p>';
-  else if(U.ttab==='mem'){const q=(U.f['t-q']||'').trim();const list=S.members.filter(m=>m.status!=='pending'&&m.status!=='collect'&&(!q||m.name.includes(q)||m.p4===q)).sort((a,b)=>(a.expire||'')<(b.expire||'')?-1:1);
-    b=`<label class="f" style="max-width:320px;margin-bottom:12px">이름이나 뒤 4자리로 찾기<input id="t-q" value="${val('t-q')}"></label><div class="scroll"><table class="stack"><thead><tr><th>이름</th><th>뒤 4자리</th><th>기간</th><th class="num">남은 날</th><th class="num">스탬프</th><th class="num">남은 쿠폰</th><th>상태</th><th></th></tr></thead><tbody>${list.map(m=>`<tr><td>${esc(m.name)}</td><td>${esc(m.p4)}</td><td>${m.join?dot(m.join)+' ~ '+dot(m.expire):'-'}</td><td class="num">${m.expire?left(m.expire):'-'}</td><td class="num">${m.reviews||0}/${NEED}</td><td class="num">${readyN(m)}</td><td>${chip(m)}${m.test?' <span class="chip dim">시험</span>':''}</td><td><button class="btn ghost sm" data-act="t-rev" data-id="${esc(m.id)}" data-v="1">스탬프 +1</button> <button class="btn ghost sm" data-act="t-rev" data-id="${esc(m.id)}" data-v="-1" aria-label="스탬프 빼기">−1</button>${m.test?` <button class="btn ghost sm" data-act="t-del" data-id="${esc(m.id)}">지우기</button>`:''}</td></tr>`).join('')}</tbody></table></div>${list.length?'':'<p class="empty">찾는 회원이 없습니다</p>'}`;}
+  else if(U.ttab==='mem'){const q=(U.f['t-q']||'').trim();const list=S.members.filter(m=>m.status!=='pending'&&(!q||m.name.includes(q)||m.p4===q)).sort((a,b)=>(a.expire||'9')===(b.expire||'9')?(b.reviews||0)-(a.reviews||0):(a.expire||'9')<(b.expire||'9')?-1:1),col=S.members.filter(m=>m.status==='collect'),lastR=m=>{const r=rcOf(m)[0];return r?md(String(r.at).slice(0,10)):'-'};/* 회원은 먼저 끝나는 순, 모으는 분은 많이 모은 순 */
+    b=`<p class="mute" style="margin-bottom:12px">엠버서더 <b>${S.members.filter(live).length}명</b> · 모으는 중 <b>${col.length}명</b> (7개 이상 ${col.filter(m=>(m.reviews||0)>=7).length}명)</p><label class="f" style="max-width:320px;margin-bottom:12px">이름이나 뒤 4자리로 찾기<input id="t-q" value="${val('t-q')}"></label><div class="scroll"><table class="stack"><thead><tr><th>이름</th><th>뒤 4자리</th><th>기간</th><th class="num">남은 날</th><th class="num">스탬프</th><th class="num">남은 쿠폰</th><th>마지막 영수증</th><th>상태</th><th></th></tr></thead><tbody>${list.map(m=>`<tr><td>${esc(m.name)}</td><td>${esc(m.p4)}</td><td>${m.join?dot(m.join)+' ~ '+dot(m.expire):m.started?dot(m.started)+' 시작':'-'}</td><td class="num">${m.expire?left(m.expire):'-'}</td><td class="num">${m.reviews||0}/${NEED}</td><td class="num">${m.status==='collect'?'-':readyN(m)}</td><td>${esc(lastR(m))}</td><td>${chip(m)}${m.test?' <span class="chip dim">시험</span>':''}</td><td><button class="btn ghost sm" data-act="t-rev" data-id="${esc(m.id)}" data-v="1">스탬프 +1</button> <button class="btn ghost sm" data-act="t-rev" data-id="${esc(m.id)}" data-v="-1" aria-label="스탬프 빼기">−1</button>${m.test?` <button class="btn ghost sm" data-act="t-del" data-id="${esc(m.id)}">지우기</button>`:''}</td></tr>`).join('')}</tbody></table></div>${list.length?'':'<p class="empty">찾는 회원이 없습니다</p>'}`;}
   else if(U.ttab==='menu'){const nm=S.cfg.newMenu;const act=S.members.filter(m=>m.status==='active'&&left(m.expire)>=0);
     const all=[...(S.cfg.tastes||[]).slice().reverse().map(t=>({...t,pic:1})),...TASTES],ask=k=>U.undo==='send|'+k;
     b=`<div class="grid2"><form class="panel stack-g" id="t-menuf"><h3>새 시식권 만들어 보내기</h3><label class="shot alt">${U.tp?'그림 바꾸기':'1. 시식권 그림 고르기'}<small>디자인팀이 만든 그림 파일</small><input type="file" id="t-mp" accept="image/*"></label><label class="f">2. 메뉴 이름<input id="t-mn" required maxlength="40" value="${val('t-mn')}" placeholder="예: 청담 누룽지탕"></label><label class="f">3. 쓸 수 있는 마지막 날<input id="t-mu" type="date" min="${today()}" value="${val('t-mu')}"></label><label class="f" style="display:flex;gap:10px;align-items:center;color:var(--ink)"><input type="checkbox" id="t-ml" style="width:22px;height:22px;flex:none" ${U.f['t-ml']?'checked':''}><span>평일 점심에만 쓰는 메뉴</span></label><div id="t-pv">${U.tp?tpv():''}</div><button class="btn full">${ask('new')?`한 번 더 누르면 ${act.length}명에게 갑니다`:'4. 회원 '+act.length+'명에게 보내기'}</button><p class="small mute">새 회원도 기한 안이면 받음 · 보낸 뒤 취소 안 됨</p></form>
@@ -599,12 +560,11 @@ function teamV(){
     <p class="small dim" style="margin-top:10px">못 재는 것: 쿠폰 없이 온 방문, 그날 매출(ERP에서 확인)</p>`;}
   else{b=`<form class="panel stack-g" id="t-setf" style="max-width:520px"><h3>매장 번호</h3><p class="small mute">손님 폰에 누르는 번호 · 직원이 바뀌면 변경</p><div class="row2">${STORES.map(s=>`<label class="f">${esc(s)}<input id="pin-${esc(s)}" inputmode="numeric" maxlength="4" value="${esc(S.cfg.storePins[s]||'')}"></label>`).join('')}</div><label class="f">마케팅팀 번호<input id="pin-team" inputmode="numeric" maxlength="4" value="${esc(S.cfg.teamPin)}"></label>
     <h3 style="margin-top:10px">쿠폰 규칙</h3><div class="row2"><label class="f">한 팀이 한 번에 쓰는 쿠폰<input id="set-pv" type="number" min="1" max="9" inputmode="numeric" value="${esc(S.cfg.perVisit)}"></label><label class="f">생일 식사권 금액(원)<input id="set-bd" type="number" min="0" step="1000" inputmode="numeric" value="${esc(S.cfg.bdayAmt)}"></label></div>
-    <label class="f" style="display:flex;gap:10px;align-items:flex-start;color:var(--ink)"><input type="checkbox" id="set-q" style="width:22px;height:22px;flex:none" ${S.cfg.quarterly?'checked':''}><span>단품 50%를 석 달에 1장씩 열기<small class="mute" style="display:block">끄면 4장 한 번에 (지금 방식)</small></span></label>
     <label class="f" style="display:flex;gap:10px;align-items:flex-start;color:var(--ink)"><input type="checkbox" id="set-tr" style="width:22px;height:22px;flex:none" ${S.cfg.trial?'checked':''}><span>시험 모드 — 번호 안내를 화면에 보이고, 등록 안 된 이름도 바로 회원으로 만듭니다. 실제 운영 때는 끕니다</span></label>
     <button class="btn">저장</button></form>
     <div class="panel stack-g" style="max-width:520px;margin-top:14px"><h3>예시 데이터</h3><p class="small mute">시험용으로 넣어 둔 회원입니다. 운영 전에 지웁니다.</p><button class="btn ghost sm" data-act="t-clear" ${S.members.some(m=>SAMPLE_IDS.includes(m.id))||S.reports.some(r=>SAMPLE_IDS.includes(r.id))?'':'disabled'}>예시 데이터 지우기</button></div>`;}
   return `<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h1>엠버서더 관리</h1><button class="btn ghost sm" data-act="t-out" style="margin-left:auto">나가기</button></div>
-  <nav class="tgrp" aria-label="마케팅팀 메뉴">${[['오늘',['todo']],['스탬프',['rcpt','col']],['회원',['apply','exp','mem']],['쿠폰',['menu']],['관리',['num','set']]].map(([g,ks])=>`<div><b>${g}</b><span>${tabs.filter(t=>ks.includes(t[0])).map(([k,n])=>`<button data-act="t-tab" data-v="${k}" aria-pressed="${U.ttab===k}">${n}</button>`).join('')}</span></div>`).join('')}</nav>${b}`;
+  <nav class="tgrp" aria-label="마케팅팀 메뉴">${tabs.map(([k,n])=>`<button data-act="t-tab" data-v="${k}" aria-pressed="${U.ttab===k}">${n}</button>`).join('')}</nav>${b}`;
 }
 
 /* ---------- 시트 ---------- */
@@ -698,7 +658,7 @@ const A={
   'g-tab':v=>{U.gtab=v;render();scrollTo(0,0)},
   'g-cf':v=>{U.cf=v;render()},
   'g-apply':()=>{U.gview='apply';render();scrollTo(0,0)},
-  'g-make':()=>{const x=U.miss;if(!x||!S.cfg.trial)return;const t=today();const m={id:uid('m'),name:x.name,p4:x.p4,bm:new Date().getMonth()+1,naver:'',status:'active',test:true,applied:t,revAtApply:10,join:t,expire:addD(addY(t,1),-1),reviews:0,period:1,approvedAt:stamp(),coupons:mkCoupons(t)};U.miss=null;U.guest=m.id;ss('g',m.id);put('members',m);toast(m.name+' 님 회원 카드를 만들었습니다');scrollTo(0,0)},
+  'g-make':()=>{const x=U.miss;if(!x||!S.cfg.trial)return;const t=today();const m={id:uid('m'),name:x.name,p4:x.p4,naver:'',status:'active',test:true,applied:t,revAtApply:10,join:t,expire:addD(addY(t,1),-1),reviews:0,period:1,approvedAt:stamp(),coupons:mkCoupons(t)};U.miss=null;U.guest=m.id;ss('g',m.id);put('members',m);toast(m.name+' 님 회원 카드를 만들었습니다');scrollTo(0,0)},
   'g-miss-apply':()=>{const x=U.miss;if(!x)return;U.f['a-name']=x.name;U.f['a-p4']=x.p4;U.miss=null;U.gview='apply';render();scrollTo(0,0)},
   't-clear':()=>{if(U.clearAsk!==true){U.clearAsk=true;toast('한 번 더 누르면 지웁니다');setTimeout(()=>{U.clearAsk=false},4000);return}U.clearAsk=false;const ms=S.members.filter(m=>SAMPLE_IDS.includes(m.id)),rs=S.reports.filter(r=>SAMPLE_IDS.includes(r.id));S.members=S.members.filter(m=>!SAMPLE_IDS.includes(m.id));S.reports=S.reports.filter(r=>!SAMPLE_IDS.includes(r.id));render();if(S.mode==='db'){for(const m of ms)db.collection('members').doc(m.id).delete().catch(()=>{});for(const r of rs)db.collection('reports').doc(r.id).delete().catch(()=>{})}toast('예시 데이터 '+(ms.length+rs.length)+'건을 지웠습니다')},
   't-del':(v,id)=>{const m=byId(id);if(!m||!m.test)return;S.members=S.members.filter(x=>x.id!==id);render();if(S.mode==='db')db.collection('members').doc(id).delete().catch(()=>toast('지우지 못했습니다'));toast(m.name+' 시험 회원을 지웠습니다')},
@@ -725,7 +685,6 @@ const A={
   's-undo':(v,id)=>{if(!askUndo(id))return;const [mid,cid]=String(id).split('|'),m=byId(mid),c=(m.coupons||[]).find(x=>x.id===cid);if(!c)return;
     put('members',{...m,coupons:m.coupons.map(x=>{if(x.id!==cid)return x;const {usedAt,store,...o}=x;return {...o,state:'ready'}})});toast('되돌렸습니다. 포스 할인도 빼 주세요')},
   't-back':(v,id)=>{const [mid,rid]=String(id).split('|');if(!askBack(id))return;const m=byId(mid),r=(m.receipts||[]).find(x=>x.id===rid);if(!r||r.state!=='ok')return;const n={...m,reviews:Math.max(0,(m.reviews||0)-1),receipts:m.receipts.map(x=>x.id===rid?{...x,state:'no',why:'결제 취소·환불',doneAt:stamp()}:x)};if((m.status==='pending'||m.status==='hold')&&n.reviews<NEED)n.status='collect';put('members',n);toast('스탬프를 거뒀습니다')},
-  't-end':(v,id)=>{put('members',{...byId(id),status:'ended'});toast('종료했습니다')},
   't-rf':v=>{U.rf=v;render()},
   't-sendt':async v=>{const t=TASTES.find(x=>x.key===v);if(!t||!askUndo('send|'+v))return;const nm={key:t.key,name:t.name,img:t.img,lunch:!!t.lunch,until:U.f['t-mu']||'',at:today()};await put('config',{...S.cfg,newMenu:nm});let k=0;for(const m of S.members.filter(x=>x.status==='active'&&left(x.expire)>=0)){if((m.coupons||[]).some(c=>c.key===t.key))continue;await put('members',{...m,coupons:[...(m.coupons||[]),taste(nm)]});k++}toast(t.name+' 시식권을 '+k+'명에게 보냈습니다');render()},
   't-menuoff':()=>{put('config',{...S.cfg,newMenu:null});toast('새 회원에게는 시식권이 안 나갑니다')}
@@ -745,7 +704,7 @@ document.addEventListener('submit',async e=>{
     if(!/^\d{4}$/.test(g('a-p4'))){er.textContent='휴대폰 뒤 4자리를 숫자로 넣어 주세요';return}
     if(!U.f['a-ok']){er.textContent='본인만 쓴다는 칸에 체크해 주세요';return}
     if(S.members.some(m=>m.name===g('a-name')&&m.p4===g('a-p4')&&m.status!=='ended')){er.textContent='이미 신청하셨거나 회원입니다. 카드 열기로 들어가 주세요';return}
-    const m={id:uid('m'),name:g('a-name'),p4:g('a-p4'),bm:Number(g('a-bm')||1),status:'collect',started:today(),reviews:0,receipts:[],coupons:[]};
+    const m={id:uid('m'),name:g('a-name'),p4:g('a-p4'),status:'collect',started:today(),reviews:0,receipts:[],coupons:[]};
     U.guest=m.id;ss('g',m.id);U.gview='home';put('members',m);toast('시작했습니다. 영수증을 올려 주세요')}
   if(id==='g-upf'){const m=byId(U.guest);if(!m||U.upBusy)return;
     if(!U.ph){U.uerr='영수증 사진을 먼저 찍어 주세요';render();return}
@@ -757,7 +716,7 @@ document.addEventListener('submit',async e=>{
     U.ph=null;U.upBusy=false;U.uerr='';U.sheet=null;render();toast('올렸습니다. 확인 후 다음 날 스탬프가 올라갑니다')}
   if(id==='t-menuf'){const n=(U.f['t-mn']||'').trim();if(!n)return;if(!U.tp){toast('시식권 그림을 골라 주세요');return}if(!askUndo('send|new'))return;const nm={key:Date.now().toString(36),name:n,pic:1,lunch:!!U.f['t-ml'],until:U.f['t-mu']||'',at:today()};PIC[nm.key]=U.tp;U.tp=null;await put('config',{...S.cfg,newMenu:nm,tastes:[...(S.cfg.tastes||[]),{key:nm.key,name:n,lunch:nm.lunch}]});
     let k=0;for(const m of S.members.filter(x=>x.status==='active'&&left(x.expire)>=0)){await put('members',{...m,coupons:[...(m.coupons||[]),taste(nm)]});k++}U.f['t-mn']='';toast(k+'명에게 시식권을 보냈습니다');render()}
-  if(id==='t-setf'){const pins={};for(const s of STORES){const v=(document.getElementById('pin-'+s).value||'').trim();if(!/^\d{4}$/.test(v)){toast(s+' 번호를 숫자 4자리로 넣어 주세요');return}pins[s]=v}const tp=$('#pin-team').value.trim();if(!/^\d{4}$/.test(tp)){toast('팀 번호를 숫자 4자리로 넣어 주세요');return}const pv=Math.max(1,Math.min(9,parseInt($('#set-pv').value,10)||1)),bd=Math.max(0,parseInt($('#set-bd').value,10)||0);put('config',{...S.cfg,storePins:pins,teamPin:tp,perVisit:pv,bdayAmt:bd,trial:$('#set-tr').checked,quarterly:$('#set-q').checked});toast('저장했습니다')}
+  if(id==='t-setf'){const pins={};for(const s of STORES){const v=(document.getElementById('pin-'+s).value||'').trim();if(!/^\d{4}$/.test(v)){toast(s+' 번호를 숫자 4자리로 넣어 주세요');return}pins[s]=v}const tp=$('#pin-team').value.trim();if(!/^\d{4}$/.test(tp)){toast('팀 번호를 숫자 4자리로 넣어 주세요');return}const pv=Math.max(1,Math.min(9,parseInt($('#set-pv').value,10)||1)),bd=Math.max(0,parseInt($('#set-bd').value,10)||0);put('config',{...S.cfg,storePins:pins,teamPin:tp,perVisit:pv,bdayAmt:bd,trial:$('#set-tr').checked});toast('저장했습니다')}
 });
 addEventListener('hashchange',()=>{U.pin='';U.err='';render()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&U.sheet){U.sheet=null;render()}});
@@ -834,7 +793,7 @@ const asData=b=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f
 /* 전에 쓴 네이버 리뷰 인정. 2026-12-28 안내문에는 없어서 껐다. 켜려면 true */
 const OLD_OK=false,OLD_UNTIL='12월 31일';
 const baseNote=m=>m.base!=null?`<div class="note go">전에 쓰신 네이버 리뷰 ${esc(m.base)}건을 넣어 드렸습니다.</div>`:!OLD_OK?'':`<div class="note">그동안 써 주신 네이버 리뷰가 있으신가요? 매장 직원에게 내 리뷰 화면을 보여 주시면 그 건수부터 시작합니다.</div>`;
-const applyMore=()=>`<label class="f" style="display:flex;gap:10px;align-items:flex-start;color:var(--ink)"><input type="checkbox" id="a-pv" style="width:22px;height:22px;flex:none" ${U.f['a-pv']?'checked':''}><span>개인정보 이용에 동의합니다<small class="mute" style="display:block;margin-top:4px">이름, 휴대폰 뒤 4자리, 생일 달, 영수증 사진과 내용(가려진 카드번호 포함) · 엠버서더 확인과 혜택에 사용 (문구 초안, 회사 확인 전)</small></span></label>
+const applyMore=()=>`<label class="f" style="display:flex;gap:10px;align-items:flex-start;color:var(--ink)"><input type="checkbox" id="a-pv" style="width:22px;height:22px;flex:none" ${U.f['a-pv']?'checked':''}><span>개인정보 이용에 동의합니다<small class="mute" style="display:block;margin-top:4px">이름, 휴대폰 뒤 4자리, 영수증 사진과 내용(가려진 카드번호 포함) · 엠버서더 확인과 혜택에 사용 (문구 초안, 회사 확인 전)</small></span></label>
     <label class="f" style="display:flex;gap:10px;align-items:flex-start;color:var(--ink)"><input type="checkbox" id="a-ad" style="width:22px;height:22px;flex:none" ${U.f['a-ad']?'checked':''}><span>새 쿠폰·시식권 소식을 알림으로 받겠습니다 (선택)<small class="mute" style="display:block;margin-top:4px">광고 알림 · 동의 안 해도 가입 가능 · 언제든 끄기 가능</small></span></label>`;
 /* ---------- 바탕화면에 추가 (2026-12-28) ----------
    저절로 추가되게는 못 한다(폰이 막는다). 갤럭시 크롬은 버튼 하나, 아이폰은 그림 순서로 알려 준다.
@@ -883,16 +842,6 @@ async function lookSub(){
 document.addEventListener('change',e=>{if(e.target.id==='p-ad2'){const on=e.target.checked;run('g.ad',{on},()=>toast(agreed(on)))}});
 const putIn=(f,mark)=>m=>{const h=f(m),i=h.indexOf(mark);if(i<0)return h;const x=instV()+(m?pushV():'');return h.slice(0,i)+(m&&x?'<h2>알림 · 바로가기</h2>':'')+x+h.slice(i)};
 loginV=putIn(loginV,'<!--inst-->');cardTab=putIn(cardTab,'<!--inst-->');collectV=putIn(collectV,'<!--inst-->');
-function collectTeam(){
-  const c=S.members.filter(m=>m.status==='collect').sort((a,b)=>(b.reviews||0)-(a.reviews||0)),n=(a,b)=>c.filter(m=>(m.reviews||0)>=a&&(m.reviews||0)<=b).length,pend=S.members.filter(m=>m.status==='pending').length,act=S.members.filter(live).length;
-  const steps=[['0개',n(0,0)],['1~3개',n(1,3)],['4~6개',n(4,6)],['7~9개',n(7,9)],['확인 중',pend],['엠버서더',act]],mx=Math.max(1,...steps.map(x=>x[1]));
-  const last=m=>{const r=rcOf(m)[0];return r?md(String(r.at).slice(0,10)):'아직 없음'};
-  const tbl=l=>`<div class="scroll"><table class="stack"><thead><tr><th>이름</th><th>뒤 4자리</th><th class="num">스탬프</th><th>전에 쓴 리뷰</th><th>시작한 날</th><th>마지막 영수증</th><th></th></tr></thead><tbody>${l.map(m=>`<tr><td>${esc(m.name)}${m.test?' <span class="chip dim">시험</span>':''}</td><td>${esc(m.p4)}</td><td class="num">${m.reviews||0}/${NEED}</td><td>${m.base!=null?esc(m.base)+'건 · '+esc(m.baseStore):'-'}</td><td>${dot(m.started)}</td><td>${esc(last(m))}</td><td><button class="btn ghost sm" data-act="t-rev" data-id="${esc(m.id)}" data-v="1">영수증 +1</button> <button class="btn ghost sm" data-act="t-rev" data-id="${esc(m.id)}" data-v="-1" aria-label="영수증 빼기">−1</button></td></tr>`).join('')}</tbody></table></div>`;
-  const near=c.filter(m=>(m.reviews||0)>=7),rest=c.filter(m=>(m.reviews||0)<7);
-  return `<h2 style="margin-top:0">지금 어디까지 왔나</h2><div class="panel">${steps.map(([t,k])=>`<div class="hrow"><span>${t}</span><span class="t"><i style="width:${k/mx*100}%"></i></span><span class="n">${k}</span></div>`).join('')}</div>
-    <h2>곧 엠버서더가 될 손님 ${near.length}명</h2>${near.length?tbl(near):'<p class="empty">7개 이상 모은 손님이 없습니다</p>'}
-    <h2>모으는 중 ${rest.length}명</h2>${rest.length?tbl(rest):'<p class="empty">아직 없습니다</p>'}`;
-}
 const decide=ok=>(v,id)=>{const [mid,rid]=String(id).split('|'),g=(k,d)=>{const e=document.getElementById(k+rid);return e?e.value.trim():d||''};
   run('t.receipt',{id:mid,rid,ok,why:g('tr-why-')},()=>{const m=byId(mid);toast(!ok?'안 됨으로 돌려보냈습니다':m.status==='pending'?m.name+' 님 10개 · 신청으로 넘어갔습니다':'승인했습니다 · '+m.name+' '+Math.min(m.reviews,NEED)+'/'+NEED)})};
 const team=(act,msg)=>(v,id)=>run('t.member',{act,id,n:v},()=>{if(msg)toast(msg)});
@@ -920,7 +869,6 @@ Object.assign(A,{
   't-rok':decide(true),'t-rno':decide(false),
   't-ok':team('ok','승인했습니다. 쿠폰이 들어갔습니다'),'t-hold':team('hold','보류했습니다'),'t-rev':team('rev'),
   't-back':(v,id)=>{if(!askBack(id))return;const [mid,rid]=String(id).split('|');run('t.revoke',{id:mid,rid},()=>toast('스탬프를 거뒀습니다'))},
-  't-end':team('end','종료했습니다'),
   't-sendt':v=>{if(askUndo('send|'+v))run('t.menu',{key:v,until:U.f['t-mu']||''},j=>toast('시식권을 '+j.sent+'명에게 보냈습니다'+toldT(j)))},
   't-menuoff':()=>run('t.menu',{off:true},()=>toast('새 회원에게는 시식권이 안 나갑니다')),
   't-del':(v,id)=>run('t.clear',{id},()=>toast('시험 회원을 지웠습니다')),
@@ -930,13 +878,13 @@ document.addEventListener('submit',e=>{
   e.preventDefault();e.stopImmediatePropagation();const g=k=>(U.f[k]||'').toString().trim(),id=e.target.id;
   if(id==='g-login'){const name=g('g-name'),p4=g('g-p4');if(!name||!/^\d{4}$/.test(p4)){toast('이름과 휴대폰 뒤 4자리(숫자)를 넣어 주세요');return}
     run('g.login',{name,p4},()=>{U.miss=null},x=>{if(x.code==='none')U.miss={name,p4};else toast(x.message)})}
-  if(id==='g-applyf')run('g.apply',{name:g('a-name'),p4:g('a-p4'),bm:g('a-bm')||1,ad:!!U.f['a-ad'],agree:!!U.f['a-ok'],privacy:!!U.f['a-pv']},()=>{U.gview='home';toast('시작했습니다. 오늘 영수증을 올려 주세요')},x=>setTimeout(()=>{const el=$('#a-err');if(el)el.textContent=x.message},0));
+  if(id==='g-applyf')run('g.apply',{name:g('a-name'),p4:g('a-p4'),ad:!!U.f['a-ad'],agree:!!U.f['a-ok'],privacy:!!U.f['a-pv']},()=>{U.gview='home';toast('시작했습니다. 오늘 영수증을 올려 주세요')},x=>setTimeout(()=>{const el=$('#a-err');if(el)el.textContent=x.message},0));
   if(id==='g-upf'){if(!U.ph||U.upBusy||busy)return;U.upBusy=true;render();
     asData(U.ph.blob).then(photo=>run('g.receipt',{photo},()=>{URL.revokeObjectURL(U.ph.url);U.ph=null;U.uerr='';U.sheet=null;toast('올렸습니다. 확인 후 다음 날 스탬프가 올라갑니다')},x=>{U.uerr=x.message})).catch(()=>{U.uerr='사진을 읽지 못했습니다. 다시 찍어 주세요'}).finally(()=>{U.upBusy=false;render()})}
   if(id==='t-menuf'){if(!U.tp){toast('시식권 그림을 골라 주세요');return}if(!g('t-mn')){toast('메뉴 이름을 넣어 주세요');return}if(!askUndo('send|new'))return;const pic=U.tp;
     run('t.menu',{name:g('t-mn'),until:g('t-mu'),lunch:!!U.f['t-ml'],photo:pic},j=>{PIC[j.cfg.newMenu.key]=pic;U.tp=null;U.f['t-mn']='';U.f['t-ml']=false;toast(j.sent+'명에게 시식권을 보냈습니다'+toldT(j))})}
   if(id==='t-setf'){const storePins={};for(const s of STORES)storePins[s]=document.getElementById('pin-'+s).value.trim();
-    run('t.config',{storePins,teamPin:$('#pin-team').value.trim(),perVisit:$('#set-pv').value,bdayAmt:$('#set-bd').value,quarterly:$('#set-q').checked},()=>toast('저장했습니다'))}
+    run('t.config',{storePins,teamPin:$('#pin-team').value.trim(),perVisit:$('#set-pv').value,bdayAmt:$('#set-bd').value},()=>toast('저장했습니다'))}
 },true);
 addEventListener('hashchange',()=>{S.members=[];S.reports=[];U.found=undefined;S.mode='wait';render();load()});
 /* 화면을 다시 볼 때와 3분마다 새로 받는다. 글을 쓰는 중이거나 창이 떠 있으면 건너뛴다 */
