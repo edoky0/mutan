@@ -99,6 +99,9 @@ button.stat:hover{border-color:var(--gold)}
 .stats3 .stat{padding:12px}
 /* 손님 첫 화면은 세 칸만: 회원 카드 · 영수증 올리기 · 보유 쿠폰 (2026-12-28) */
 .home .nm{font-size:40px;margin:18px 0 4px}.home .period{font-size:18px}.home .now{font-size:16px}.home .ext .lbl{font-size:18px}.home .ext .lbl b{font-size:22px;color:var(--gold)}.home .bar{height:12px}
+.ck{display:inline-block;margin:4px 0;padding:3px 10px;border-radius:99px;font-size:14px;font-weight:700;border:1px solid currentColor}.ck.ok{color:var(--ok)}.ck.no{color:var(--bad)}.ck.see{color:var(--warn)}
+.pos{margin-top:12px;padding:16px;border-radius:16px;background:var(--gold);color:#2a0d0c;text-align:center}.pos small{display:block;font-size:16px}.pos b{display:block;font-size:26px;line-height:1.3;margin-top:2px}
+.okall{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;margin-bottom:10px;border:1px solid var(--ok);border-radius:14px}.okall b{color:var(--ok);font-size:17px}
 .upbig{display:flex;align-items:center;gap:16px;width:100%;margin-top:16px;padding:22px 20px;border:0;border-radius:22px;background:var(--gold);color:#2a0d0c;text-align:left}
 .upbig svg{width:46px;height:46px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .upbig b{display:block;font-size:27px;line-height:1.25}.upbig small{display:block;font-size:16px;margin-top:3px}
@@ -327,6 +330,9 @@ const usable=m=>(m.coupons||[]).filter(c=>canUse(c,m)).sort((a,b)=>cLeft(a,m)-cL
 function st(m){if(m.status==='collect')return['모으는 중','dim'];if(m.status==='pending')return['확인 중','warn'];if(m.status==='hold')return['보류','bad'];if(m.status==='ended')return['종료','dim'];const l=left(m.expire);if(l<0)return['만료','bad'];if(l<=30&&willExt(m))return['연장 예정','ok'];if(l<=30)return['만료 '+l+'일 전','warn'];return['이용 중','ok']}
 const chip=m=>{const [t,c]=st(m);return `<span class="chip ${c}">${esc(t)}</span>`};
 const readyN=(m,t)=>(m.coupons||[]).filter(c=>c.state==='ready'&&(!t||c.type===t)).length;
+/* 앱은 결제 금액을 안 바꾼다. 직원이 포스에서 무엇을 할인할지 알려 준다 */
+const posT=c=>c.type==='half'?'단품 1개 50% 할인':c.type==='bday'?won(S.cfg.bdayAmt)+' 할인':'시식 메뉴 1개 무료';
+const askUndo=id=>{if(U.undo===id){U.undo=null;return true}U.undo=id;render();setTimeout(()=>{if(U.undo===id){U.undo=null;render()}},5000);return false};
 const usedList=()=>S.members.flatMap(m=>(m.coupons||[]).filter(c=>c.state==='used').map(c=>({...c,name:m.name,mid:m.id})));
 /* ---------- 영수증 (2026-12-24) — 손님이 영수증 번호를 올리고, 마케팅팀이 ERP와 맞춰 승인한다 ---------- */
 const MIN_AMT=80000,RC_DAYS=0;/* 실제 낸 돈 8만원 이상 · 결제한 날 올린 것만 */
@@ -545,7 +551,7 @@ function storeV(){
     body=`<div class="howto"><div><i>1</i>손님 카드 확인<small>시계가 움직이나</small></div><div><i>2</i>매장 번호 누르기<small>손님 폰에서</small></div><div><i>3</i>보고 두 칸<small>식사 끝나고</small></div></div>
     ${drafts.length?`<button class="bigbtn" data-act="s-tab" data-v="report"><span>올릴 보고가 있습니다<br><small class="mute">메뉴·응대 두 칸만 쓰면 됩니다</small></span><b>${drafts.length}건 ›</b></button>`:''}
     <div class="stats" style="margin-top:14px"><div class="stat"><b>${todayU.length}</b><span>오늘 쓴 쿠폰</span></div><div class="stat"><b>${drafts.length}</b><span>올릴 보고</span></div><div class="stat"><b>${month}</b><span>이번 달 쿠폰</span></div></div>
-    <h2>오늘 쓴 쿠폰</h2>${todayU.length?`<ul class="hist">${todayU.map(c=>`<li><span>${esc(c.name)} · ${esc(c.label)}</span><span>${esc(c.usedAt.slice(11,16))}</span></li>`).join('')}</ul>`:'<p class="empty">오늘은 아직 없습니다. 손님이 쿠폰을 열면 화면을 보고 매장 번호를 눌러 주세요.</p>'}
+    <h2>오늘 쓴 쿠폰</h2>${todayU.length?`<ul class="hist">${todayU.map(c=>`<li><span>${esc(c.name)} · ${esc(cLabel(c))}<small class="mute" style="display:block">${esc(c.usedAt.slice(11,16))} · 포스에서 ${esc(posT(c))}</small></span><button class="btn ghost sm" data-act="s-undo" data-id="${esc(c.mid+'|'+c.id)}">${U.undo===c.mid+'|'+c.id?'한 번 더 누르기':'되돌리기'}</button></li>`).join('')}</ul><p class="small mute">잘못 누르셨으면 오늘 안에 「되돌리기」를 두 번 누르세요. 포스에 넣은 할인도 빼 주세요.</p>`:'<p class="empty">오늘은 아직 없습니다. 손님이 쿠폰을 열면 화면을 보고 매장 번호를 눌러 주세요.</p>'}
 `;
   }else if(U.stab==='report'){
     body=drafts.length?`<div class="stack-g">${drafts.map(r=>`<div class="item"><div class="hd"><b>${esc(r.name)}</b><span class="dim small">${esc(md(r.at))}</span></div>
@@ -584,22 +590,23 @@ function teamV(){
   const WHY=['실결제금액이 8만원 미만입니다', '사진이 흐려 번호를 읽을 수 없습니다', '매장 기록에 없는 영수증입니다', '이미 올라온 영수증입니다', '결제한 날 올린 영수증이 아닙니다', '같은 날 스탬프를 이미 받으셨습니다', '같은 테이블에서 이미 적립했습니다', '같은 테이블에서 다른 회원이 쿠폰을 쓰셨습니다'];
   const others=r=>usedList().filter(c=>c.mid!==r.mid&&String(c.usedAt).slice(0,10)===String(r.at).slice(0,10));
   const okBtn=m=>`${m.kakao?'<span class="chip ok">카톡채널 확인</span>':`<button class="btn ghost sm" data-act="t-kakao" data-id="${esc(m.id)}">카톡채널 확인</button>`}<button class="btn sm" data-act="t-ok" data-id="${esc(m.id)}" ${m.kakao?'':'disabled'}>승인</button>`;
-  const rw=rcWaitAll(),rRow=r=>{const k=r.id,ph=phUrl(r),fv=(n,d)=>esc(U.f[n+k]??d??'');return `<div class="trow rrow">${ph?`<a class="rph" href="${esc(ph)}" data-act="zoom" data-v="${esc(ph)}" title="눌러서 크게 보기"><img src="${esc(ph)}" alt="${esc(r.name)} 님 영수증 사진"></a>`:'<span class="rph">사진 없음</span>'}<span><b>${esc(r.name)}</b><small>올린 때 ${esc(md(r.at))}</small>${others(r).length?`<small style="color:var(--bad)">그날 쿠폰 쓴 다른 회원: ${others(r).map(c=>esc(c.name)+' '+esc(c.store)+' '+esc(String(c.usedAt).slice(11,16))).join(', ')} · 같은 테이블이면 안 됩니다</small>`:''}
-    <span class="rin"><select id="tr-st-${esc(k)}" aria-label="매장">${STORES.map(x=>`<option ${(U.f['tr-st-'+k]??r.store)===x?'selected':''}>${esc(x)}</option>`).join('')}</select><input id="tr-no-${esc(k)}" aria-label="영수증 번호" placeholder="영수증 번호 261216-0101-0049" value="${fv('tr-no-',r.no)}"><input id="tr-amt-${esc(k)}" aria-label="금액" type="number" inputmode="numeric" placeholder="할인 뒤 낸 돈(테이블 합계)" value="${fv('tr-amt-',r.amount)}">
-    <span class="acts"><button class="btn sm" data-act="t-rok" data-id="${esc(r.mid+'|'+k)}">승인</button><select id="tr-why-${esc(k)}" aria-label="안 되는 이유" style="flex:1;min-width:150px">${WHY.map(x=>`<option ${U.f['tr-why-'+k]===x?'selected':''}>${esc(x)}</option>`).join('')}</select><button class="btn ghost sm" data-act="t-rno" data-id="${esc(r.mid+'|'+k)}">안 됨</button></span></span></span></div>`};
+  const rw=rcWaitAll(),rRow=r=>{const k=r.id,ck=r.chk||{},ph=phUrl(r),fv=(n,d)=>esc(U.f[n+k]??d??'');return `<div class="trow rrow">${ph?`<a class="rph" href="${esc(ph)}" data-act="zoom" data-v="${esc(ph)}" title="눌러서 크게 보기"><img src="${esc(ph)}" alt="${esc(r.name)} 님 영수증 사진"></a>`:'<span class="rph">사진 없음</span>'}<span><b>${esc(r.name)}</b><small>올린 때 ${esc(md(r.at))}</small>${ck.v?`<span class="ck ${ck.v}">${ck.v==='ok'?'ERP와 맞음 · '+esc(won(ck.amount)):ck.v==='no'?'안 맞음 · '+esc(ck.why):'직접 확인 · '+esc(ck.why)}</span>`:''}${others(r).length?`<small style="color:var(--bad)">그날 쿠폰 쓴 다른 회원: ${others(r).map(c=>esc(c.name)+' '+esc(c.store)+' '+esc(String(c.usedAt).slice(11,16))).join(', ')} · 같은 테이블이면 안 됩니다</small>`:''}
+    <span class="rin"><select id="tr-st-${esc(k)}" aria-label="매장">${STORES.map(x=>`<option ${(U.f['tr-st-'+k]??(ck.store||r.store))===x?'selected':''}>${esc(x)}</option>`).join('')}</select><input id="tr-no-${esc(k)}" aria-label="영수증 번호" placeholder="영수증 번호 261216-0101-0049" value="${fv('tr-no-',ck.no||r.no)}"><input id="tr-amt-${esc(k)}" aria-label="금액" type="number" inputmode="numeric" placeholder="할인 뒤 낸 돈(테이블 합계)" value="${fv('tr-amt-',ck.amount||r.amount)}">
+    <span class="acts"><button class="btn sm" data-act="t-rok" data-id="${esc(r.mid+'|'+k)}">승인</button><select id="tr-why-${esc(k)}" aria-label="안 되는 이유" style="flex:1;min-width:150px">${WHY.map(x=>`<option ${(U.f['tr-why-'+k]??ck.why)===x?'selected':''}>${esc(x)}</option>`).join('')}</select><button class="btn ghost sm" data-act="t-rno" data-id="${esc(r.mid+'|'+k)}">안 됨</button></span></span></span></div>`};
+  const rwOk=rw.filter(r=>r.chk&&r.chk.v==='ok'&&!others(r).length),rwRest=rw.filter(r=>!rwOk.includes(r)),rcHtml=()=>(rwOk.length?`<div class="okall"><b>ERP와 맞는 영수증 ${rwOk.length}장</b><button class="btn" data-act="t-okall" data-v="${esc(rwOk.map(r=>r.mid+'|'+r.id).join(','))}">모두 승인</button></div>`:'')+[...rwOk,...rwRest].map(rRow).join('');
   const todoN=pend.length+newRep.length+rw.length;
   const tabs=[['todo','할 일 '+todoN],['rcpt','영수증 '+rw.length],['col','모으는 중 '+S.members.filter(m=>m.status==='collect').length],['apply','신청 '+pend.length],['exp','만료·연장 '+exp.length],['mem','회원'],['rep','방문 보고'],['menu','신메뉴'],['num','숫자'],['set','설정']];
   let b='';
   const card=(on,ttl,why,rows)=>`<div class="tcard ${on?'on':'off'}"><h3>${ttl}<span class="cnt">${on}</span></h3><p class="why">${why}</p>${rows}</div>`;
   if(U.ttab==='todo')b=`<p class="mute" style="margin-bottom:14px">${todoN?`오늘 처리할 일이 <b style="color:var(--gold)">${todoN}건</b> 있습니다. 위에서부터 누르면 됩니다.`:'지금 처리할 일이 없습니다.'}</p><div class="todo">
-    ${card(rw.length,'영수증 확인','손님이 올린 영수증 사진입니다. 사진의 번호로 매장 기록(ERP 「금일 상세 매출조회」)을 찾아 매장·번호·금액(할인 뒤 매출합계)을 넣고 승인합니다. 나중에는 이 칸을 PC가 사진을 읽어 미리 채웁니다',rw.map(rRow).join(''))}
+    ${card(rw.length,'영수증 확인','아침마다 PC가 전날 영수증을 ERP와 맞춰 봅니다. 맞는 것은 「모두 승인」, 나머지는 사진을 보고 정합니다',rcHtml())}
     ${card(pend.length,'신청 승인','스탬프 10개를 채운 손님입니다. 카톡채널을 추가했는지 확인하고 승인하면 쿠폰 6장이 바로 들어갑니다',pend.map(m=>`<div class="trow"><span><b>${esc(m.name)}</b><small>스탬프 ${esc(m.revAtApply)}개 · ${esc(m.naver||'-')} · 뒤 ${esc(m.p4)}</small></span>${okBtn(m)}<button class="btn ghost sm" data-act="t-hold" data-id="${esc(m.id)}">보류</button></div>`).join(''))}
     ${card(newRep.length,'카톡으로 넘길 보고','매장이 올린 보고입니다. 복사해서 대표님 일일 보고방에 붙여 넣습니다',newRep.map(r=>`<div class="trow"><span><b>${esc(r.name)}</b><small>${esc(r.store)} · ${esc(md(r.at))} · ${esc(r.menu||'메뉴 안 적음')}</small></span><button class="btn sm" data-act="t-copy" data-id="${esc(r.id)}">카톡 문구 복사</button></div>`).join(''))}
     ${card(short.length,'스탬프가 모자란 만료 예정','30일 안에 끝나는데 스탬프가 10개가 안 됩니다. 매장에서 안내하도록 알려 주세요',short.map(m=>`<div class="trow"><span><b>${esc(m.name)}</b><small>${left(m.expire)}일 남음 · 스탬프 ${m.reviews||0}/${NEED}</small></span><button class="btn ghost sm" data-act="t-rev" data-id="${esc(m.id)}" data-v="1">스탬프 +1</button></div>`).join(''))}
     ${card(drafts.length,'매장이 아직 안 올린 보고','쿠폰은 썼는데 보고가 안 올라온 건입니다',STORES.map(st=>[st,drafts.filter(r=>r.store===st).length]).filter(x=>x[1]).map(([st,n])=>`<div class="trow"><span><b>${esc(st)}</b><small>${n}건</small></span></div>`).join(''))}
   </div>`;
   else if(U.ttab==='rcpt'){const all=S.members.flatMap(m=>(m.receipts||[]).filter(r=>r.state!=='wait').map(r=>({...r,name:m.name,mid:m.id}))).filter(r=>{const q=(U.f['t-rq']||'').trim();return !q||r.name.includes(q)||String(r.no||'').includes(q)}).sort((a,b)=>(a.doneAt||'')<(b.doneAt||'')?1:-1).slice(0,30);
-    b=`<p class="mute small" style="margin-bottom:12px">사진의 영수증 번호로 매장 기록을 찾아 할인 뒤 실제 낸 돈이 8만원 이상인지 봅니다. 나눠 결제한 영수증은 테이블 합계로 봅니다.</p>${rw.length?`<div class="panel">${rw.map(rRow).join('')}</div>`:'<p class="empty">확인할 영수증이 없습니다</p>'}
+    b=`<p class="mute small" style="margin-bottom:12px">사진의 영수증 번호로 매장 기록을 찾아 할인 뒤 실제 낸 돈이 8만원 이상인지 봅니다. 나눠 결제한 영수증은 테이블 합계로 봅니다.</p>${rw.length?`<div class="panel">${rcHtml()}</div>`:'<p class="empty">확인할 영수증이 없습니다</p>'}
     <h2>처리한 영수증</h2><p class="mute small">결제를 취소하거나 환불했으면 「회수」를 누릅니다. 스탬프가 하나 빠집니다.</p><label class="f" style="max-width:320px;margin:10px 0 12px">이름이나 영수증 번호로 찾기<input id="t-rq" value="${val('t-rq')}"></label>${all.length?`<div class="scroll"><table class="stack"><thead><tr><th>이름</th><th>매장</th><th>결제일</th><th>영수증 번호</th><th class="num">금액</th><th>결과</th></tr></thead><tbody>${all.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.store)}</td><td>${esc(dot(r.paid))}</td><td>${esc(r.no)}</td><td class="num">${esc(won(r.amount))}</td><td>${r.state==='ok'?`<span class="chip ok">승인</span> <button class="btn ghost sm" data-act="t-back" data-id="${esc(r.mid+'|'+r.id)}">회수</button>`:'<span class="chip bad">안 됨</span> '+esc(r.why||'')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">아직 없습니다</p>'}`;}
   else if(U.ttab==='col')b=collectTeam();
   else if(U.ttab==='apply')b=pend.length?`<div class="grid2">${pend.map(m=>`<div class="item"><div class="hd"><b>${esc(m.name)}</b>${chip(m)}<span class="r dim small">${dot(m.applied)}</span></div>
@@ -651,7 +658,7 @@ function sheetV(){
     <div class="usecard"><span class="thumb lg">${ticket(c)}</span><div><p class="v">${esc(cLabel(c))}</p><p style="margin-top:4px">${esc(m.name)} 님 · 무탄 엠버서더</p><p class="clock" style="margin-top:8px"></p><p class="small mute" style="margin-top:4px">${dot(cUntil(c,m))}까지</p></div></div>
     <p class="small mute">직원에게 이 화면을 보여 주세요. 직원이 매장을 고르고 매장 번호를 누르면 쓰입니다.</p><p class="small" style="margin-top:6px;color:var(--gold)">직원 확인: 한 팀에 쿠폰 ${S.cfg.perVisit}장입니다. 일행이 이미 쓰셨으면 누르지 말아 주세요.</p><p class="small" style="margin-top:6px;color:${usedToday(m)>=S.cfg.perVisit?'var(--bad)':'var(--mute)'}">오늘 쓴 쿠폰 ${usedToday(m)}/${S.cfg.perVisit}장 · ${dot(m.expire)}까지</p>
     <div class="pick">${STORES.map(s=>`<button data-act="c-store" data-v="${esc(s)}" aria-pressed="${U.cStore===s}">${esc(s)}</button>`).join('')}</div>${keypad(S.cfg.trial?'시험 모드 번호 '+(S.cfg.storePins[U.cStore]||''):'')}`;}
-  if(sh.type==='done')return `<h3>쓰였습니다</h3><div class="big"><div class="v">사용 완료</div><p style="margin-top:6px">${esc(sh.label)}</p><p class="period" style="margin-top:6px">${esc(md(sh.at))} · ${esc(sh.store)}</p></div>${(()=>{const m=byId(U.guest);if(!m)return '';const ok=usable(m);return `<div class="note go" style="margin:10px 0 0">남은 쿠폰 <b>${ok.length}장</b>${ok[0]?`<br>다음 방문 땐 <b>${esc(cLabel(ok[0]))}</b> 쿠폰을 쓰실 수 있습니다 (${dot(cUntil(ok[0],m))}까지)`:''}${nextNote(m).replace(/<\/?div[^>]*>/g,'')?'<br>'+nextNote(m).replace(/<\/?div[^>]*>/g,''):''}</div>`})()}<p class="small mute" style="margin-top:8px">방문 보고 초안이 ${esc(sh.store)} 화면으로 갔습니다.</p><button class="btn full" style="margin-top:14px" data-act="close">확인</button>`;
+  if(sh.type==='done')return `<h3>쓰였습니다</h3><div class="big"><div class="v">사용 완료</div><p style="margin-top:6px">${esc(sh.label)}</p><p class="period" style="margin-top:6px">${esc(md(sh.at))} · ${esc(sh.store)}</p></div>${sh.pos?`<div class="pos"><small>직원 확인 · 포스에 꼭 넣어 주세요</small><b>${esc(sh.pos)}</b></div>`:''}${(()=>{const m=byId(U.guest);if(!m)return '';const ok=usable(m);return `<div class="note go" style="margin:10px 0 0">남은 쿠폰 <b>${ok.length}장</b>${ok[0]?`<br>다음 방문 땐 <b>${esc(cLabel(ok[0]))}</b> 쿠폰을 쓰실 수 있습니다 (${dot(cUntil(ok[0],m))}까지)`:''}${nextNote(m).replace(/<\/?div[^>]*>/g,'')?'<br>'+nextNote(m).replace(/<\/?div[^>]*>/g,''):''}</div>`})()}<p class="small mute" style="margin-top:8px">방문 보고 초안이 ${esc(sh.store)} 화면으로 갔습니다.</p><button class="btn full" style="margin-top:14px" data-act="close">확인</button>`;
   if(sh.type==='up')return `<button class="x" data-act="close">닫기</button><h3>영수증 올리기</h3>
     <p class="small mute" style="margin-top:6px"><b style="color:var(--gold)">확인 후 다음 날 스탬프가 올라갑니다</b><br>영수증 전체가 보이게 찍어 주세요.</p>
     <form id="g-upf" class="stack-g" style="margin-top:12px">
@@ -689,7 +696,7 @@ function useCoupon(){
   const m=byId(U.guest),cid=U.sheet.id,at=stamp(),store=U.cStore;const c=m&&(m.coupons||[]).find(x=>x.id===cid);if(!c||!canUse(c,m)){U.err='쓸 수 없는 쿠폰입니다 (기간이 끝났거나 이미 쓴 쿠폰)';render();return}
   put('members',{...m,coupons:m.coupons.map(x=>x.id===cid?{...x,state:'used',usedAt:at,store}:x)});
   put('reports',{id:uid('r'),mid:m.id,name:m.name,store,at,coupon:cLabel(c)+' · '+c.sub,menu:'',service:'',note:'',status:'draft'});
-  U.sheet={type:'done',label:cLabel(c)+' · '+c.sub,at,store};U.pin='';render();
+  U.sheet={type:'done',label:cLabel(c)+' · '+c.sub,at,store,pos:posT(c)};U.pin='';render();
 }
 /* 영수증 올리기 — 거를 수 있는 것은 여기서 바로 막고, 금액이 맞는지는 마케팅팀이 매장 기록과 맞춘다 */
 function rcCheck(m,store,no,amt,skip){
@@ -757,6 +764,8 @@ const A={
   't-hold':(v,id)=>{put('members',{...byId(id),status:'hold'});toast('보류했습니다')},
   't-rev':(v,id)=>{const m=byId(id),n={...m,reviews:Math.max(0,(m.reviews||0)+Number(v))};if(m.status==='collect'&&n.reviews>=NEED)Object.assign(n,{status:'pending',applied:today(),revAtApply:n.reviews});put('members',n)},
   't-kakao':(v,id)=>{put('members',{...byId(id),kakao:true});toast('카톡채널 추가를 확인했습니다')},
+  's-undo':(v,id)=>{if(!askUndo(id))return;const [mid,cid]=String(id).split('|'),m=byId(mid),c=(m.coupons||[]).find(x=>x.id===cid),r=S.reports.find(x=>x.mid===mid&&x.at===c.usedAt&&x.status==='draft');if(!r){toast('방문 보고를 이미 올렸습니다. 마케팅팀에 말씀해 주세요');return}
+    put('members',{...m,coupons:m.coupons.map(x=>{if(x.id!==cid)return x;const {usedAt,store,...o}=x;return {...o,state:'ready'}})});put('reports',{...r,status:'undone'});toast('되돌렸습니다. 포스 할인도 빼 주세요')},
   't-back':(v,id)=>{const [mid,rid]=String(id).split('|');if(!askBack(id))return;const m=byId(mid),r=(m.receipts||[]).find(x=>x.id===rid);if(!r||r.state!=='ok')return;const n={...m,reviews:Math.max(0,(m.reviews||0)-1),receipts:m.receipts.map(x=>x.id===rid?{...x,state:'no',why:'결제 취소·환불',doneAt:stamp()}:x)};if((m.status==='pending'||m.status==='hold')&&n.reviews<NEED)n.status='collect';put('members',n);toast('스탬프를 거뒀습니다')},
   't-end':(v,id)=>{put('members',{...byId(id),status:'ended'});toast('종료했습니다')},
   't-rf':v=>{U.rf=v;render()},
@@ -829,7 +838,7 @@ async function load(){
 }
 pinDone=function(){
   const p=U.pin;U.pin='';U.err='';const bad=e=>{U.err=e.message};
-  if(U.sheet&&U.sheet.type==='cp')run('g.use',{coupon:U.sheet.id,store:U.cStore,pin:p},j=>{U.sheet={type:'done',...j.done}},bad);
+  if(U.sheet&&U.sheet.type==='cp'){const c0=((byId(U.guest)||{}).coupons||[]).find(x=>x.id===U.sheet.id);run('g.use',{coupon:U.sheet.id,store:U.cStore,pin:p},j=>{U.sheet={type:'done',...j.done,pos:c0?posT(c0):''}},bad)}
   else if(route()==='store')run('s.login',{store:U.sLogin,pin:p},null,bad);
   else if(route()==='team')run('t.login',{pin:p},null,bad);
 };
@@ -909,8 +918,10 @@ Object.assign(A,{
   's-out':()=>{leave('s');render()},
   't-out':()=>{leave('t');render()},
   'g-make':()=>{},
+  's-undo':(v,id)=>{if(!askUndo(id))return;const [mid,cid]=String(id).split('|');run('s.undo',{id:mid,coupon:cid},()=>toast('되돌렸습니다. 포스 할인도 빼 주세요'))},
   's-send':(v,id)=>{const g=k=>(U.f[k+id]||'').trim();if(!g('rs-')){toast('응대 칸을 한 줄이라도 적어 주세요');return}run('s.report',{id,menu:g('rm-'),service:g('rs-'),note:g('rn-')},()=>toast('보고를 올렸습니다'))},
   's-base':()=>{const n=U.f['s-base'];if(!n){toast('건수를 골라 주세요');return}const name=(U.f['s-q']||'').trim(),p4=(U.f['s-q4']||'').trim();run('s.base',{name,p4,n:Number(n)},j=>{U.f['s-base']='';U.found={k:name+'|'+p4,m:j.found};toast(j.found.status==='pending'?'10개라 바로 신청으로 넘어갔습니다':'시작 건수를 넣었습니다')})},
+  't-okall':v=>run('t.okall',{list:String(v).split(',')},j=>toast(j.okN+'장 승인했습니다'+(j.left.length?' · 직접 볼 것 '+j.left.length+'장':''))),
   't-rok':decide(true),'t-rno':decide(false),
   't-ok':team('ok','승인했습니다. 쿠폰이 들어갔습니다'),'t-hold':team('hold','보류했습니다'),'t-rev':team('rev'),
   't-kakao':team('kakao','카톡채널 추가를 확인했습니다'),'t-back':(v,id)=>{if(!askBack(id))return;const [mid,rid]=String(id).split('|');run('t.revoke',{id:mid,rid},()=>toast('스탬프를 거뒀습니다'))},
