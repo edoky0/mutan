@@ -534,7 +534,6 @@ function applyV(){
   <form class="panel stack-g" id="g-applyf" style="margin-top:16px">
     <div class="row2"><label class="f">이름<input id="a-name" required value="${val('a-name')}"></label><label class="f">휴대폰 뒤 4자리<input id="a-p4" required inputmode="numeric" maxlength="4" value="${val('a-p4')}"></label></div>
     <div class="row2"><label class="f">생일 달<select id="a-bm">${Array.from({length:12},(_,i)=>`<option ${String(i+1)===(U.f['a-bm']||'1')?'selected':''}>${i+1}</option>`).join('')}</select></label><span></span></div>
-    <label class="f">네이버 닉네임 (없으면 비워 두세요)<input id="a-nv" value="${val('a-nv')}"></label>
     <label class="f" style="display:flex;gap:10px;align-items:flex-start;color:var(--ink)"><input type="checkbox" id="a-ok" style="width:22px;height:22px;flex:none" ${U.f['a-ok']?'checked':''}><span>혜택은 본인만 쓰고 양도·공유하지 않습니다</span></label>
     ${applyMore()}
     <p class="err" id="a-err"></p>
@@ -596,7 +595,7 @@ function teamV(){
   const card=(on,ttl,why,rows)=>`<div class="tcard ${on?'on':'off'}"><h3>${ttl}<span class="cnt">${on}</span></h3><p class="why">${why}</p>${rows}</div>`;
   if(U.ttab==='todo')b=`<p class="mute" style="margin-bottom:14px">${todoN?`오늘 처리할 일이 <b style="color:var(--gold)">${todoN}건</b> 있습니다. 위에서부터 누르면 됩니다.`:'지금 처리할 일이 없습니다.'}</p><div class="todo">
     ${card(rw.length,'영수증 확인','아침마다 PC가 전날 영수증을 ERP와 맞춰 봅니다. 맞는 것은 「모두 승인」, 나머지는 사진을 보고 정합니다',rcHtml())}
-    ${card(pend.length,'신청 승인','스탬프 10개를 채운 손님입니다. 카톡채널을 추가했는지 확인하고 승인하면 쿠폰 6장이 바로 들어갑니다',pend.map(m=>`<div class="trow"><span><b>${esc(m.name)}</b><small>스탬프 ${esc(m.revAtApply)}개 · ${esc(m.naver||'-')} · 뒤 ${esc(m.p4)}</small></span>${okBtn(m)}<button class="btn ghost sm" data-act="t-hold" data-id="${esc(m.id)}">보류</button></div>`).join(''))}
+    ${card(pend.length,'신청 승인','스탬프 10개를 채운 손님입니다. 카톡채널을 추가했는지 확인하고 승인하면 쿠폰 6장이 바로 들어갑니다',pend.map(m=>`<div class="trow"><span><b>${esc(m.name)}</b><small>스탬프 ${esc(m.revAtApply)}개 · 뒤 ${esc(m.p4)}</small></span>${okBtn(m)}<button class="btn ghost sm" data-act="t-hold" data-id="${esc(m.id)}">보류</button></div>`).join(''))}
     ${card(short.length,'스탬프가 모자란 만료 예정','30일 안에 끝나는데 스탬프가 10개가 안 됩니다. 매장에서 안내하도록 알려 주세요',short.map(m=>`<div class="trow"><span><b>${esc(m.name)}</b><small>${left(m.expire)}일 남음 · 스탬프 ${m.reviews||0}/${NEED}</small></span><button class="btn ghost sm" data-act="t-rev" data-id="${esc(m.id)}" data-v="1">스탬프 +1</button></div>`).join(''))}
   </div>`;
   else if(U.ttab==='rcpt'){const all=S.members.flatMap(m=>(m.receipts||[]).filter(r=>r.state!=='wait').map(r=>({...r,name:m.name,mid:m.id}))).filter(r=>{const q=(U.f['t-rq']||'').trim();return !q||r.name.includes(q)||String(r.no||'').includes(q)}).sort((a,b)=>(a.doneAt||'')<(b.doneAt||'')?1:-1).slice(0,30);
@@ -604,7 +603,7 @@ function teamV(){
     <h2>처리한 영수증</h2><p class="mute small">결제를 취소하거나 환불했으면 「회수」를 누릅니다. 스탬프가 하나 빠집니다.</p><label class="f" style="max-width:320px;margin:10px 0 12px">이름이나 영수증 번호로 찾기<input id="t-rq" value="${val('t-rq')}"></label>${all.length?`<div class="scroll"><table class="stack"><thead><tr><th>이름</th><th>매장</th><th>결제일</th><th>영수증 번호</th><th class="num">금액</th><th>결과</th></tr></thead><tbody>${all.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.store)}</td><td>${esc(dot(r.paid))}</td><td>${esc(r.no)}</td><td class="num">${esc(won(r.amount))}</td><td>${r.state==='ok'?`<span class="chip ok">승인</span> <button class="btn ghost sm" data-act="t-back" data-id="${esc(r.mid+'|'+r.id)}">회수</button>`:'<span class="chip bad">안 됨</span> '+esc(r.why||'')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">아직 없습니다</p>'}`;}
   else if(U.ttab==='col')b=collectTeam();
   else if(U.ttab==='apply')b=pend.length?`<div class="grid2">${pend.map(m=>`<div class="item"><div class="hd"><b>${esc(m.name)}</b>${chip(m)}<span class="r dim small">${dot(m.applied)}</span></div>
-    <dl class="kv"><dt>스탬프</dt><dd>${esc(m.revAtApply)}개 ${Number(m.revAtApply)>=NEED?'':'<span class="chip bad">10개 미만</span>'}</dd><dt>네이버</dt><dd>${esc(m.naver)}</dd><dt>뒤 4자리</dt><dd>${esc(m.p4)}</dd><dt>생일 달</dt><dd>${esc(m.bm)}월</dd></dl>
+    <dl class="kv"><dt>스탬프</dt><dd>${esc(m.revAtApply)}개 ${Number(m.revAtApply)>=NEED?'':'<span class="chip bad">10개 미만</span>'}</dd><dt>뒤 4자리</dt><dd>${esc(m.p4)}</dd><dt>생일 달</dt><dd>${esc(m.bm)}월</dd></dl>
     <p class="small mute">승인하면 오늘부터 1년, 단품 50% 4장·생일 식사권 2장이 들어갑니다. 루프카드 이름 옆에 「엠버서더」도 붙여 주세요.</p>
     <div class="acts">${okBtn(m)}<button class="btn ghost sm" data-act="t-hold" data-id="${esc(m.id)}">보류</button></div></div>`).join('')}</div>`:'<p class="empty">새 신청이 없습니다</p>';
   else if(U.ttab==='exp')b=exp.length?`<p class="mute small" style="margin-bottom:12px">만료 30일 안쪽과 이미 지난 회원입니다. 스탬프 10개를 채우면 만료 다음 날 새 1년과 쿠폰 6장이 저절로 들어갑니다.</p><div class="grid2">${exp.map(m=>{const r=m.reviews||0,l=left(m.expire);return `<div class="item"><div class="hd"><b>${esc(m.name)}</b>${chip(m)}</div>
@@ -776,7 +775,7 @@ document.addEventListener('submit',async e=>{
     if(!/^\d{4}$/.test(g('a-p4'))){er.textContent='휴대폰 뒤 4자리를 숫자로 넣어 주세요';return}
     if(!U.f['a-ok']){er.textContent='본인만 쓴다는 칸에 체크해 주세요';return}
     if(S.members.some(m=>m.name===g('a-name')&&m.p4===g('a-p4')&&m.status!=='ended')){er.textContent='이미 신청하셨거나 회원입니다. 카드 열기로 들어가 주세요';return}
-    const m={id:uid('m'),name:g('a-name'),p4:g('a-p4'),bm:Number(g('a-bm')||1),naver:g('a-nv'),status:'collect',started:today(),reviews:0,receipts:[],coupons:[]};
+    const m={id:uid('m'),name:g('a-name'),p4:g('a-p4'),bm:Number(g('a-bm')||1),status:'collect',started:today(),reviews:0,receipts:[],coupons:[]};
     U.guest=m.id;ss('g',m.id);U.gview='home';put('members',m);toast('시작했습니다. 영수증을 올려 주세요')}
   if(id==='g-upf'){const m=byId(U.guest);if(!m||U.upBusy)return;
     if(!U.ph){U.uerr='영수증 사진을 먼저 찍어 주세요';render();return}
@@ -799,7 +798,7 @@ const ROLE={guest:'g',store:'s',team:'t'};
 const box=r=>r==='g'?localStorage:sessionStorage;/* 손님은 다음에 열어도 카드가 바로 뜨게 */
 const tk=(r,v)=>{try{if(v===undefined)return box(r).getItem('amb-pass-'+r);if(v===null)box(r).removeItem('amb-pass-'+r);else box(r).setItem('amb-pass-'+r,v)}catch(e){return null}};
 let busy=false,seq=0;
-function leave(r){tk(r,null);S.members=[];S.reports=[];if(r==='g')U.guest=null;if(r==='s'){U.store=null;U.sLogin=null}if(r==='t')U.team=false;U.found=undefined;U.sheet=null}
+function leave(r){if(r==='g'){subLook=false}tk(r,null);S.members=[];S.reports=[];if(r==='g')U.guest=null;if(r==='s'){U.store=null;U.sLogin=null}if(r==='t')U.team=false;U.found=undefined;U.sheet=null}
 async function send(a,d){
   const r=a[0],my=++seq;let j;
   try{const q=await fetch(API,{method:'POST',body:JSON.stringify({...d,a,token:tk(r)})});j=await q.json()}catch(e){const x=new Error('인터넷 연결을 확인하고 다시 눌러 주세요');x.code='net';throw x}
@@ -810,6 +809,7 @@ async function send(a,d){
     if(j.members){S.members=j.members;S.reports=j.reports}
     if(r==='t'&&j.members)setTimeout(photos,0);
     if(r!=='s')setTimeout(()=>pics(r),0);
+    if(r==='g'&&j.members)setTimeout(lookSub,0);
     if(r==='g'&&j.me)U.guest=j.me;if(r==='s'&&j.store)U.store=j.store;if(r==='t'&&j.members)U.team=true;
   }
   return j;
@@ -864,14 +864,15 @@ async function pics(r){
   }
   if(n&&ROLE[route()]===r&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))render();
 }
+const toldT=j=>j.later?' · 알림은 아침 10시쯤 갑니다':' · 폰 알림 '+(j.told||0)+'명';
 const asData=b=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(b)});
 
 /* ---------- 모집부터 (2026-12-24) ---------- */
 /* 전에 쓴 네이버 리뷰 인정. 2026-12-28 안내문에는 없어서 껐다. 켜려면 true */
 const OLD_OK=false,OLD_UNTIL='12월 31일';
 const baseNote=m=>m.base!=null?`<div class="note go">전에 쓰신 네이버 리뷰 ${esc(m.base)}건을 넣어 드렸습니다.</div>`:!OLD_OK?'':`<div class="note">그동안 써 주신 네이버 리뷰가 있으신가요? 매장 직원에게 내 리뷰 화면을 보여 주시면 그 건수부터 시작합니다.</div>`;
-const applyMore=()=>`<label class="f">어느 매장에서 안내받으셨나요<select id="a-from"><option value="">고르지 않음</option>${STORES.map(s=>`<option ${U.f['a-from']===s?'selected':''}>${esc(s)}</option>`).join('')}</select></label>
-    <label class="f" style="display:flex;gap:10px;align-items:flex-start;color:var(--ink)"><input type="checkbox" id="a-pv" style="width:22px;height:22px;flex:none" ${U.f['a-pv']?'checked':''}><span>개인정보 이용에 동의합니다<small class="mute" style="display:block;margin-top:4px">받는 것: 이름, 휴대폰 뒤 4자리, 생일 달, 네이버 닉네임, 영수증 사진 · 쓰는 곳: 엠버서더 확인과 혜택 (문구 초안, 회사 확인 전)</small></span></label>`;
+const applyMore=()=>`<label class="f" style="display:flex;gap:10px;align-items:flex-start;color:var(--ink)"><input type="checkbox" id="a-pv" style="width:22px;height:22px;flex:none" ${U.f['a-pv']?'checked':''}><span>개인정보 이용에 동의합니다<small class="mute" style="display:block;margin-top:4px">받는 것: 이름, 휴대폰 뒤 4자리, 생일 달, 영수증 사진 · 쓰는 곳: 엠버서더 확인과 혜택 (문구 초안, 회사 확인 전)</small></span></label>
+    <label class="f" style="display:flex;gap:10px;align-items:flex-start;color:var(--ink)"><input type="checkbox" id="a-ad" style="width:22px;height:22px;flex:none" ${U.f['a-ad']?'checked':''}><span>새 쿠폰·시식권 소식을 알림으로 받겠습니다 (선택)<small class="mute" style="display:block;margin-top:4px">광고 알림입니다. 동의하지 않아도 가입되고, 언제든 끌 수 있습니다</small></span></label>`;
 /* ---------- 바탕화면에 추가 (2026-12-28) ----------
    저절로 추가되게는 못 한다(폰이 막는다). 갤럭시 크롬은 버튼 하나, 아이폰은 그림 순서로 알려 준다.
    카톡 같은 앱 안 화면에서는 추가가 안 되므로 먼저 크롬·사파리로 넘긴다 */
@@ -892,7 +893,29 @@ const INST_STEPS=isIOS?[['공유 버튼','사파리 화면 아래(또는 위)의
   :[['메뉴','화면 오른쪽 위 점 세 개(삼성 인터넷은 오른쪽 아래 줄 세 개)를 누릅니다'],['홈 화면에 추가','「홈 화면에 추가」 또는 「현재 페이지 추가 → 홈 화면」을 누릅니다'],['추가','「추가」나 「설치」를 누르면 바탕화면에 무탄 아이콘이 생깁니다']];
 const sheetHere=sheetV;
 sheetV=function(){if(!U.sheet||U.sheet.type!=='inst')return sheetHere();return `<button class="x" data-act="close">닫기</button><h3>바탕화면에 추가하기</h3><ol class="hsteps">${INST_STEPS.map((x,i)=>`<li><i>${i+1}</i><div><b>${x[0]}</b><span>${x[1]}</span></div></li>`).join('')}</ol><button class="btn full" style="margin-top:16px" data-act="close">알겠습니다</button>`};
-const putIn=(f,mark)=>m=>{const h=f(m),i=h.indexOf(mark);return i<0?h:h.slice(0,i)+instV()+h.slice(i)};
+/* ---------- 앱 알림 (2026-12-28) ---------- */
+const canPush='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&!inApp;
+const adBox=(id,on)=>`<label class="f" style="display:flex;gap:10px;align-items:center;color:var(--ink);margin-top:12px"><input type="checkbox" id="${id}" style="width:22px;height:22px;flex:none" ${on?'checked':''}><span>새 쿠폰·시식권 소식도 받기 <small class="mute">(광고, 선택)</small></span></label>`;
+let mySub=null;
+function pushV(){
+  const m=byId(U.guest);if(!m||!canPush||!S.cfg.vapidPub)return '';
+  if(Notification.permission==='denied')return '<p class="small mute" style="margin-top:14px">알림이 막혀 있습니다. 받으시려면 폰 설정의 앱 알림에서 「무탄」이나 「크롬」을 켜 주세요.</p>';
+  if(mySub)return `<div class="panel" id="push" style="margin-top:14px"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><b>알림이 켜져 있습니다</b><button class="btn ghost sm" data-act="p-off">알림 끄기</button></div>${adBox('p-ad2',m.ad)}</div>`;
+  return `<div class="panel" id="push" style="margin-top:14px"><b>스탬프가 올라가면 알려 드릴까요?</b><p class="small mute" style="margin-top:4px">폰 알림으로 바로 알려 드립니다.</p>${adBox('p-ad',U.f['p-ad']??m.ad)}<button class="btn full" style="margin-top:14px" data-act="p-on" ${U.pushBusy?'disabled':''}>${U.pushBusy?'켜고 있습니다. 10초쯤 걸릴 수 있습니다':'알림 받기'}</button></div>`;
+}
+const keyBytes=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const swReg=()=>navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready);
+const agreed=on=>today().replace(/-/g,'.')+' 무탄 소식 받기 '+(on?'동의':'거부')+'로 저장했습니다';
+/* 앱을 열 때: 전에 켜 둔 폰이면 서버에도 있는지 하루 한 번 맞춘다 */
+let subLook=false;
+async function lookSub(){
+  if(subLook||!canPush||!S.cfg.vapidPub||!tk('g')||Notification.permission!=='granted')return;subLook=true;
+  try{const s=await(await swReg()).pushManager.getSubscription();if(!s)return;mySub=s;const k=U.guest+today()+s.endpoint.slice(-20);
+    if(localStorage.getItem('amb-push')!==k){await send('g.push',{ep:s.endpoint});localStorage.setItem('amb-push',k)}
+    if(route()==='guest'&&!U.sheet&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))render()}catch(e){}
+}
+document.addEventListener('change',e=>{if(e.target.id==='p-ad2'){const on=e.target.checked;run('g.ad',{on},()=>toast(agreed(on)))}});
+const putIn=(f,mark)=>m=>{const h=f(m),i=h.indexOf(mark);return i<0?h:h.slice(0,i)+instV()+(m?pushV():'')+h.slice(i)};
 loginV=putIn(loginV,'<form class="panel');cardTab=putIn(cardTab,'<!--inst-->');collectV=putIn(collectV,'<!--inst-->');
 const findCard=findRes;
 findRes=function(){
@@ -919,6 +942,12 @@ Object.assign(A,{
   'i-add':async()=>{if(!askInst){U.sheet={type:'inst'};render();return}const q=askInst;askInst=null;q.prompt();await q.userChoice;render()},
   'i-out':()=>{const u=location.href.split('#')[0];location.href=inKakao?'kakaotalk://web/openExternal?url='+encodeURIComponent(u):'intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end'},
   'i-later':()=>{later(1);render()},
+  'p-on':async()=>{if(U.pushBusy||busy)return;const ad=!!(U.f['p-ad']??(byId(U.guest)||{}).ad),was=!!(byId(U.guest)||{}).ad;U.pushBusy=true;
+    try{const p=await Notification.requestPermission();if(p!=='granted'){toast(p==='denied'?'알림이 막혔습니다. 폰 설정에서 켜실 수 있습니다':'알림을 허용해야 켜집니다');return}
+      render();const s=await Promise.race([swReg().then(r=>r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:keyBytes(S.cfg.vapidPub)})),new Promise((_,no)=>setTimeout(()=>no(Error('늦음')),25000))]);
+      await run('g.push',{ep:s.endpoint,ad,hello:true},()=>{mySub=s;subLook=true;toast(ad!==was?agreed(ad):'알림을 켰습니다')})}
+    catch(e){toast('이 폰에서는 알림을 켜지 못했습니다')}finally{U.pushBusy=false;render()}},
+  'p-off':()=>{const s=mySub;if(!s)return;run('g.unpush',{ep:s.endpoint},()=>{mySub=null;s.unsubscribe();toast('알림을 껐습니다')})},
   retry:()=>{$('#app').innerHTML='<p class="loading">불러오는 중…</p>';load()},
   'g-out':()=>{leave('g');U.gtab='card';render()},
   's-out':()=>{leave('s');render()},
@@ -931,7 +960,7 @@ Object.assign(A,{
   't-ok':team('ok','승인했습니다. 쿠폰이 들어갔습니다'),'t-hold':team('hold','보류했습니다'),'t-rev':team('rev'),
   't-kakao':team('kakao','카톡채널 추가를 확인했습니다'),'t-back':(v,id)=>{if(!askBack(id))return;const [mid,rid]=String(id).split('|');run('t.revoke',{id:mid,rid},()=>toast('스탬프를 거뒀습니다'))},
   't-end':team('end','종료했습니다'),
-  't-sendt':v=>{if(askUndo('send|'+v))run('t.menu',{key:v,until:U.f['t-mu']||''},j=>toast('시식권을 '+j.sent+'명에게 보냈습니다'))},
+  't-sendt':v=>{if(askUndo('send|'+v))run('t.menu',{key:v,until:U.f['t-mu']||''},j=>toast('시식권을 '+j.sent+'명에게 보냈습니다'+toldT(j)))},
   't-menuoff':()=>run('t.menu',{off:true},()=>toast('새 회원에게는 시식권이 안 나갑니다')),
   't-del':(v,id)=>run('t.clear',{id},()=>toast('시험 회원을 지웠습니다')),
   't-clear':()=>{if(!U.clearAsk){U.clearAsk=true;toast('한 번 더 누르면 지웁니다');setTimeout(()=>{U.clearAsk=false},4000);return}U.clearAsk=false;run('t.clear',{},j=>toast('시험 회원 '+j.cleared+'명을 지웠습니다'))}
@@ -940,11 +969,11 @@ document.addEventListener('submit',e=>{
   e.preventDefault();e.stopImmediatePropagation();const g=k=>(U.f[k]||'').toString().trim(),id=e.target.id;
   if(id==='g-login'){const name=g('g-name'),p4=g('g-p4');if(!name||!/^\d{4}$/.test(p4)){toast('이름과 휴대폰 뒤 4자리(숫자)를 넣어 주세요');return}
     run('g.login',{name,p4},()=>{U.miss=null},x=>{if(x.code==='none')U.miss={name,p4};else toast(x.message)})}
-  if(id==='g-applyf')run('g.apply',{name:g('a-name'),p4:g('a-p4'),bm:g('a-bm')||1,naver:g('a-nv'),from:g('a-from'),agree:!!U.f['a-ok'],privacy:!!U.f['a-pv']},()=>{U.gview='home';toast('시작했습니다. 오늘 영수증을 올려 주세요')},x=>setTimeout(()=>{const el=$('#a-err');if(el)el.textContent=x.message},0));
+  if(id==='g-applyf')run('g.apply',{name:g('a-name'),p4:g('a-p4'),bm:g('a-bm')||1,ad:!!U.f['a-ad'],agree:!!U.f['a-ok'],privacy:!!U.f['a-pv']},()=>{U.gview='home';toast('시작했습니다. 오늘 영수증을 올려 주세요')},x=>setTimeout(()=>{const el=$('#a-err');if(el)el.textContent=x.message},0));
   if(id==='g-upf'){if(!U.ph||U.upBusy||busy)return;U.upBusy=true;render();
     asData(U.ph.blob).then(photo=>run('g.receipt',{photo},()=>{URL.revokeObjectURL(U.ph.url);U.ph=null;U.uerr='';U.sheet=null;toast('올렸습니다. 확인 후 다음 날 스탬프가 올라갑니다')},x=>{U.uerr=x.message})).catch(()=>{U.uerr='사진을 읽지 못했습니다. 다시 찍어 주세요'}).finally(()=>{U.upBusy=false;render()})}
   if(id==='t-menuf'){if(!U.tp){toast('시식권 그림을 골라 주세요');return}if(!g('t-mn')){toast('메뉴 이름을 넣어 주세요');return}if(!askUndo('send|new'))return;const pic=U.tp;
-    run('t.menu',{name:g('t-mn'),until:g('t-mu'),lunch:!!U.f['t-ml'],photo:pic},j=>{PIC[j.cfg.newMenu.key]=pic;U.tp=null;U.f['t-mn']='';U.f['t-ml']=false;toast(j.sent+'명에게 시식권을 보냈습니다')})}
+    run('t.menu',{name:g('t-mn'),until:g('t-mu'),lunch:!!U.f['t-ml'],photo:pic},j=>{PIC[j.cfg.newMenu.key]=pic;U.tp=null;U.f['t-mn']='';U.f['t-ml']=false;toast(j.sent+'명에게 시식권을 보냈습니다'+toldT(j))})}
   if(id==='t-setf'){const storePins={};for(const s of STORES)storePins[s]=document.getElementById('pin-'+s).value.trim();
     run('t.config',{storePins,teamPin:$('#pin-team').value.trim(),perVisit:$('#set-pv').value,bdayAmt:$('#set-bd').value,quarterly:$('#set-q').checked,kakaoUrl:$('#set-kk').value.trim()},()=>toast('저장했습니다'))}
 },true);
