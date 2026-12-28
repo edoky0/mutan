@@ -232,7 +232,7 @@ details ul{margin:0 0 14px;padding-left:18px;color:var(--mute);font-size:15px}
 .rcp li small{display:block;color:var(--mute);font-size:13px}
 .rcp .chip{flex:none}
 .uprev{width:100%;max-height:340px;object-fit:contain;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.3)}
-.shot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:150px;border:1.5px dashed rgba(220,192,120,.55);border-radius:14px;color:var(--gold);font-weight:700;font-size:17px;cursor:pointer;text-align:center;padding:16px}
+button.shot{background:none;font-family:inherit}.shot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:150px;border:1.5px dashed rgba(220,192,120,.55);border-radius:14px;color:var(--gold);font-weight:700;font-size:17px;cursor:pointer;text-align:center;padding:16px}
 .shot small{color:var(--mute);font-weight:400;font-size:13px}
 .shot input{position:absolute;width:1px;height:1px;opacity:0}
 .shot.alt{min-height:72px;font-size:15px;border-style:solid;border-color:var(--line,rgba(255,255,255,.15))}
@@ -262,10 +262,10 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .qr{background:#fff;border-radius:16px;padding:16px;width:min(260px,80%);margin:14px auto}
 .qr img,.qr canvas{width:100%!important;height:auto!important}
 .empty{text-align:center;color:var(--dim);padding:26px 10px;border:1px dashed var(--line);border-radius:14px}
-.toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#f5ecdc;color:#2a0d0c;padding:12px 18px;border-radius:12px;font-weight:500;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
+.toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#f5ecdc;color:#2a0d0c;padding:12px 18px;border-radius:12px;font-weight:500;z-index:60;width:max-content;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
 .toast.on{opacity:1}
 .loading{text-align:center;color:var(--mute);padding:60px 0}
-@media(max-width:600px){h1{font-size:30px}.seg button{padding:0 11px}.brand span{display:none}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;white-space:normal}.stack td::before{content:attr(data-l);color:var(--mute)}}
+@media(max-width:600px){h1{font-size:30px}.seg button{padding:0 11px}.brand span{display:none}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;white-space:normal}.stack td::before{content:attr(data-l);color:var(--mute);margin-right:auto}.stack td:empty{display:none}.stack td:first-child{font-size:16px;font-weight:700}}
 @media(prefers-reduced-motion:reduce){.mcard::after,.big::after{animation:none;display:none}}
 label:has(#set-tr){display:none!important}
 body[data-r=guest] .seg{display:none}/* 직원은 주소 끝에 #store, 마케팅팀은 #team */
@@ -600,7 +600,7 @@ function teamV(){
   </div>`;
   else if(U.ttab==='rcpt'){const all=S.members.flatMap(m=>(m.receipts||[]).filter(r=>r.state!=='wait').map(r=>({...r,name:m.name,mid:m.id}))).filter(r=>{const q=(U.f['t-rq']||'').trim();return !q||r.name.includes(q)||String(r.no||'').includes(q)}).sort((a,b)=>(a.doneAt||'')<(b.doneAt||'')?1:-1).slice(0,30);
     b=`<p class="mute small" style="margin-bottom:12px">사진의 영수증 번호로 매장 기록을 찾아 할인 뒤 실제 낸 돈이 8만원 이상인지 봅니다. 나눠 결제한 영수증은 테이블 합계로 봅니다.</p>${rw.length?`<div class="panel">${rcHtml()}</div>`:'<p class="empty">확인할 영수증이 없습니다</p>'}
-    <h2>처리한 영수증</h2><p class="mute small">결제를 취소하거나 환불했으면 「회수」를 누릅니다. 스탬프가 하나 빠집니다.</p><label class="f" style="max-width:320px;margin:10px 0 12px">이름이나 영수증 번호로 찾기<input id="t-rq" value="${val('t-rq')}"></label>${all.length?`<div class="scroll"><table class="stack"><thead><tr><th>이름</th><th>매장</th><th>결제일</th><th>영수증 번호</th><th class="num">금액</th><th>결과</th></tr></thead><tbody>${all.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.store)}</td><td>${esc(dot(r.paid))}</td><td>${esc(r.no)}</td><td class="num">${esc(won(r.amount))}</td><td>${r.state==='ok'?`<span class="chip ok">승인</span> <button class="btn ghost sm" data-act="t-back" data-id="${esc(r.mid+'|'+r.id)}">회수</button>`:'<span class="chip bad">안 됨</span> '+esc(r.why||'')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">아직 없습니다</p>'}`;}
+    <h2>처리한 영수증</h2><p class="mute small">결제를 취소하거나 환불했으면 「회수」를 누릅니다. 스탬프가 하나 빠집니다.</p><label class="f" style="max-width:320px;margin:10px 0 12px">이름이나 영수증 번호로 찾기<input id="t-rq" value="${val('t-rq')}"></label>${all.length?`<div class="scroll"><table class="stack"><thead><tr><th>이름</th><th>매장</th><th>결제일</th><th>영수증 번호</th><th class="num">금액</th><th>결과</th></tr></thead><tbody>${all.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.store)}</td><td>${esc(dot(r.paid))}</td><td>${esc(r.no)}</td><td class="num">${r.amount?esc(won(r.amount)):'-'}</td><td>${r.state==='ok'?`<span class="chip ok">승인</span> <button class="btn ghost sm" data-act="t-back" data-id="${esc(r.mid+'|'+r.id)}">회수</button>`:'<span class="chip bad">안 됨</span> '+esc(r.why||'')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">아직 없습니다</p>'}`;}
   else if(U.ttab==='col')b=collectTeam();
   else if(U.ttab==='apply')b=pend.length?`<div class="grid2">${pend.map(m=>`<div class="item"><div class="hd"><b>${esc(m.name)}</b>${chip(m)}<span class="r dim small">${dot(m.applied)}</span></div>
     <dl class="kv"><dt>스탬프</dt><dd>${esc(m.revAtApply)}개 ${Number(m.revAtApply)>=NEED?'':'<span class="chip bad">10개 미만</span>'}</dd><dt>뒤 4자리</dt><dd>${esc(m.p4)}</dd><dt>생일 달</dt><dd>${esc(m.bm)}월</dd></dl>
@@ -674,6 +674,8 @@ function render(){
   const ban=S.mode==='local'?'<div class="banner">체험판입니다. 여기서 누른 것은 저장되지 않습니다.</div>':'';
   app.innerHTML=ban+(r==='store'?storeV():r==='team'?teamV():guestV());
   const sb=$('#sheet');sb.classList.toggle('on',!!U.sheet);$('#sbox').innerHTML=sheetV();
+  /* 폰에서는 표 머리가 숨으니 칸마다 이름을 붙인다 */
+  document.querySelectorAll('.stack').forEach(t=>{const h=[...t.querySelectorAll('th')].map(x=>x.textContent);t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((d,i)=>{if(h[i])d.dataset.l=h[i]}))});
   if(U.sheet&&U.sheet.type==='qr'&&window.QRCode){try{new QRCode($('#qrbox'),{text:APP_URL+'#guest',width:220,height:220,colorDark:'#2a0d0c',colorLight:'#ffffff'})}catch(e){}}
   if(fid){const e=document.getElementById(fid);if(e&&e!==document.activeElement){e.focus();try{if(pos!=null)e.setSelectionRange(pos,pos)}catch(x){}}}
   tick();
@@ -927,11 +929,10 @@ findRes=function(){
 function collectTeam(){
   const c=S.members.filter(m=>m.status==='collect').sort((a,b)=>(b.reviews||0)-(a.reviews||0)),n=(a,b)=>c.filter(m=>(m.reviews||0)>=a&&(m.reviews||0)<=b).length,pend=S.members.filter(m=>m.status==='pending').length,act=S.members.filter(live).length;
   const steps=[['0개',n(0,0)],['1~3개',n(1,3)],['4~6개',n(4,6)],['7~9개',n(7,9)],['확인 중',pend],['엠버서더',act]],mx=Math.max(1,...steps.map(x=>x[1]));
-  const last=m=>{const r=rcOf(m)[0];return r?md(String(r.at).slice(0,10)):'아직 없음'},from=STORES.map(s=>[s,c.filter(m=>m.from===s).length]).filter(x=>x[1]);
-  const tbl=l=>`<div class="scroll"><table class="stack"><thead><tr><th>이름</th><th>뒤 4자리</th><th class="num">스탬프</th><th>전에 쓴 리뷰</th><th>시작한 날</th><th>안내한 매장</th><th>마지막 영수증</th><th></th></tr></thead><tbody>${l.map(m=>`<tr><td>${esc(m.name)}${m.test?' <span class="chip dim">시험</span>':''}</td><td>${esc(m.p4)}</td><td class="num">${m.reviews||0}/${NEED}</td><td>${m.base!=null?esc(m.base)+'건 · '+esc(m.baseStore):'-'}</td><td>${dot(m.started)}</td><td>${esc(m.from||'-')}</td><td>${esc(last(m))}</td><td><button class="btn ghost sm" data-act="t-rev" data-id="${esc(m.id)}" data-v="1">영수증 +1</button> <button class="btn ghost sm" data-act="t-rev" data-id="${esc(m.id)}" data-v="-1" aria-label="영수증 빼기">−1</button></td></tr>`).join('')}</tbody></table></div>`;
+  const last=m=>{const r=rcOf(m)[0];return r?md(String(r.at).slice(0,10)):'아직 없음'};
+  const tbl=l=>`<div class="scroll"><table class="stack"><thead><tr><th>이름</th><th>뒤 4자리</th><th class="num">스탬프</th><th>전에 쓴 리뷰</th><th>시작한 날</th><th>마지막 영수증</th><th></th></tr></thead><tbody>${l.map(m=>`<tr><td>${esc(m.name)}${m.test?' <span class="chip dim">시험</span>':''}</td><td>${esc(m.p4)}</td><td class="num">${m.reviews||0}/${NEED}</td><td>${m.base!=null?esc(m.base)+'건 · '+esc(m.baseStore):'-'}</td><td>${dot(m.started)}</td><td>${esc(last(m))}</td><td><button class="btn ghost sm" data-act="t-rev" data-id="${esc(m.id)}" data-v="1">영수증 +1</button> <button class="btn ghost sm" data-act="t-rev" data-id="${esc(m.id)}" data-v="-1" aria-label="영수증 빼기">−1</button></td></tr>`).join('')}</tbody></table></div>`;
   const near=c.filter(m=>(m.reviews||0)>=7),rest=c.filter(m=>(m.reviews||0)<7);
   return `<h2 style="margin-top:0">지금 어디까지 왔나</h2><div class="panel">${steps.map(([t,k])=>`<div class="hrow"><span>${t}</span><span class="t"><i style="width:${k/mx*100}%"></i></span><span class="n">${k}</span></div>`).join('')}</div>
-    ${from.length?`<p class="small mute" style="margin-top:10px">안내한 매장: ${from.map(([s,k])=>esc(s)+' '+k+'명').join(' · ')}</p>`:''}
     <h2>곧 엠버서더가 될 손님 ${near.length}명</h2>${near.length?tbl(near):'<p class="empty">7개 이상 모은 손님이 없습니다</p>'}
     <h2>모으는 중 ${rest.length}명</h2>${rest.length?tbl(rest):'<p class="empty">아직 없습니다</p>'}`;
 }
