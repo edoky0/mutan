@@ -97,6 +97,17 @@ button.stat{text-align:left;color:var(--ink);font:inherit}
 button.stat:hover{border-color:var(--gold)}
 .stats3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .stats3 .stat{padding:12px}
+/* 손님 첫 화면은 세 칸만: 회원 카드 · 영수증 올리기 · 보유 쿠폰 (2026-12-28) */
+.home .nm{font-size:40px;margin:18px 0 4px}.home .period{font-size:18px}.home .now{font-size:16px}.home .ext .lbl{font-size:18px}.home .ext .lbl b{font-size:22px;color:var(--gold)}.home .bar{height:12px}
+.upbig{display:flex;align-items:center;gap:16px;width:100%;margin-top:16px;padding:22px 20px;border:0;border-radius:22px;background:var(--gold);color:#2a0d0c;text-align:left}
+.upbig svg{width:46px;height:46px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.upbig b{display:block;font-size:27px;line-height:1.25}.upbig small{display:block;font-size:16px;margin-top:3px}
+.upwait{margin:10px 4px 0;font-size:16px;color:var(--warn)}
+.cpbox{margin-top:16px;border:1px solid var(--line);border-radius:22px;background:var(--card);padding:18px 16px 6px}
+.cpbox .cphead h2{margin:0 0 8px;font-size:25px}.cpbox .cphead h2 b{color:var(--gold)}
+.cprow{display:flex;align-items:center;gap:14px;width:100%;padding:14px 2px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);text-align:left}
+.cprow .thumb{width:52px}.cprow .t{flex:1;min-width:0}.cprow .t b{display:block;font-size:20px;line-height:1.3}.cprow .t small{display:block;font-size:15px;color:var(--mute);margin-top:2px}
+.cprow .n{font-size:22px;font-weight:700;color:var(--gold);white-space:nowrap}.cprow .go{font-size:24px;color:var(--mute)}
 .cphead{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.cphead>*{flex:none}.cphead h2{white-space:nowrap}.cphead .link{margin:0;white-space:nowrap}
 .rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;margin:10px -16px 0;padding:4px 16px 14px;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
@@ -248,6 +259,8 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:600px){h1{font-size:30px}.seg button{padding:0 11px}.brand span{display:none}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;white-space:normal}.stack td::before{content:attr(data-l);color:var(--mute)}}
 @media(prefers-reduced-motion:reduce){.mcard::after,.big::after{animation:none;display:none}}
 label:has(#set-tr){display:none!important}
+body[data-r=guest] .seg{display:none}/* 직원은 주소 끝에 #store, 마케팅팀은 #team */
+body[data-r=guest] .brand span{display:inline!important}body[data-r=guest] .top [data-act=help]{margin-left:auto}
 </style>
 </head>
 <body>
@@ -382,7 +395,7 @@ function guestV(){
     <button class="link" data-act="g-out">다른 이름으로 열기</button>`;
   const t=U.gtab||'card';
   const body=t==='cp'?walletTab(m):t==='menu'?menuTab():t==='hist'?histTab(m):cardTab(m);
-  return body+`<nav class="bnav" aria-label="손님 메뉴">${[['card','카드'],['cp','쿠폰 '+usable(m).length],['menu','메뉴'],['hist','내역']].map(([k,n])=>`<button data-act="g-tab" data-v="${k}" aria-pressed="${t===k}">${n}</button>`).join('')}</nav>`;
+  return body+`<nav class="bnav" aria-label="손님 메뉴">${[['card','홈'],['cp','쿠폰'],['menu','메뉴'],['hist','내역']].map(([k,n])=>`<button data-act="g-tab" data-v="${k}" aria-pressed="${t===k}">${n}</button>`).join('')}</nav>`;
 }
 /* 카톡채널 주소는 마케팅팀 「설정」에서 넣는다. 비어 있으면 글만 나온다 */
 function kakaoV(m){return m.kakao?'<div class="note go">카톡채널 추가를 확인했습니다.</div>':`<div class="note"><b>무탄 카톡채널을 추가해 주세요</b><br>등록한 연락처와 같은 카톡 계정으로 추가하셔야 시식권과 쿠폰을 보내 드릴 수 있습니다.${S.cfg.kakaoUrl?`<div style="margin-top:10px"><a class="btn sm" href="${esc(S.cfg.kakaoUrl)}" target="_blank" rel="noopener">카톡채널 추가하기</a></div>`:''}</div>`}
@@ -400,8 +413,8 @@ function collectV(m){
   <p class="mute" style="margin-top:6px">${esc(m.name)} 님 · <b style="color:var(--gold)">${Math.min(ok,NEED)}/${NEED}개</b>${wt?' · 확인 중 '+wt+'건':''}</p>
   ${tenV(m)}
   <p class="small mute">${NEED-ok>0?`${NEED-ok}개 더 모으시면 엠버서더 신청이 저절로 들어갑니다.`:'10개를 채우셨습니다.'} 승인한 영수증만 칸이 찹니다.</p>${baseNote(m)}
-  <button class="btn full" style="margin-top:14px" data-act="g-up">오늘 영수증 올리기</button>
-  <h2>올린 영수증</h2>${rcList(m)}
+  ${upBig(m)}
+  <!--inst--><h2>올린 영수증</h2>${rcList(m)}
   ${noticeV(false)}
   <button class="link" data-act="g-out" style="margin-top:10px">다른 이름으로 열기</button>`;
 }
@@ -412,26 +425,24 @@ function cardTab(m){
     if(willExt(m))extNote=`<div class="note go">스탬프 10개를 채우셨습니다. 만료 다음 날(${dot(addD(m.expire,1))}) 저절로 1년 연장되고 쿠폰 6장이 들어옵니다.</div>`;
     else extNote=`<div class="note">만료까지 ${l}일 남았습니다. 스탬프 ${NEED-(m.reviews||0)}개를 더 모으시면 1년 연장됩니다.</div>`;
   }else if(m.status==='active'&&l<0)extNote=`<div class="note">기간이 끝났습니다. 스탬프 10개를 다시 모으시면 새로 등록하실 수 있습니다.</div>`;
-  return `<section class="mcard" aria-label="회원 카드">
+  return `<div class="home"><section class="mcard" aria-label="회원 카드">
       <div class="mtop"><img src="assets/emblem.png" alt=""><span>무탄 엠버서더</span>${chip(m)}</div>
       <p class="nm">${esc(m.name)} 님</p>
       <p class="period">${dot(m.join)} ~ ${dot(m.expire)}</p>
-      <p class="now">지금 <span class="clock"></span> · 초가 움직이면 진짜 화면</p>
-      <div class="ext"><div class="lbl"><span>1년 연장까지 스탬프</span><b>${r}/${NEED}개</b></div><div class="bar"><i style="width:${r/NEED*100}%"></i></div></div>
+      <p class="now">지금 <span class="clock"></span></p>
+      <div class="ext"><div class="lbl"><span>연장 스탬프</span><b>${r}/${NEED}개</b></div><div class="bar"><i style="width:${r/NEED*100}%"></i></div></div>
     </section>${extNote}
-    ${m.status==='active'&&left(m.expire)>=0?`<button class="link" data-act="g-up">오늘 영수증 올리고 스탬프 받기 ›</button>`:''}
-    <div class="howto"><div><i>1</i>쿠폰 고르기<small>옆으로 넘겨 보기</small></div><div><i>2</i>직원에게 보이기<small>직원이 번호 누름</small></div><div><i>3</i>사용 완료<small>다음 쿠폰 안내</small></div></div>
-    <div class="cphead"><h2>쓸 수 있는 쿠폰 ${usable(m).length}장</h2><button class="link" data-act="g-tab" data-v="cp">전체 보기 ›</button></div>
-    ${usable(m).length?`<div class="rail">${usable(m).map(c=>tkCard(c,m)).join('')}</div>`:'<p class="empty">지금 쓸 수 있는 쿠폰이 없습니다</p>'}
-    ${nextNote(m)}
-    <h2>엠버서더 혜택</h2>
-    <div class="tiles">
-      <div class="tile">${ICON.res}<b>우선 예약</b><span>당일 예약도 됩니다</span></div>
-      <div class="tile">${ICON.wait}<b>노웨이팅</b><span>대기 없이 바로 안내</span></div>
-      <div class="tile">${ICON.wine}<b>콜키지 프리</b><span>위스키·와인·고량주</span></div>
-      <div class="tile">${ICON.new}<b>신메뉴 시식</b><span>나오면 시식권이 들어옵니다</span></div>
-    </div>
-    <p class="small mute" style="margin-top:10px">리뷰 10%·BC카드 할인과 같이 쓰실 수 있습니다. 혜택은 본인만 쓰고 양도·공유는 안 됩니다.</p>`;
+    ${live(m)?upBig(m):''}
+    <section class="cpbox"><div class="cphead"><h2>보유 쿠폰 <b>${usable(m).length}장</b></h2></div>${cpRows(m)}</section>
+    <!--inst--></div>`;
+}
+/* 영수증 올리기 큰 버튼. 모으는 중 화면에서도 같이 쓴다 */
+function upBig(m){const w=(m.receipts||[]).filter(r=>r.state==='wait').length;return `<button class="upbig" data-act="g-up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7H7l1.5-2.5h7L17 7h2.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.6"/></svg><span><b>영수증 올리기</b><small>오늘 결제하신 8만원 이상 영수증</small></span></button>${w?`<p class="upwait">올리신 영수증 ${w}장을 확인하고 있습니다</p>`:''}`}
+/* 같은 쿠폰은 한 줄로 묶고 장수를 적는다. 누르면 그중 먼저 끝나는 한 장이 열린다 */
+function cpRows(m){
+  const g=new Map();for(const c of usable(m)){const k=c.type+'|'+cLabel(c);if(!g.has(k))g.set(k,[]);g.get(k).push(c)}
+  if(!g.size)return '<p class="empty">지금 쓸 수 있는 쿠폰이 없습니다</p>';
+  return [...g.values()].map(l=>{const c=l[0];return `<button class="cprow" data-act="g-cp" data-id="${esc(c.id)}">${tkThumb(c)}<span class="t"><b>${esc(c.type==='half'?'단품 50% 할인':cLabel(c))}</b><small>${c.type==='taste'?'신메뉴 시식권 · ':''}${dot(cUntil(c,m))}까지</small></span><span class="n">${l.length}장</span><span class="go" aria-hidden="true">›</span></button>`}).join('');
 }
 function menuTab(){
   return `<h1>무탄 시그니처</h1><p class="mute" style="margin-top:6px">단품 50% 쿠폰은 단품 메뉴 하나에 쓰입니다.</p>
@@ -443,6 +454,7 @@ function histTab(m){
     ${used.length?`<ul class="hist" style="margin-top:10px">${used.map(c=>`<li><span>${esc(cLabel(c))} · ${esc(c.store)}</span><span>${esc(md(c.usedAt))}</span></li>`).join('')}</ul>`:'<p class="empty" style="margin-top:14px">아직 쓴 쿠폰이 없습니다</p>'}
     <div class="cphead"><h2>올린 영수증</h2>${live(m)?'<button class="link" data-act="g-up">올리기 ›</button>':''}</div>${rcList(m)}
     ${noticeV(true)}
+    <p class="small mute" style="margin-top:10px">쿠폰은 리뷰 10%·BC카드 할인과 같이 쓰실 수 있습니다.</p>
     <button class="link" data-act="g-out">다른 이름으로 열기</button>`;
 }
 function walletTab(m){
@@ -621,7 +633,7 @@ function teamV(){
 
 /* ---------- 시트 ---------- */
 const HELP={
- guest:{t:'손님 화면 쓰는 법',s:[['카드 열기','이름과 휴대폰 뒤 4자리를 넣고 「카드 열기」'],['쿠폰 고르기','카드 아래 쿠폰을 옆으로 넘겨 보고, 쓸 쿠폰을 누릅니다'],['직원에게 보여 주기','폰을 직원에게 보여 주면 직원이 매장을 고르고 번호를 누릅니다'],['끝','「사용 완료」가 뜨면 끝. 다음에 쓸 쿠폰도 알려 드립니다']],n:['엠버서더가 여러 분이어도 한 팀에 쿠폰 1장입니다','화면의 시계가 움직여야 진짜 화면입니다. 캡처는 쓸 수 없습니다']},
+ guest:{t:'손님 화면 쓰는 법',s:[['카드 열기','이름과 휴대폰 뒤 4자리를 넣고 「카드 열기」'],['쿠폰 고르기','홈의 보유 쿠폰에서 쓸 쿠폰을 누릅니다'],['직원에게 보여 주기','폰을 직원에게 보여 주면 직원이 매장을 고르고 번호를 누릅니다'],['끝','「사용 완료」가 뜨면 끝. 다음에 쓸 쿠폰도 알려 드립니다']],n:['엠버서더가 여러 분이어도 한 팀에 쿠폰 1장입니다','화면의 시계가 움직여야 진짜 화면입니다. 캡처는 쓸 수 없습니다']},
  store:{t:'매장 화면 쓰는 법',s:[['손님 카드 확인','손님 폰의 시계 초가 움직이는지 봅니다. 멈춰 있으면 캡처입니다'],['매장 번호 누르기','손님이 쿠폰을 누르면, 손님 폰에서 우리 매장을 고르고 번호 4자리를 누릅니다'],['보고 두 칸','식사가 끝나면 「보고」에서 먹은 메뉴와 응대를 쓰고 「보고 올리기」']],n:['폰이 없는 손님은 「회원 찾기」에서 이름과 뒤 4자리로 확인합니다','엠버서더가 되고 싶다는 손님에게는 「신청 QR」을 보여 줍니다','번호를 누르기 전에 같은 팀이 이미 쿠폰을 썼는지 봅니다. 엠버서더가 여러 분이어도 한 팀에 1장입니다','번호는 직원만 누릅니다. 손님에게 알려 주지 않습니다']},
  team:{t:'마케팅팀 화면 쓰는 법',s:[['「할 일」부터','확인할 영수증, 승인할 신청, 카톡으로 넘길 보고가 한곳에 모입니다'],['버튼 한 번','승인·카톡 문구 복사를 그 자리에서 누릅니다'],['신메뉴가 나오면','「신메뉴」 탭에서 시식권 디자인을 골라 「보내기」']],n:['회원 전체는 「회원」, 숫자는 「숫자」 탭에 있습니다','매장 번호·쿠폰 규칙은 「설정」에서 바꿉니다']}};
 function helpV(r){const h=HELP[r];return `<button class="x" data-act="close">닫기</button><h3>${h.t}</h3><ol class="hsteps">${h.s.map((x,i)=>`<li><i>${i+1}</i><div><b>${x[0]}</b><span>${x[1]}</span></div></li>`).join('')}</ol><ul class="mute small" style="margin:14px 0 0;padding-left:18px">${h.n.map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn full" style="margin-top:16px" data-act="close">알겠습니다</button>`}
@@ -653,9 +665,9 @@ const route=()=>['store','team'].includes(location.hash.slice(1))?location.hash.
 function render(){
   const r=route(),a=document.activeElement,fid=a&&a.id,pos=a&&a.selectionStart;
   document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===r));
-  const app=$('#app');app.className='wrap'+(r==='team'&&U.team?' wide':'');
+  document.body.dataset.r=r;const app=$('#app');app.className='wrap'+(r==='team'&&U.team?' wide':'');
   if(S.mode==='wait'){app.innerHTML='<p class="loading">불러오는 중…</p>';return}
-  {const ready=r==='guest'||(r==='store'&&U.store)||(r==='team'&&U.team);let seen=null;try{seen=localStorage.getItem('amb-help-'+r)}catch(e){}if(ready&&!seen&&!U.sheet){U.sheet={type:'help',r};try{localStorage.setItem('amb-help-'+r,'1')}catch(e){}}}
+  {const ready=r==='guest'||(r==='store'&&U.store)||(r==='team'&&U.team);let seen=null;try{seen=localStorage.getItem('amb-help-'+r)}catch(e){}if(ready&&r!=='guest'&&!seen&&!U.sheet){U.sheet={type:'help',r};try{localStorage.setItem('amb-help-'+r,'1')}catch(e){}}}
   const ban=S.mode==='local'?'<div class="banner">체험판입니다. 여기서 누른 것은 저장되지 않습니다.</div>':'';
   app.innerHTML=ban+(r==='store'?storeV():r==='team'?teamV():guestV());
   const sb=$('#sheet');sb.classList.toggle('on',!!U.sheet);$('#sbox').innerHTML=sheetV();
@@ -860,7 +872,7 @@ const INST_STEPS=isIOS?[['공유 버튼','사파리 화면 아래(또는 위)의
 const sheetHere=sheetV;
 sheetV=function(){if(!U.sheet||U.sheet.type!=='inst')return sheetHere();return `<button class="x" data-act="close">닫기</button><h3>바탕화면에 추가하기</h3><ol class="hsteps">${INST_STEPS.map((x,i)=>`<li><i>${i+1}</i><div><b>${x[0]}</b><span>${x[1]}</span></div></li>`).join('')}</ol><button class="btn full" style="margin-top:16px" data-act="close">알겠습니다</button>`};
 const putIn=(f,mark)=>m=>{const h=f(m),i=h.indexOf(mark);return i<0?h:h.slice(0,i)+instV()+h.slice(i)};
-loginV=putIn(loginV,'<form class="panel');cardTab=putIn(cardTab,'<div class="howto">');collectV=putIn(collectV,'<h2>올린 영수증');
+loginV=putIn(loginV,'<form class="panel');cardTab=putIn(cardTab,'<!--inst-->');collectV=putIn(collectV,'<!--inst-->');
 const findCard=findRes;
 findRes=function(){
   const h=findCard(),m=U.found&&U.found.m,k=(U.f['s-q']||'').trim()+'|'+(U.f['s-q4']||'').trim();
