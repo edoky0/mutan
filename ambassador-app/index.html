@@ -450,7 +450,7 @@ function menuTab(){
 }
 function histTab(m){
   const used=(m.coupons||[]).filter(c=>c.state==='used').sort((a,b)=>a.usedAt<b.usedAt?1:-1);
-  return `<h1>쓴 내역</h1>
+  return `<h1>사용내역</h1>
     ${used.length?`<ul class="hist" style="margin-top:10px">${used.map(c=>`<li><span>${esc(cLabel(c))} · ${esc(c.store)}</span><span>${esc(md(c.usedAt))}</span></li>`).join('')}</ul>`:'<p class="empty" style="margin-top:14px">아직 쓴 쿠폰이 없습니다</p>'}
     <div class="cphead"><h2>올린 영수증</h2>${live(m)?'<button class="link" data-act="g-up">올리기 ›</button>':''}</div>${rcList(m)}
     ${noticeV(true)}
