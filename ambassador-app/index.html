@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
 <title>무탄 엠버서더</title>
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.json">
@@ -21,6 +22,7 @@
    LAYOUT 손님·매장은 폭 460px 한 줄, 팀은 1000px까지 넓게, 600px 아래는 표를 쌓는다 */
 :root{color-scheme:dark;--bg:#2a0d0c;--wine:#4a1714;--deep:#1d0807;--gold:#dcc078;--gold2:#b48f4c;--ink:#f5ecdc;--mute:#cdbba4;--dim:#a08d78;--line:rgba(220,192,120,.24);--card:rgba(255,236,210,.055);--ok:#a3d4a6;--warn:#f2b86e;--bad:#ee8f7f}
 *{box-sizing:border-box;min-width:0}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark}} /* 삼성 인터넷이 다크 모드에서 색을 또 바꾸지 않게 */
 html,body{margin:0}
 body{background:#1d0807 linear-gradient(180deg,#4a1714 0,#2a0d0c 520px,#1d0807 1400px) no-repeat;color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-radial-gradient(circle at 50% -10%,transparent 0 26px,rgba(220,192,120,.07) 26px 27px);-webkit-mask:linear-gradient(#000,transparent 70%);mask:linear-gradient(#000,transparent 70%)}
@@ -102,7 +104,7 @@ button.stat:hover{border-color:var(--gold)}
 .ck{display:inline-block;margin:4px 0;padding:3px 10px;border-radius:99px;font-size:14px;font-weight:700;border:1px solid currentColor}.ck.ok{color:var(--ok)}.ck.no{color:var(--bad)}.ck.see{color:var(--warn)}
 .pos{margin-top:12px;padding:16px;border-radius:16px;background:var(--gold);color:#2a0d0c;text-align:center}.pos small{display:block;font-size:16px}.pos b{display:block;font-size:26px;line-height:1.3;margin-top:2px}
 .okall{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;margin-bottom:10px;border:1px solid var(--ok);border-radius:14px}.okall b{color:var(--ok);font-size:17px}
-.upbig{display:flex;align-items:center;gap:16px;width:100%;margin-top:16px;padding:22px 20px;border:0;border-radius:22px;background:var(--gold);color:#2a0d0c;text-align:left}
+.upbig{display:flex;align-items:center;gap:16px;width:100%;margin-top:16px;padding:22px 20px;border:0;border-radius:22px;background:var(--gold);color:#2a0d0c;text-align:left;word-break:keep-all}
 .upbig svg{width:46px;height:46px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .upbig b{display:block;font-size:27px;line-height:1.25}.upbig small{display:block;font-size:16px;margin-top:3px}
 .upwait{margin:10px 4px 0;font-size:16px;color:var(--warn)}
