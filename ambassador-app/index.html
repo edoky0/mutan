@@ -194,11 +194,13 @@ details ul{margin:0 0 14px;padding-left:18px;color:var(--mute);font-size:15px}
 .dots{display:flex;gap:12px;justify-content:center;margin:12px 0}
 .dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--gold)}
 .dots i.on{background:var(--gold)}
+.dots.wait i{animation:pinw 1s ease-in-out infinite}.dots.wait i:nth-child(2){animation-delay:.15s}.dots.wait i:nth-child(3){animation-delay:.3s}.dots.wait i:nth-child(4){animation-delay:.45s}@keyframes pinw{50%{opacity:.3}}
+.keys.wait{opacity:.35;pointer-events:none}
 .keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:330px;margin:0 auto}
 .keys button{min-height:58px;border-radius:14px;border:1px solid var(--line);background:rgba(255,236,210,.06);font-family:"Noto Serif KR",serif;font-size:24px}
 .keys button:active{background:rgba(220,192,120,.25)}
 .keys .fn{font-family:"Noto Sans KR",sans-serif;font-size:15px;color:var(--mute)}
-.err{color:var(--bad);text-align:center;font-size:14px;min-height:22px}
+.err{color:var(--bad);text-align:center;font-size:15px;font-weight:700;min-height:24px}.err.wait{color:var(--gold)}
 .hint{text-align:center;font-size:13px;color:var(--dim);margin-top:10px}
 .tabs{display:flex;gap:6px;overflow-x:auto;margin:16px 0;padding-bottom:4px}
 .tabs button{flex:none;border:1px solid var(--line);background:none;border-radius:10px;min-height:42px;padding:0 14px;font-size:15px;color:var(--mute);white-space:nowrap}
@@ -541,7 +543,7 @@ function applyV(){
 }
 
 /* ---------- 매장 ---------- */
-function keypad(hint){return `<div class="dots">${[0,1,2,3].map(i=>`<i class="${i<U.pin.length?'on':''}"></i>`).join('')}</div><p class="err">${esc(U.err)}</p><div class="keys">${[1,2,3,4,5,6,7,8,9].map(k=>`<button data-act="key" data-k="${k}">${k}</button>`).join('')}<button class="fn" data-act="key" data-k="c">처음</button><button data-act="key" data-k="0">0</button><button class="fn" data-act="key" data-k="b">지움</button></div>${hint?`<p class="hint">${esc(hint)}</p>`:''}`}
+function keypad(hint){return `<div class="dots ${U.pinOn?'wait':''}">${[0,1,2,3].map(i=>`<i class="${i<U.pin.length?'on':''}"></i>`).join('')}</div><p class="err ${U.pinOn?'wait':''}" role="status">${U.pinOn?'확인하고 있습니다. 잠시만요':esc(U.err)}</p><div class="keys ${U.pinOn?'wait':''}">${[1,2,3,4,5,6,7,8,9].map(k=>`<button data-act="key" data-k="${k}">${k}</button>`).join('')}<button class="fn" data-act="key" data-k="c">처음</button><button data-act="key" data-k="0">0</button><button class="fn" data-act="key" data-k="b">지움</button></div>${hint?`<p class="hint">${esc(hint)}</p>`:''}`}
 function storeV(){
   if(!U.store){
     return `<h1>매장 카운터</h1><p class="mute" style="margin-top:8px">매장을 고르고 매장 번호 4자리를 눌러 주세요.</p>
@@ -739,7 +741,7 @@ const A={
   't-rno':(v,id)=>{const [mid,rid]=String(id).split('|');rcDecide(mid,rid,false,'')},
   mv:v=>{const el=$('#menus');if(el)el.scrollBy({left:Number(v)*el.clientWidth*.7,behavior:'smooth'})},
   'c-store':v=>{U.cStore=v;ss('cs',v);U.pin='';U.err='';render()},
-  key:(v,id,b)=>{const k=b.dataset.k;U.err='';if(k==='c')U.pin='';else if(k==='b')U.pin=U.pin.slice(0,-1);else if(U.pin.length<4)U.pin+=k;if(U.pin.length===4)return pinDone();render()},
+  key:(v,id,b)=>{if(U.pinOn)return;const k=b.dataset.k;U.err='';if(k==='c')U.pin='';else if(k==='b')U.pin=U.pin.slice(0,-1);else if(U.pin.length<4)U.pin+=k;if(U.pin.length===4)return pinDone();render()},
   close:()=>{U.sheet=null;U.pin='';U.err='';render()},
   's-pick':v=>{U.sLogin=v;U.pin='';U.err='';render()},
   's-tab':v=>{U.stab=v;render()},
@@ -826,10 +828,13 @@ async function load(){
   render();
 }
 pinDone=function(){
-  const p=U.pin;U.pin='';U.err='';const bad=e=>{U.err=e.message};
-  if(U.sheet&&U.sheet.type==='cp'){const c0=((byId(U.guest)||{}).coupons||[]).find(x=>x.id===U.sheet.id);run('g.use',{coupon:U.sheet.id,store:U.cStore,pin:p},j=>{U.sheet={type:'done',...j.done,pos:c0?posT(c0):''}},bad)}
-  else if(route()==='store')run('s.login',{store:U.sLogin,pin:p},null,bad);
-  else if(route()==='team')run('t.login',{pin:p},null,bad);
+  /* 서버가 답할 때까지 동그라미 네 개를 채워 두고 「확인하고 있습니다」를 보인다 */
+  const p=U.pin,end=()=>{U.pin='';U.pinOn=false},bad=e=>{end();U.err=e.message};U.err='';
+  if(busy){end();U.err='앞의 것을 처리하고 있습니다. 잠시 뒤 다시 눌러 주세요';render();return}
+  U.pinOn=true;render();
+  if(U.sheet&&U.sheet.type==='cp'){const c0=((byId(U.guest)||{}).coupons||[]).find(x=>x.id===U.sheet.id);run('g.use',{coupon:U.sheet.id,store:U.cStore,pin:p},j=>{end();U.sheet={type:'done',...j.done,pos:c0?posT(c0):''}},bad)}
+  else if(route()==='store')run('s.login',{store:U.sLogin,pin:p},end,bad);
+  else if(route()==='team')run('t.login',{pin:p},end,bad);
 };
 const findHere=findRes;
 findRes=function(){
