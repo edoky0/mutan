@@ -1,1 +1,1 @@
-window.JG_API="https://script.google.com/macros/s/AKfycbzezf9oh7jMfi8cV08TWoGvbvlcQiEyDyCGnlMlj8vir0ngr-cDI3Yhbr-Bkzwr6ZsP/exec";
+window.JG_API="https://script.google.com/macros/s/AKfycbw3p7BfpMnCzxmDaEo5bv0wBRllgzk3ShQGNm6DpZavWS3jtm9KtI9ZtdqN95ptNsWE/exec";
